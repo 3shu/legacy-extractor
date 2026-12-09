@@ -37,6 +37,7 @@ def test_plan_maestro_detalle(tmp_path):
     assert campos["numpol"]["obligatorio"] and campos["numpol"]["longitud"] == 12 and campos["numpol"]["lov"] == "LV_RAMOS"
     assert campos["estado"]["lista"] == [{"etiqueta": "Activa", "valor": "A"}, {"etiqueta": "Anulada", "valor": "N"}]
     assert campos["descramo"]["columna"] is None and not campos["codcli"]["visible"]
+    assert campos["numpol"]["tipo_verificado"] == "sin_bd" and campos["numpol"]["bd"] is None
     (lk,) = b02["lookups"]
     assert lk["patron"] == "lookup_descripcion@1" and lk["entradas"] == {"b02_numpol": {"campo": "numpol"}}
     assert lk["salidas"] == {"b02_descramo": "descramo"} and ":B02." not in lk["codigo"]

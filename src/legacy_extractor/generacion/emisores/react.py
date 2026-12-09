@@ -26,7 +26,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from ...model import ADAPTADOR_DOCUMENTO, Formulario
 from ...plsql.lexer import significativos
-from ..plan import _clave
+from ..plan import _clave, _familia
 
 PLANTILLAS = Path(__file__).resolve().parent.parent / "plantillas" / "react"
 COMUNES_WEB = ("tipos.ts", "logica.ts", "logica.test.ts", "pantalla-generada.tsx")
@@ -57,6 +57,16 @@ def _es_numero(c: dict) -> bool:
     return (c["tipo_dato"] or "").lower() == "number"
 
 
+def _efectivo(c: dict) -> dict:
+    """Tipo de la columna de la BD si hay instantánea; si no, el del .fmb (SUPUESTO). Longitud: la menor de las dos
+    (Forms no deja escribir más que el ítem y la BD no guarda más que la columna)."""
+    if not c.get("bd"):
+        return c
+    fam = {"numero": "Number", "fecha": "Date", "texto": "Char"}.get(_familia(c["bd"]["tipo_dato"]) or "", c["tipo_dato"])
+    largos = [x for x in (c["bd"]["longitud"], c["longitud"]) if x]
+    return {**c, "tipo_dato": fam, "longitud": min(largos) if fam == "Char" and largos else None}
+
+
 def _decoradores(c: dict) -> tuple[str, str]:
     d = ["@ApiProperty()" if c["obligatorio"] else "@ApiPropertyOptional()"]
     if not c["obligatorio"]:
@@ -83,6 +93,7 @@ def _bloque_api(p: dict, f: dict) -> dict:
     for c in p["campos"]:
         if c["columna"] and c["columna"] not in vistas:
             vistas.add(c["columna"])
+            c = _efectivo(c)
             deco, tipo_ts = _decoradores(c)
             bd.append({**c, "decoradores": deco, "tipo_ts": tipo_ts, "fecha": _es_fecha(c)})
     t = p["tabla"]
@@ -135,7 +146,7 @@ def _definicion_web(plan: dict, f: dict, bloques_api: list[dict]) -> dict:
                 "lov": c["lov"].upper() if c["lov"] and c["lov"].upper() in lovs else None,
                 "copiaDe": ({"bloque": claves[c["copia_valor_de"].upper()][0], "clave": claves[c["copia_valor_de"].upper()][1]}
                             if c["copia_valor_de"] and c["copia_valor_de"].upper() in claves else None),
-            } for c in p["campos"]],
+            } for c in map(_efectivo, p["campos"])],
             "lovs": lovs,
         })
     return {

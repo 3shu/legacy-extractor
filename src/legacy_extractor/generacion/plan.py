@@ -23,7 +23,7 @@ import yaml
 
 from ..analysis.riesgos import codigos
 from ..cobertura import _triggers, elementos as ids_cobertura
-from ..model import ADAPTADOR_DOCUMENTO, Bloque, Formulario, Item
+from ..model import ADAPTADOR_DOCUMENTO, Bloque, Formulario, Item, ObjetoBD
 from ..plsql.lexer import tokenizar
 
 FORMATO = "1"
@@ -140,11 +140,39 @@ def _reescribir(texto: str, bloque: str, ctx: _Form, filtros: dict[str, dict]) -
     return " ".join("".join(salida).split()), ok
 
 
-def _campo(b: Bloque, i: Item) -> dict:
+def _familia(tipo: str | None) -> str | None:
+    t = (tipo or "").upper()
+    if not t:
+        return None
+    if t in ("NUMBER", "INTEGER", "FLOAT", "BINARY_DOUBLE", "BINARY_FLOAT") or t.startswith(("NUMBER", "INT")):
+        return "numero"
+    if t.startswith(("DATE", "TIMESTAMP", "DATETIME")):
+        return "fecha"
+    return "texto"
+
+
+def _verificar(i: Item, columna: str | None, tabla: dict | None) -> tuple[dict | None, str]:
+    """Columna de la instantánea de BD y si el tipo/longitud del .fmb coincide (sin_bd si no hay instantánea)."""
+    if columna is None or tabla is None:
+        return None, "sin_bd"
+    c = tabla.get(columna)
+    if c is None:
+        return None, "columna_no_existe"
+    bd = {"tipo_dato": c.tipo_dato, "longitud": c.longitud if _familia(c.tipo_dato) == "texto" else None,
+          "precision": c.precision, "escala": c.escala, "nulo": c.nulo}
+    igual = _familia(c.tipo_dato) == _familia(i.tipo_dato) and (bd["longitud"] is None or bd["longitud"] == i.longitud)
+    return bd, "coincide" if igual else "difiere"
+
+
+def _campo(b: Bloque, i: Item, tabla: dict | None = None) -> dict:
+    columna = (i.columna or i.nombre).upper() if i.es_base_datos else None
+    bd, verificado = _verificar(i, columna, tabla)
     return {
         "item": f"{b.nombre}.{i.nombre}".upper(),
         "clave": _clave(i.nombre),
-        "columna": (i.columna or i.nombre).upper() if i.es_base_datos else None,
+        "columna": columna,
+        "bd": bd,
+        "tipo_verificado": verificado,
         "tipo": i.tipo,
         "tipo_dato": i.tipo_dato,
         "longitud": i.longitud,
@@ -250,7 +278,8 @@ def planificar_formulario(f: Formulario, clasif: dict, cfg: dict) -> dict:
                 if lk:
                     lookups.append({"origen": id_, "patron": r["patron"], **lk})
                     lookups_ok.add(id_)
-        campos = [_campo(b, i) for i in b.items if i.tipo not in ("boton", "bean", "chart", "imagen", "ole")]
+        tabla_bd = cfg.get("_bd", {}).get(b.fuente_datos.nombre.upper()) if b.fuente_datos and b.fuente_datos.nombre else None
+        campos = [_campo(b, i, tabla_bd) for i in b.items if i.tipo not in ("boton", "bean", "chart", "imagen", "ole")]
         lovs = []
         for c in campos:
             if c["lov"] and (lv := _lov(c["lov"], ctx)) and lv["lov"] not in {x["lov"] for x in lovs}:
@@ -372,6 +401,12 @@ def planificar(salida: Path, cliente: Path | None = None) -> list[str]:
     if not clasificacion.is_dir():
         raise FileNotFoundError(f"No existe {clasificacion}: ejecute antes `clasificar`")
     cfg = _config(cliente)
+    # Columnas de tablas y vistas de la instantánea de BD (db-extraer), si la hay: confirman tipos y longitudes.
+    cfg["_bd"] = {}
+    for ruta in sorted((salida / "modelo" / "objeto_bd").glob("*.json")):
+        o = ADAPTADOR_DOCUMENTO.validate_json(ruta.read_text(encoding="utf-8")).artefacto
+        if isinstance(o, ObjetoBD) and o.tipo_objeto in ("tabla", "vista"):
+            cfg["_bd"].setdefault(o.nombre.upper(), {c.nombre.upper(): c for c in o.columnas})
     destino = salida / "plan"
     if destino.exists():
         shutil.rmtree(destino)

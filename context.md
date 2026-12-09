@@ -79,6 +79,10 @@ Dependencias aprobadas: pydantic, lxml, oracledb (thin), jinja2, PyYAML, pytest.
 CLI con argparse (stdlib) en lugar de typer. ANTLR descartado por ahora (ver §6).
 Cualquier dependencia nueva requiere aprobación.
 
+- BD de un cliente desde un volcado `.dmp` (2026-12-09): se importa al mismo `lx-oracle` con su tablespace y
+  usuario propios; procedimiento en `docs/guia-bd-cliente-local.md`. Datos reales: solo en la Mac, nunca en git,
+  fixtures ni salidas. Contraseña en `.env` (`LX_LR_PASSWORD`).
+
 ## 4. Arquitectura
 
 ```
@@ -527,6 +531,14 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
 - 12d–12f: pendientes.
 
 ## 9. Estado actual
+
+- **BD de La Regional importada (2026-12-09, local):** el único `.dmp` es un `exp` clásico V10.01 (BD origen 10.2,
+  WE8MSWIN1252, export por usuario de un esquema de configuración de 2007) → esquema `CNFACSEL` en tablespace
+  propio de `lx-oracle`. `db-extraer` → `clientes/La_Regional/convertidos/bd/` (incluido por `armar_entrada.sh`).
+  `planificar` contrasta ahora los tipos con la BD (`tipo_verificado`); en FIANZAS 99 coinciden, 10 difieren
+  (longitudes) y 1 columna no está en el volcado; cifras generado/IA/humano sin cambio.
+  `test_bd_viva_coincide_con_fixtures` falla con la BD levantada porque `APP_DATA` tiene paquetes `MOD_*` de los
+  pilotos APEX/React que no están en el fixture (previo a la importación).
 
 - **Paso 12c (2026-12-09, rama `paso-12c`, pendiente de aprobación):** `planificar` (537 planes de La Regional en
   1,3 s) y `generar --destino react`. Piloto FIANZAS (4 formularios, 455 ids): generado 66,2 %, pendiente-ia 28,8 %
