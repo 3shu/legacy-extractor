@@ -81,7 +81,8 @@ Cualquier dependencia nueva requiere aprobación.
 
 - BD de un cliente desde un volcado `.dmp` (2026-12-09): se importa al mismo `lx-oracle` con su tablespace y
   usuario propios; procedimiento en `docs/guia-bd-cliente-local.md`. Datos reales: solo en la Mac, nunca en git,
-  fixtures ni salidas. Contraseña en `.env` (`LX_LR_PASSWORD`).
+  fixtures ni salidas. Contraseña en `.env` (`LX_LR_PASSWORD`). Recorrido completo (BD, pipeline, app):
+  `docs/guia-levantar-local.md`.
 
 ## 4. Arquitectura
 
