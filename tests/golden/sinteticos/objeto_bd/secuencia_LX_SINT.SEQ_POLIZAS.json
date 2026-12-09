@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "SEQ_POLIZAS",
+    "origen": {
+      "fuente": "bd",
+      "archivo": "LX_SINT.lxbd.json",
+      "sha256": "a00fe60625bca3ec12119a6d8730b9a92e6ed6e4d1161c73247f1863f39b6b84",
+      "linea": null
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "objeto_bd:secuencia:LX_SINT.SEQ_POLIZAS",
+    "fuentes_usadas": [
+      "bd"
+    ],
+    "version_herramienta_oracle": "23.26.4.0.0",
+    "riesgos": [],
+    "tipo": "objeto_bd",
+    "esquema": "LX_SINT",
+    "tipo_objeto": "secuencia",
+    "estado": "VALID",
+    "codigo": null,
+    "columnas": [],
+    "restricciones": [],
+    "tabla_trigger": null,
+    "propiedades": {
+      "minimo": "1",
+      "maximo": "9999999999999999999999999999",
+      "incremento": "1",
+      "ciclo": "N",
+      "orden": "N",
+      "cache": "0"
+    },
+    "dependencias": []
+  }
+}

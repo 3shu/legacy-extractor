@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "REPORT_REGISTRY",
+    "origen": {
+      "fuente": "bd",
+      "archivo": "APP_DATA.lxbd.json",
+      "sha256": "b2b2bf88f99142ee834918cb1ace342a28103b03082205fb37e8c55f286440a3",
+      "linea": null
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "objeto_bd:tabla:APP_DATA.REPORT_REGISTRY",
+    "fuentes_usadas": [
+      "bd"
+    ],
+    "version_herramienta_oracle": "23.26.4.0.0",
+    "riesgos": [],
+    "tipo": "objeto_bd",
+    "esquema": "APP_DATA",
+    "tipo_objeto": "tabla",
+    "estado": "VALID",
+    "codigo": null,
+    "columnas": [
+      {
+        "nombre": "REPORT_KEY",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 64,
+        "precision": null,
+        "escala": null,
+        "nulo": false,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "TITLE",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 200,
+        "precision": null,
+        "escala": null,
+        "nulo": false,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "BASE_SQL",
+        "tipo_dato": "CLOB",
+        "longitud": null,
+        "precision": null,
+        "escala": null,
+        "nulo": false,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "COLUMNS_JSON",
+        "tipo_dato": "CLOB",
+        "longitud": null,
+        "precision": null,
+        "escala": null,
+        "nulo": false,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "SOURCE_PAGE",
+        "tipo_dato": "NUMBER",
+        "longitud": null,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "SYS_C008955",
+        "tipo": "pk",
+        "columnas": [
+          "REPORT_KEY"
+        ],
+        "tabla_referenciada": null,
+        "columnas_referenciadas": [],
+        "condicion": null,
+        "regla_borrado": null
+      }
+    ],
+    "tabla_trigger": null,
+    "propiedades": {},
+    "dependencias": []
+  }
+}

@@ -1,0 +1,12 @@
+lov categories-category-name (
+    name: CATEGORIES.CATEGORY_NAME
+    source {
+        tableName: CATEGORIES
+    }
+    columnMapping {
+        return: CATEGORY_ID
+        display: CATEGORY_NAME
+        defaultSort: CATEGORY_NAME
+    }
+)
+

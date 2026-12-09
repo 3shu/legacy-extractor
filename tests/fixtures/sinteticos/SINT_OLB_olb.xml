@@ -1,0 +1,15 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Module version="122010400" xmlns="http://xmlns.oracle.com/Forms">
+   <ObjectLibrary Name="SINT_OLB" ObjectCount="3">
+      <ObjectLibraryTab Name="ESTANDAR" Label="Estándar" ObjectCount="2">
+         <VisualAttribute Name="VA_OBLIGATORIO" BackColor="yellow" FontWeight="Bold"/>
+         <ProgramUnit Name="VALIDA_RUT" ProgramUnitText="PROCEDURE Valida_Rut(p VARCHAR2) IS&amp;#10;BEGIN&amp;#10;  IF p IS NULL THEN&amp;#10;    RAISE FORM_TRIGGER_FAILURE;&amp;#10;  END IF;&amp;#10;END;" ProgramUnitType="Procedure"/>
+      </ObjectLibraryTab>
+      <ObjectLibraryTab Name="BLOQUES" Label="Bloques" ObjectCount="1">
+         <Block Name="BLK_AUDITORIA" DatabaseBlock="false">
+            <Item Name="USUARIO" MaximumLength="30" ItemType="Display Item" DataType="Char"/>
+            <Trigger Name="WHEN-NEW-BLOCK-INSTANCE" TriggerText=":BLK_AUDITORIA.USUARIO := USER;"/>
+         </Block>
+      </ObjectLibraryTab>
+   </ObjectLibrary>
+</Module>

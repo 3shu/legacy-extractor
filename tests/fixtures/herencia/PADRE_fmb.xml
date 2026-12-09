@@ -1,0 +1,14 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Module version="122010400" xmlns="http://xmlns.oracle.com/Forms">
+   <FormModule Name="PADRE">
+      <Block Name="TB_CTRL" DatabaseBlock="false">
+         <Item Name="BTN_ULTIMO" ItemType="Push Button">
+            <Trigger Name="WHEN-BUTTON-PRESSED" TriggerText="LAST_RECORD;"/>
+         </Item>
+      </Block>
+      <ProgramUnit Name="P_COMUN" ProgramUnitType="Procedure" ProgramUnitText="PROCEDURE P_COMUN IS&amp;#10;BEGIN&amp;#10;  NULL;&amp;#10;END;"/>
+      <Trigger Name="KEY-PRVBLK" DirtyInfo="true"/>
+      <Trigger Name="ON-ERROR" TriggerText="MESSAGE(ERROR_TEXT);"/>
+      <Trigger Name="KEY-EXIT" ParentModule="ABUELO" ParentModuleType="12" ParentName="KEY-EXIT" ParentFilename="ABUELO.FMB" ParentType="37"/>
+   </FormModule>
+</Module>

@@ -1,0 +1,5 @@
+{
+  "elemento": "WHEN-VALIDATE-ITEM",
+  "nivel": "item",
+  "patron": "validar_condicion@1"
+}

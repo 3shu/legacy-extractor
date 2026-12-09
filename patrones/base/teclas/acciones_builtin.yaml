@@ -1,0 +1,21 @@
+id: acciones_builtin
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: Secuencia de built-ins de navegación o acción estándar (DO_KEY, GO_BLOCK, NEXT_ITEM, LIST_VALUES, EXECUTE_QUERY, HIDE_WINDOW...) con argumentos literales
+aplica_a:
+  triggers:
+  - KEY-*
+  - WHEN-BUTTON-PRESSED
+  - WHEN-WINDOW-CLOSED
+  - WHEN-NEW-FORM-INSTANCE
+  - WHEN-NEW-BLOCK-INSTANCE
+  - WHEN-NEW-ITEM-INSTANCE
+  - WHEN-MOUSE-DOUBLECLICK
+  - PRE-FORM
+  - POST-FORM
+firma: '[+ {accion=NEXT_ITEM|PREVIOUS_ITEM|NEXT_RECORD|PREVIOUS_RECORD|NEXT_BLOCK|PREVIOUS_BLOCK|FIRST_RECORD|LAST_RECORD|UP|DOWN|CREATE_RECORD|DELETE_RECORD|CLEAR_RECORD|DUPLICATE_RECORD|CLEAR_BLOCK|CLEAR_FORM|COMMIT_FORM|EXECUTE_QUERY|ENTER_QUERY|LIST_VALUES|EXIT_FORM|EDIT_TEXTITEM|SHOW_KEYS|PRINT|BELL|SCROLL_UP|SCROLL_DOWN|DO_KEY|GO_BLOCK|GO_ITEM|GO_RECORD|GO_FORM|HIDE_WINDOW|SHOW_WINDOW|SET_APPLICATION_PROPERTY|SYNCHRONIZE|NEXT_SET|CLEAR_ITEM|CLEAR_EOL|HIDE_VIEW|SHOW_VIEW|SHOW_LOV|SELECT_RECORDS|SET_INPUT_FOCUS} [? ( {arg:token} [* , {arg2:token} *] ) ?] ; +]'
+prioridad: 20
+destinos:
+  react: Acción estándar del componente (paginación, foco, abrir/cerrar sección, consultar) según la convención de la app
+  apex: Acción dinámica estándar (navegar, refrescar región, cerrar diálogo)

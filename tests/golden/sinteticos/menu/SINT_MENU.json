@@ -1,0 +1,328 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "SINT_MENU",
+    "origen": {
+      "fuente": "xml_oficial",
+      "archivo": "SINT_MENU_mmb.xml",
+      "sha256": "88bf062a4b47a59883e5a3172589dd548a09710a38704659fe28872cc6b17645",
+      "linea": 3
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "menu:SINT_MENU",
+    "fuentes_usadas": [
+      "xml_oficial"
+    ],
+    "version_herramienta_oracle": "12.2.1.4.0",
+    "riesgos": [
+      {
+        "tipo": "seguridad_menu",
+        "nivel": "medio",
+        "descripcion": "Seguridad de menú por roles de BD: llevar a la autorización de la aplicación (roles del usuario autenticado)",
+        "evidencias": [
+          "usa_seguridad",
+          "rol ADMIN",
+          "rol SUSCRIPTOR",
+          "MENU_POLIZAS/EMITIR: SUSCRIPTOR"
+        ]
+      },
+      {
+        "tipo": "alto_riesgo",
+        "nivel": "alto",
+        "descripcion": "Funciones sin equivalente directo en una aplicación web (archivos, host, OLE, timers...)",
+        "evidencias": [
+          "MENU_POLIZAS/REPORTE (línea 1): HOST"
+        ]
+      },
+      {
+        "tipo": "sesion",
+        "nivel": "alto",
+        "descripcion": "Depende de la sesión de BD (USER, SYS_CONTEXT, LOGON...): con un pool de conexiones la sesión es la del pool; pasar el usuario autenticado de forma explícita",
+        "evidencias": [
+          "codigo_inicio (línea 1): USER"
+        ]
+      }
+    ],
+    "tipo": "menu",
+    "menu_principal": "MENU_PRINCIPAL",
+    "menus": [
+      {
+        "nombre": "MENU_PRINCIPAL",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SINT_MENU_mmb.xml",
+          "sha256": "88bf062a4b47a59883e5a3172589dd548a09710a38704659fe28872cc6b17645",
+          "linea": 7
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "items": [
+          {
+            "nombre": "POLIZAS",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "SINT_MENU_mmb.xml",
+              "sha256": "88bf062a4b47a59883e5a3172589dd548a09710a38704659fe28872cc6b17645",
+              "linea": 8
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "etiqueta": "Pólizas",
+            "tipo_comando": "menu",
+            "codigo": null,
+            "submenu": "MENU_POLIZAS",
+            "roles": [],
+            "formularios_llamados": []
+          },
+          {
+            "nombre": "SEP1",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "SINT_MENU_mmb.xml",
+              "sha256": "88bf062a4b47a59883e5a3172589dd548a09710a38704659fe28872cc6b17645",
+              "linea": 9
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "etiqueta": "<New_Item>",
+            "tipo_comando": "nulo",
+            "codigo": null,
+            "submenu": null,
+            "roles": [],
+            "formularios_llamados": []
+          },
+          {
+            "nombre": "SALIR",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "SINT_MENU_mmb.xml",
+              "sha256": "88bf062a4b47a59883e5a3172589dd548a09710a38704659fe28872cc6b17645",
+              "linea": 10
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "etiqueta": "Salir",
+            "tipo_comando": "plsql",
+            "codigo": {
+              "texto": "EXIT_FORM(ASK_COMMIT);",
+              "lineas": 1,
+              "linea_inicio_archivo": 10,
+              "hallazgos": [
+                {
+                  "categoria": "navegacion",
+                  "simbolo": "EXIT_FORM",
+                  "acceso": null,
+                  "argumentos": [
+                    null
+                  ],
+                  "propiedad": null,
+                  "valor": null,
+                  "linea": 1,
+                  "columna": 1,
+                  "riesgo": null
+                }
+              ]
+            },
+            "submenu": null,
+            "roles": [],
+            "formularios_llamados": []
+          }
+        ]
+      },
+      {
+        "nombre": "MENU_POLIZAS",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SINT_MENU_mmb.xml",
+          "sha256": "88bf062a4b47a59883e5a3172589dd548a09710a38704659fe28872cc6b17645",
+          "linea": 12
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "items": [
+          {
+            "nombre": "EMITIR",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "SINT_MENU_mmb.xml",
+              "sha256": "88bf062a4b47a59883e5a3172589dd548a09710a38704659fe28872cc6b17645",
+              "linea": 13
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "etiqueta": "Emitir & cotizar",
+            "tipo_comando": "plsql",
+            "codigo": {
+              "texto": "IF :GLOBAL.RAMO = 'AUTOS' THEN\n  CALL_FORM('C:\\acsel\\forms\\EMISION.fmx', NO_HIDE);\nELSE\n  OPEN_FORM('/u01/forms/COTIZA');\nEND IF;",
+              "lineas": 5,
+              "linea_inicio_archivo": 13,
+              "hallazgos": [
+                {
+                  "categoria": "variable_global",
+                  "simbolo": ":GLOBAL.RAMO",
+                  "acceso": "lectura",
+                  "argumentos": [],
+                  "propiedad": null,
+                  "valor": null,
+                  "linea": 1,
+                  "columna": 4,
+                  "riesgo": null
+                },
+                {
+                  "categoria": "navegacion",
+                  "simbolo": "CALL_FORM",
+                  "acceso": null,
+                  "argumentos": [
+                    "C:\\acsel\\forms\\EMISION.fmx",
+                    null
+                  ],
+                  "propiedad": null,
+                  "valor": "EMISION",
+                  "linea": 2,
+                  "columna": 3,
+                  "riesgo": "medio"
+                },
+                {
+                  "categoria": "navegacion",
+                  "simbolo": "OPEN_FORM",
+                  "acceso": null,
+                  "argumentos": [
+                    "/u01/forms/COTIZA"
+                  ],
+                  "propiedad": null,
+                  "valor": "COTIZA",
+                  "linea": 4,
+                  "columna": 3,
+                  "riesgo": "medio"
+                }
+              ]
+            },
+            "submenu": null,
+            "roles": [
+              "SUSCRIPTOR"
+            ],
+            "formularios_llamados": [
+              "COTIZA",
+              "EMISION"
+            ]
+          },
+          {
+            "nombre": "REPORTE",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "SINT_MENU_mmb.xml",
+              "sha256": "88bf062a4b47a59883e5a3172589dd548a09710a38704659fe28872cc6b17645",
+              "linea": 16
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "etiqueta": "Reporte",
+            "tipo_comando": "plsql",
+            "codigo": {
+              "texto": "HOST('lpr /tmp/x.txt');",
+              "lineas": 1,
+              "linea_inicio_archivo": 16,
+              "hallazgos": [
+                {
+                  "categoria": "alto_riesgo",
+                  "simbolo": "HOST",
+                  "acceso": null,
+                  "argumentos": [
+                    "lpr /tmp/x.txt"
+                  ],
+                  "propiedad": null,
+                  "valor": null,
+                  "linea": 1,
+                  "columna": 1,
+                  "riesgo": "alto"
+                }
+              ]
+            },
+            "submenu": null,
+            "roles": [],
+            "formularios_llamados": []
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "ADMIN",
+      "SUSCRIPTOR"
+    ],
+    "usa_seguridad": true,
+    "codigo_inicio": {
+      "texto": ":GLOBAL.USUARIO := USER;\n:GLOBAL.RAMO := 'AUTOS';",
+      "lineas": 2,
+      "linea_inicio_archivo": 3,
+      "hallazgos": [
+        {
+          "categoria": "variable_global",
+          "simbolo": ":GLOBAL.USUARIO",
+          "acceso": "escritura",
+          "argumentos": [],
+          "propiedad": null,
+          "valor": null,
+          "linea": 1,
+          "columna": 1,
+          "riesgo": null
+        },
+        {
+          "categoria": "sesion_bd",
+          "simbolo": "USER",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": null,
+          "linea": 1,
+          "columna": 20,
+          "riesgo": "alto"
+        },
+        {
+          "categoria": "variable_global",
+          "simbolo": ":GLOBAL.RAMO",
+          "acceso": "escritura",
+          "argumentos": [],
+          "propiedad": null,
+          "valor": null,
+          "linea": 2,
+          "columna": 1,
+          "riesgo": null
+        }
+      ]
+    },
+    "librerias_adjuntas": [
+      "LIBPRUEBA"
+    ],
+    "unidades_programa": [
+      {
+        "nombre": "PERMITIDO",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SINT_MENU_mmb.xml",
+          "sha256": "88bf062a4b47a59883e5a3172589dd548a09710a38704659fe28872cc6b17645",
+          "linea": 18
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "funcion",
+        "codigo": {
+          "texto": "FUNCTION Permitido(p_rol VARCHAR2) RETURN BOOLEAN IS\nBEGIN\n  RETURN p_rol = 'ADMIN';\nEND;",
+          "lineas": 4,
+          "linea_inicio_archivo": 18,
+          "hallazgos": []
+        },
+        "hereda_de": null
+      }
+    ]
+  }
+}

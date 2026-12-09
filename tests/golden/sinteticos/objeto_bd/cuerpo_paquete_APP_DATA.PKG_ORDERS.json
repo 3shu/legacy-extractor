@@ -1,0 +1,266 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "PKG_ORDERS",
+    "origen": {
+      "fuente": "bd",
+      "archivo": "APP_DATA.lxbd.json",
+      "sha256": "b2b2bf88f99142ee834918cb1ace342a28103b03082205fb37e8c55f286440a3",
+      "linea": null
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "objeto_bd:cuerpo_paquete:APP_DATA.PKG_ORDERS",
+    "fuentes_usadas": [
+      "bd"
+    ],
+    "version_herramienta_oracle": "23.26.4.0.0",
+    "riesgos": [
+      {
+        "tipo": "bloqueo",
+        "nivel": "medio",
+        "descripcion": "Bloqueo explícito: revisar la duración de la transacción con un pool de conexiones",
+        "evidencias": [
+          "PKG_ORDERS (línea 16): FOR UPDATE"
+        ]
+      }
+    ],
+    "tipo": "objeto_bd",
+    "esquema": "APP_DATA",
+    "tipo_objeto": "cuerpo_paquete",
+    "estado": "VALID",
+    "codigo": {
+      "texto": "PACKAGE BODY pkg_orders AS\n\n  FUNCTION can_transition(p_from VARCHAR2, p_to VARCHAR2) RETURN BOOLEAN IS\n  BEGIN\n    RETURN (p_from = 'Open'      AND p_to IN ('Confirmed', 'Cancelled'))\n        OR (p_from = 'Confirmed' AND p_to IN ('Ready', 'Cancelled'))\n        OR (p_from = 'Ready'     AND p_to IN ('Paid', 'Cancelled'));\n  END;\n\n  PROCEDURE set_status(p_order_id NUMBER, p_new_status VARCHAR2,\n                       p_reason VARCHAR2 DEFAULT NULL,\n                       p_pay_method VARCHAR2 DEFAULT 'Cash') IS\n    v_cur   Orders.Statues%TYPE;\n    v_sub   NUMBER; v_disc NUMBER; v_gst NUMBER; v_qst NUMBER; v_tot NUMBER;\n  BEGIN\n    SELECT Statues INTO v_cur FROM Orders WHERE Order_ID = p_order_id FOR UPDATE;\n\n    IF NOT can_transition(v_cur, p_new_status) THEN\n      RAISE_APPLICATION_ERROR(-20002,\n        'Invalid status transition: \"' || v_cur || '\" -> \"' || p_new_status || '\"');\n    END IF;\n\n    IF p_new_status = 'Cancelled' AND (p_reason IS NULL OR TRIM(p_reason) IS NULL) THEN\n      RAISE_APPLICATION_ERROR(-20003, 'A cancellation reason is required');\n    END IF;\n\n    IF p_new_status = 'Confirmed' THEN\n      pkg_pricing.order_totals(p_order_id, v_sub, v_disc, v_gst, v_qst, v_tot);\n      UPDATE Orders\n         SET Total_Amount = v_sub, Discount = v_disc, Final_Amount = v_tot\n       WHERE Order_ID = p_order_id;\n    ELSIF p_new_status = 'Cancelled' THEN\n      -- put every line back into stock; lines are frozen after Open, so this\n      -- is the single restock point (see trg_items_status_guard)\n      FOR l IN (SELECT Product_id_fk, Quantity FROM Order_Items\n                 WHERE Order_id_fk = p_order_id) LOOP\n        UPDATE Products SET Stock_Qty = Stock_Qty + l.Quantity\n         WHERE Product_ID = l.Product_id_fk;\n      END LOOP;\n      UPDATE Orders SET Cancel_Reason = p_reason WHERE Order_ID = p_order_id;\n    ELSIF p_new_status = 'Paid' THEN\n      SELECT NVL(Final_Amount, 0) INTO v_tot FROM Orders WHERE Order_ID = p_order_id;\n      INSERT INTO Payments (Payment_ID, Order_id_fk, Payment_Method, Amount_Payed, Payment_Date)\n      VALUES (pay_seq.NEXTVAL, p_order_id, p_pay_method, v_tot, SYSDATE);\n    END IF;\n\n    UPDATE Orders SET Statues = p_new_status WHERE Order_ID = p_order_id;\n  EXCEPTION WHEN NO_DATA_FOUND THEN\n    RAISE_APPLICATION_ERROR(-20006, 'Unknown order id ' || p_order_id);\n  END;\n\nEND pkg_orders;",
+      "lineas": 52,
+      "linea_inicio_archivo": null,
+      "hallazgos": [
+        {
+          "categoria": "consulta",
+          "simbolo": "SELECT",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": "ORDERS",
+          "linea": 16,
+          "columna": 5,
+          "riesgo": null
+        },
+        {
+          "categoria": "bloqueo",
+          "simbolo": "FOR UPDATE",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": null,
+          "linea": 16,
+          "columna": 71,
+          "riesgo": "medio"
+        },
+        {
+          "categoria": "llamada",
+          "simbolo": "CAN_TRANSITION",
+          "acceso": null,
+          "argumentos": [
+            null,
+            null
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 18,
+          "columna": 12,
+          "riesgo": null
+        },
+        {
+          "categoria": "control_errores",
+          "simbolo": "RAISE_APPLICATION_ERROR",
+          "acceso": null,
+          "argumentos": [
+            "-20002",
+            null
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 19,
+          "columna": 7,
+          "riesgo": null
+        },
+        {
+          "categoria": "control_errores",
+          "simbolo": "RAISE_APPLICATION_ERROR",
+          "acceso": null,
+          "argumentos": [
+            "-20003",
+            "A cancellation reason is required"
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 24,
+          "columna": 7,
+          "riesgo": null
+        },
+        {
+          "categoria": "llamada",
+          "simbolo": "PKG_PRICING.ORDER_TOTALS",
+          "acceso": null,
+          "argumentos": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 28,
+          "columna": 7,
+          "riesgo": null
+        },
+        {
+          "categoria": "consulta",
+          "simbolo": "UPDATE",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": "ORDERS",
+          "linea": 29,
+          "columna": 7,
+          "riesgo": null
+        },
+        {
+          "categoria": "consulta",
+          "simbolo": "SELECT",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": "ORDER_ITEMS",
+          "linea": 35,
+          "columna": 17,
+          "riesgo": null
+        },
+        {
+          "categoria": "consulta",
+          "simbolo": "UPDATE",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": "PRODUCTS",
+          "linea": 37,
+          "columna": 9,
+          "riesgo": null
+        },
+        {
+          "categoria": "consulta",
+          "simbolo": "UPDATE",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": "ORDERS",
+          "linea": 40,
+          "columna": 7,
+          "riesgo": null
+        },
+        {
+          "categoria": "consulta",
+          "simbolo": "SELECT",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": "ORDERS",
+          "linea": 42,
+          "columna": 7,
+          "riesgo": null
+        },
+        {
+          "categoria": "consulta",
+          "simbolo": "INSERT",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": "PAYMENTS",
+          "linea": 43,
+          "columna": 7,
+          "riesgo": null
+        },
+        {
+          "categoria": "consulta",
+          "simbolo": "SECUENCIA",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": "PAY_SEQ",
+          "linea": 44,
+          "columna": 15,
+          "riesgo": null
+        },
+        {
+          "categoria": "consulta",
+          "simbolo": "UPDATE",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": "ORDERS",
+          "linea": 47,
+          "columna": 5,
+          "riesgo": null
+        },
+        {
+          "categoria": "control_errores",
+          "simbolo": "RAISE_APPLICATION_ERROR",
+          "acceso": null,
+          "argumentos": [
+            "-20006",
+            null
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 49,
+          "columna": 5,
+          "riesgo": null
+        }
+      ]
+    },
+    "columnas": [],
+    "restricciones": [],
+    "tabla_trigger": null,
+    "propiedades": {},
+    "dependencias": [
+      {
+        "tipo": "TABLE",
+        "nombre": "ORDERS",
+        "esquema": "APP_DATA"
+      },
+      {
+        "tipo": "TABLE",
+        "nombre": "ORDER_ITEMS",
+        "esquema": "APP_DATA"
+      },
+      {
+        "tipo": "TABLE",
+        "nombre": "PAYMENTS",
+        "esquema": "APP_DATA"
+      },
+      {
+        "tipo": "SEQUENCE",
+        "nombre": "PAY_SEQ",
+        "esquema": "APP_DATA"
+      },
+      {
+        "tipo": "PACKAGE",
+        "nombre": "PKG_ORDERS",
+        "esquema": "APP_DATA"
+      },
+      {
+        "tipo": "PACKAGE",
+        "nombre": "PKG_PRICING",
+        "esquema": "APP_DATA"
+      },
+      {
+        "tipo": "TABLE",
+        "nombre": "PRODUCTS",
+        "esquema": "APP_DATA"
+      }
+    ]
+  }
+}

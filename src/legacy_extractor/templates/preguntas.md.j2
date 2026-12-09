@@ -1,0 +1,20 @@
+# Preguntas abiertas
+
+Lo que la herramienta no pudo extraer o resolver y una persona debe confirmar: campos no extraídos,
+diferencias entre fuentes, referencias que no están en la entrada, rutinas desconocidas y confianza baja.
+Nada de esto se inventa ni se completa automáticamente.
+
+{% for m in modulos if m.artefactos %}
+## Módulo {{ m.nombre }}
+
+{% for a in m.artefactos %}
+### [{{ a.id }}]({{ a.doc }})
+
+{% for p in a.preguntas %}
+- {{ p }}
+{% endfor %}
+
+{% endfor %}
+{% else %}
+No hay preguntas abiertas.
+{% endfor %}

@@ -1,0 +1,19 @@
+id: asignar_items
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: Solo asignaciones de ítems desde otros ítems, literales, USER o SYSDATE (p. ej. claves del maestro o auditoría en PRE-INSERT)
+aplica_a:
+  triggers:
+  - PRE-*
+  - POST-*
+  - WHEN-*
+  - KEY-*
+  - ON-*
+firma: '[+ {destino:bind} := {origen:valor} ; +]'
+prioridad: 50
+restricciones:
+- item_existe: '{destino}'
+destinos:
+  react: Valores por defecto o copiados en el servicio (al crear) o en el formulario
+  apex: Valor por defecto / proceso antes de insertar

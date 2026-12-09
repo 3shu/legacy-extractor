@@ -1,0 +1,22 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Module version="122010400" xmlns="http://xmlns.oracle.com/Forms">
+   <FormModule Name="HIJO">
+      <Block Name="TB_CTRL" ParentModule="Padre" ParentModuleType="12" ParentName="TB_CTRL" ParentFilename="Padre" DirtyInfo="true" ParentType="3">
+         <Item Name="BTN_ULTIMO" DirtyInfo="true" SubclassSubObject="true">
+            <Trigger Name="WHEN-BUTTON-PRESSED" DirtyInfo="true" SubclassSubObject="true"/>
+         </Item>
+      </Block>
+      <ObjectGroup Name="STD" ParentModule="PADRE" ParentModuleType="12" ParentName="STD" ParentFilename="PADRE.FMB" DirtyInfo="true" ParentType="23">
+         <ObjectGroupChild Name="ON-ERROR" SubclassSubObject="true"/>
+         <ObjectGroupChild Name="AL_FALTA" SubclassSubObject="true"/>
+         <ObjectGroupChild Name="TOOLBAR" SubclassSubObject="true"/>
+      </ObjectGroup>
+      <ProgramUnit Name="P_COMUN" ParentModule="PADRE" ParentModuleType="12" ParentName="P_COMUN" ParentFilename="PADRE.FMB" ParentType="28"/>
+      <Trigger Name="KEY-PRVBLK" ParentModule="PADRE" ParentModuleType="12" ParentName="KEY-PRVBLK" ParentFilename="PADRE.FMB" DirtyInfo="true" ParentType="37"/>
+      <Trigger Name="WHEN-NEW-ITEM-INSTANCE" ParentModule="PADRE" ParentModuleType="12" ParentName="WHEN-NEW-ITEM-INSTANCE" ParentFilename="PADRE.FMB" DirtyInfo="true" ParentType="37"/>
+      <Trigger Name="ON-ERROR" ParentModule="PADRE" ParentModuleType="12" ParentName="ON-ERROR" ParentFilename="PADRE.FMB" DirtyInfo="true" ParentType="37"/>
+      <Trigger Name="KEY-EXIT" ParentModule="PADRE" ParentModuleType="12" ParentName="KEY-EXIT" ParentFilename="PADRE.FMB" DirtyInfo="true" ParentType="37"/>
+      <Trigger Name="ON-MESSAGE" ParentModule="AUSENTE" ParentModuleType="12" ParentName="ON-MESSAGE" ParentFilename="AUSENTE.FMB" DirtyInfo="true" ParentType="37"/>
+      <Trigger Name="WHEN-NEW-FORM-INSTANCE" ParentModule="PADRE" ParentModuleType="12" ParentName="WHEN-NEW-FORM-INSTANCE" ParentFilename="PADRE.FMB" TriggerText="GO_BLOCK('TB_CTRL');" ParentType="37"/>
+   </FormModule>
+</Module>

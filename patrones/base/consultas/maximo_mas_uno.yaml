@@ -1,0 +1,15 @@
+id: maximo_mas_uno
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: PRE-INSERT que calcula MAX + 1 de una columna
+aplica_a:
+  triggers:
+  - PRE-INSERT
+  - WHEN-CREATE-RECORD
+firma: SELECT NVL ( MAX ( {columna} ) , {inicial:numero} ) + {incremento:numero} INTO {destino:bind} FROM {tabla} [? WHERE {condicion*} ?] ;
+restricciones:
+- tabla_existe: '{tabla}'
+destinos:
+  react: 'Correlativo calculado en el servicio dentro de la transacción (riesgo de concurrencia: revisar)'
+  apex: Proceso antes de insertar que calcula el correlativo

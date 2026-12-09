@@ -1,0 +1,12 @@
+id: relacion_limpiar_detalles
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: ON-CLEAR-DETAILS generado por Forms
+aplica_a:
+  triggers:
+  - ON-CLEAR-DETAILS
+firma: BEGIN {limpiar:rutina} ; END ;
+destinos:
+  react: 'Maestro-detalle: limpiar el detalle al cambiar el maestro'
+  apex: Región detalle dependiente del maestro

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "T_MONTO",
+    "origen": {
+      "fuente": "bd",
+      "archivo": "LX_SINT.lxbd.json",
+      "sha256": "a00fe60625bca3ec12119a6d8730b9a92e6ed6e4d1161c73247f1863f39b6b84",
+      "linea": null
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "objeto_bd:tipo:LX_SINT.T_MONTO",
+    "fuentes_usadas": [
+      "bd"
+    ],
+    "version_herramienta_oracle": "23.26.4.0.0",
+    "riesgos": [],
+    "tipo": "objeto_bd",
+    "esquema": "LX_SINT",
+    "tipo_objeto": "tipo",
+    "estado": "VALID",
+    "codigo": {
+      "texto": "TYPE t_monto AS OBJECT (\n  importe NUMBER(12,2),\n  moneda  VARCHAR2(3),\n  MEMBER FUNCTION en_texto RETURN VARCHAR2\n);",
+      "lineas": 5,
+      "linea_inicio_archivo": null,
+      "hallazgos": []
+    },
+    "columnas": [],
+    "restricciones": [],
+    "tabla_trigger": null,
+    "propiedades": {},
+    "dependencias": []
+  }
+}

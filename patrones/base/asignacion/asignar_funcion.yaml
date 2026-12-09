@@ -1,0 +1,18 @@
+id: asignar_funcion
+version: 1
+estado: verificado
+categoria: delegacion
+descripcion: Asigna a un ítem el resultado de una función (unidad, librería o BD) con argumentos simples
+aplica_a:
+  triggers:
+  - POST-QUERY
+  - WHEN-VALIDATE-ITEM
+  - WHEN-NEW-RECORD-INSTANCE
+  - PRE-*
+  - POST-CHANGE
+firma: '[+ {destino:bind} := {funcion:rutina} [? . {sub} ?] ( {args*} ) ; +]'
+restricciones:
+- item_del_bloque: '{destino}'
+destinos:
+  react: Columna calculada en la consulta o llamada a la función migrada
+  apex: Columna con función en la consulta de la región

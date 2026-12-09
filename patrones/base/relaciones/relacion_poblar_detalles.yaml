@@ -1,0 +1,12 @@
+id: relacion_poblar_detalles
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: ON-POPULATE-DETAILS generado por Forms para una o más relaciones
+aplica_a:
+  triggers:
+  - ON-POPULATE-DETAILS
+firma: DECLARE {modo} VARCHAR2 ( {n1:numero} ) := {b1:bind} ; {item_actual} VARCHAR2 ( {n2:numero} ) := {b2:bind} ; {rel} {tipo_rel} ; BEGIN IF ( {modo} = {s1:cadena} OR {modo} = {s2:cadena} ) THEN RETURN ; END IF ; [+ IF ( ( {clave:bind} IS NOT NULL ) [* OR ( {claves:bind} IS NOT NULL ) *] ) THEN {rel} := FIND_RELATION ( {relacion:cadena} ) ; {consultar:rutina} ( {rel} , {detalle:cadena} ) ; END IF ; +] IF ( {b3:bind} <> {item_actual} ) THEN GO_ITEM ( {item_actual} ) ; {comprobar:rutina} ; END IF ; END ;
+destinos:
+  react: 'Maestro-detalle: el detalle se consulta al cambiar el maestro'
+  apex: Región detalle con filtro por el maestro

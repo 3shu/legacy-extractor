@@ -1,0 +1,622 @@
+{
+ "columnas": [
+  {
+   "char_length": 30,
+   "char_used": "B",
+   "column_id": 1,
+   "column_name": "TABLA",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "AUDITORIA"
+  },
+  {
+   "char_length": 1,
+   "char_used": "B",
+   "column_id": 2,
+   "column_name": "OPERACION",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "AUDITORIA"
+  },
+  {
+   "char_length": 40,
+   "char_used": "B",
+   "column_id": 3,
+   "column_name": "CLAVE",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "AUDITORIA"
+  },
+  {
+   "char_length": 128,
+   "char_used": "B",
+   "column_id": 4,
+   "column_name": "USUARIO",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "AUDITORIA"
+  },
+  {
+   "char_length": 128,
+   "char_used": "B",
+   "column_id": 5,
+   "column_name": "TERMINAL",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "AUDITORIA"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 6,
+   "column_name": "FECHA",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "DATE",
+   "nullable": "Y",
+   "table_name": "AUDITORIA"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 1,
+   "column_name": "CLIENTE_ID",
+   "data_default": null,
+   "data_precision": 10,
+   "data_scale": 0,
+   "data_type": "NUMBER",
+   "nullable": "N",
+   "table_name": "CLIENTES"
+  },
+  {
+   "char_length": 100,
+   "char_used": "C",
+   "column_id": 2,
+   "column_name": "NOMBRE",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "N",
+   "table_name": "CLIENTES"
+  },
+  {
+   "char_length": 20,
+   "char_used": "B",
+   "column_id": 3,
+   "column_name": "DOCUMENTO",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "CLIENTES"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 1,
+   "column_name": "POLIZA_ID",
+   "data_default": null,
+   "data_precision": 10,
+   "data_scale": 0,
+   "data_type": "NUMBER",
+   "nullable": "N",
+   "table_name": "POLIZAS"
+  },
+  {
+   "char_length": 20,
+   "char_used": "B",
+   "column_id": 2,
+   "column_name": "NUMERO",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "N",
+   "table_name": "POLIZAS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 3,
+   "column_name": "CLIENTE_ID",
+   "data_default": null,
+   "data_precision": 10,
+   "data_scale": 0,
+   "data_type": "NUMBER",
+   "nullable": "N",
+   "table_name": "POLIZAS"
+  },
+  {
+   "char_length": 10,
+   "char_used": "B",
+   "column_id": 4,
+   "column_name": "ESTADO",
+   "data_default": "'VIGENTE'\n             ",
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "POLIZAS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 5,
+   "column_name": "PRIMA",
+   "data_default": null,
+   "data_precision": 12,
+   "data_scale": 2,
+   "data_type": "NUMBER",
+   "nullable": "Y",
+   "table_name": "POLIZAS"
+  },
+  {
+   "char_length": 128,
+   "char_used": "B",
+   "column_id": 6,
+   "column_name": "CREADO_POR",
+   "data_default": "USER",
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "POLIZAS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 7,
+   "column_name": "CREADO_EN",
+   "data_default": "SYSDATE\n",
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "DATE",
+   "nullable": "Y",
+   "table_name": "POLIZAS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 1,
+   "column_name": "POLIZA_ID",
+   "data_default": null,
+   "data_precision": 10,
+   "data_scale": 0,
+   "data_type": "NUMBER",
+   "nullable": "N",
+   "table_name": "V_POLIZAS_VIGENTES"
+  },
+  {
+   "char_length": 20,
+   "char_used": "B",
+   "column_id": 2,
+   "column_name": "NUMERO",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "N",
+   "table_name": "V_POLIZAS_VIGENTES"
+  },
+  {
+   "char_length": 100,
+   "char_used": "C",
+   "column_id": 3,
+   "column_name": "NOMBRE",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "N",
+   "table_name": "V_POLIZAS_VIGENTES"
+  }
+ ],
+ "columnas_restriccion": [
+  {
+   "column_name": "ESTADO",
+   "constraint_name": "CK_POLIZAS_ESTADO"
+  },
+  {
+   "column_name": "CLIENTE_ID",
+   "constraint_name": "FK_POLIZAS_CLIENTE"
+  },
+  {
+   "column_name": "CLIENTE_ID",
+   "constraint_name": "PK_CLIENTES"
+  },
+  {
+   "column_name": "POLIZA_ID",
+   "constraint_name": "PK_POLIZAS"
+  },
+  {
+   "column_name": "NOMBRE",
+   "constraint_name": "SYS_C008956"
+  },
+  {
+   "column_name": "NUMERO",
+   "constraint_name": "SYS_C008959"
+  },
+  {
+   "column_name": "CLIENTE_ID",
+   "constraint_name": "SYS_C008960"
+  },
+  {
+   "column_name": "DOCUMENTO",
+   "constraint_name": "UK_CLIENTES_DOCUMENTO"
+  }
+ ],
+ "dependencias": [
+  {
+   "name": "PKG_SESION",
+   "referenced_link_name": null,
+   "referenced_name": "POLIZAS",
+   "referenced_owner": "LX_SINT",
+   "referenced_type": "TABLE",
+   "type": "PACKAGE"
+  },
+  {
+   "name": "PKG_SESION",
+   "referenced_link_name": null,
+   "referenced_name": "PKG_SESION",
+   "referenced_owner": "LX_SINT",
+   "referenced_type": "PACKAGE",
+   "type": "PACKAGE BODY"
+  },
+  {
+   "name": "PRC_ANULAR_POLIZA",
+   "referenced_link_name": null,
+   "referenced_name": "PKG_SESION",
+   "referenced_owner": "LX_SINT",
+   "referenced_type": "PACKAGE",
+   "type": "PROCEDURE"
+  },
+  {
+   "name": "PRC_ANULAR_POLIZA",
+   "referenced_link_name": null,
+   "referenced_name": "POLIZAS",
+   "referenced_owner": "LX_SINT",
+   "referenced_type": "TABLE",
+   "type": "PROCEDURE"
+  },
+  {
+   "name": "PRC_ANULAR_POLIZA",
+   "referenced_link_name": null,
+   "referenced_name": "DBMS_LOCK",
+   "referenced_owner": "PUBLIC",
+   "referenced_type": "SYNONYM",
+   "type": "PROCEDURE"
+  },
+  {
+   "name": "CLI",
+   "referenced_link_name": null,
+   "referenced_name": "CLIENTES",
+   "referenced_owner": "LX_SINT",
+   "referenced_type": "TABLE",
+   "type": "SYNONYM"
+  },
+  {
+   "name": "TRG_POLIZAS_AUD",
+   "referenced_link_name": null,
+   "referenced_name": "AUDITORIA",
+   "referenced_owner": "LX_SINT",
+   "referenced_type": "TABLE",
+   "type": "TRIGGER"
+  },
+  {
+   "name": "TRG_POLIZAS_AUD",
+   "referenced_link_name": null,
+   "referenced_name": "POLIZAS",
+   "referenced_owner": "LX_SINT",
+   "referenced_type": "TABLE",
+   "type": "TRIGGER"
+  },
+  {
+   "name": "TRG_POLIZAS_BI",
+   "referenced_link_name": null,
+   "referenced_name": "POLIZAS",
+   "referenced_owner": "LX_SINT",
+   "referenced_type": "TABLE",
+   "type": "TRIGGER"
+  },
+  {
+   "name": "TRG_POLIZAS_BI",
+   "referenced_link_name": null,
+   "referenced_name": "SEQ_POLIZAS",
+   "referenced_owner": "LX_SINT",
+   "referenced_type": "SEQUENCE",
+   "type": "TRIGGER"
+  },
+  {
+   "name": "T_MONTO",
+   "referenced_link_name": null,
+   "referenced_name": "T_MONTO",
+   "referenced_owner": "LX_SINT",
+   "referenced_type": "TYPE",
+   "type": "TYPE BODY"
+  },
+  {
+   "name": "V_POLIZAS_VIGENTES",
+   "referenced_link_name": null,
+   "referenced_name": "CLIENTES",
+   "referenced_owner": "LX_SINT",
+   "referenced_type": "TABLE",
+   "type": "VIEW"
+  },
+  {
+   "name": "V_POLIZAS_VIGENTES",
+   "referenced_link_name": null,
+   "referenced_name": "POLIZAS",
+   "referenced_owner": "LX_SINT",
+   "referenced_type": "TABLE",
+   "type": "VIEW"
+  }
+ ],
+ "esquema": "LX_SINT",
+ "formato": "legacy-extractor/bd",
+ "fuente": [
+  {
+   "name": "FNC_INVALIDA",
+   "texto": "FUNCTION fnc_invalida RETURN NUMBER IS\n  v NUMBER;\nBEGIN\n  SELECT COUNT(*) INTO v FROM tabla_que_no_existe;\n  RETURN v;\nEND fnc_invalida;",
+   "type": "FUNCTION"
+  },
+  {
+   "name": "PKG_SESION",
+   "texto": "PACKAGE pkg_sesion AS\n  g_usuario      VARCHAR2(128);\n  c_max_intentos CONSTANT PLS_INTEGER := 3;\n  e_bloqueada    EXCEPTION;\n  TYPE t_ids IS TABLE OF NUMBER INDEX BY PLS_INTEGER;\n  CURSOR c_polizas (p_cliente NUMBER) IS\n    SELECT poliza_id FROM polizas WHERE cliente_id = p_cliente;\n  PROCEDURE iniciar;\n  FUNCTION contador RETURN NUMBER;\nEND pkg_sesion;",
+   "type": "PACKAGE"
+  },
+  {
+   "name": "PKG_SESION",
+   "texto": "PACKAGE BODY pkg_sesion AS\n  g_contador NUMBER := 0;\n  g_ids      t_ids;\n\n  PROCEDURE registrar (p_texto VARCHAR2) IS\n  BEGIN\n    g_contador := g_contador + 1;\n  END registrar;\n\n  PROCEDURE iniciar IS\n  BEGIN\n    g_usuario := SYS_CONTEXT('USERENV', 'SESSION_USER');\n    registrar('inicio');\n  END iniciar;\n\n  FUNCTION contador RETURN NUMBER IS\n  BEGIN\n    RETURN g_contador;\n  END contador;\nBEGIN\n  g_usuario := USER;\nEND pkg_sesion;",
+   "type": "PACKAGE BODY"
+  },
+  {
+   "name": "PRC_ANULAR_POLIZA",
+   "texto": "PROCEDURE prc_anular_poliza (p_poliza_id NUMBER, p_tabla VARCHAR2) IS\n  v_lock   INTEGER;\n  v_numero polizas.numero%TYPE;\nBEGIN\n  v_lock := DBMS_LOCK.REQUEST(p_poliza_id, DBMS_LOCK.X_MODE, 5, TRUE);\n  SELECT numero INTO v_numero FROM polizas WHERE poliza_id = p_poliza_id FOR UPDATE NOWAIT;\n  EXECUTE IMMEDIATE 'UPDATE ' || p_tabla || ' SET estado = ''ANULADA'' WHERE poliza_id = :1'\n    USING p_poliza_id;\n  pkg_sesion.iniciar;\n  COMMIT;\nEND prc_anular_poliza;",
+   "type": "PROCEDURE"
+  },
+  {
+   "name": "PRC_ENVUELTO",
+   "texto": "PROCEDURE         prc_envuelto wrapped \na000000\n369\nabcd\nabcd\nabcd\nabcd\nabcd\nabcd\nabcd\nabcd\nabcd\nabcd\nabcd\nabcd\nabcd\nabcd\nabcd\n7\n2b 61\nyhDaj9z+x9qQcJ0gFOPiQv/kWmUwg5nnm7+fMr2ywFwWFvJKrtfV1S7XPvrqpXQruMAy/tJe\npZmBCC0ruIHHLcmmpnwFdCk=\n",
+   "type": "PROCEDURE"
+  },
+  {
+   "name": "TRG_POLIZAS_AUD",
+   "texto": "TRIGGER trg_polizas_aud\nAFTER INSERT OR UPDATE OR DELETE ON polizas\nFOR EACH ROW\nDECLARE\n  v_op VARCHAR2(1);\nBEGIN\n  v_op := CASE WHEN INSERTING THEN 'I' WHEN UPDATING THEN 'U' ELSE 'D' END;\n  INSERT INTO auditoria (tabla, operacion, clave, usuario, terminal, fecha)\n  VALUES ('POLIZAS', v_op, NVL(:new.poliza_id, :old.poliza_id), USER,\n          SYS_CONTEXT('USERENV', 'TERMINAL'), SYSDATE);\nEND;",
+   "type": "TRIGGER"
+  },
+  {
+   "name": "TRG_POLIZAS_BI",
+   "texto": "TRIGGER trg_polizas_bi\nBEFORE INSERT ON polizas\nFOR EACH ROW\nWHEN (new.poliza_id IS NULL)\nBEGIN\n  :new.poliza_id := seq_polizas.NEXTVAL;\nEND;",
+   "type": "TRIGGER"
+  },
+  {
+   "name": "T_MONTO",
+   "texto": "TYPE t_monto AS OBJECT (\n  importe NUMBER(12,2),\n  moneda  VARCHAR2(3),\n  MEMBER FUNCTION en_texto RETURN VARCHAR2\n);",
+   "type": "TYPE"
+  },
+  {
+   "name": "T_MONTO",
+   "texto": "TYPE BODY t_monto AS\n  MEMBER FUNCTION en_texto RETURN VARCHAR2 IS\n  BEGIN\n    RETURN moneda || ' ' || TO_CHAR(importe, 'FM999G999G990D00');\n  END en_texto;\nEND;",
+   "type": "TYPE BODY"
+  }
+ ],
+ "objetos": [
+  {
+   "object_name": "FNC_INVALIDA",
+   "object_type": "FUNCTION",
+   "status": "INVALID"
+  },
+  {
+   "object_name": "PKG_SESION",
+   "object_type": "PACKAGE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "PKG_SESION",
+   "object_type": "PACKAGE BODY",
+   "status": "VALID"
+  },
+  {
+   "object_name": "PRC_ANULAR_POLIZA",
+   "object_type": "PROCEDURE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "PRC_ENVUELTO",
+   "object_type": "PROCEDURE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "SEQ_POLIZAS",
+   "object_type": "SEQUENCE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "CLI",
+   "object_type": "SYNONYM",
+   "status": "VALID"
+  },
+  {
+   "object_name": "AUDITORIA",
+   "object_type": "TABLE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "CLIENTES",
+   "object_type": "TABLE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "POLIZAS",
+   "object_type": "TABLE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "TRG_POLIZAS_AUD",
+   "object_type": "TRIGGER",
+   "status": "VALID"
+  },
+  {
+   "object_name": "TRG_POLIZAS_BI",
+   "object_type": "TRIGGER",
+   "status": "VALID"
+  },
+  {
+   "object_name": "T_MONTO",
+   "object_type": "TYPE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "T_MONTO",
+   "object_type": "TYPE BODY",
+   "status": "VALID"
+  },
+  {
+   "object_name": "V_POLIZAS_VIGENTES",
+   "object_type": "VIEW",
+   "status": "VALID"
+  }
+ ],
+ "referencias": [
+  {
+   "constraint_name": "FK_POLIZAS_CLIENTE",
+   "r_column": "CLIENTE_ID",
+   "r_owner": "LX_SINT",
+   "r_table": "CLIENTES"
+  }
+ ],
+ "restricciones": [
+  {
+   "constraint_name": "PK_CLIENTES",
+   "constraint_type": "P",
+   "delete_rule": null,
+   "search_condition": null,
+   "status": "ENABLED",
+   "table_name": "CLIENTES"
+  },
+  {
+   "constraint_name": "SYS_C008956",
+   "constraint_type": "C",
+   "delete_rule": null,
+   "search_condition": "\"NOMBRE\" IS NOT NULL",
+   "status": "ENABLED",
+   "table_name": "CLIENTES"
+  },
+  {
+   "constraint_name": "UK_CLIENTES_DOCUMENTO",
+   "constraint_type": "U",
+   "delete_rule": null,
+   "search_condition": null,
+   "status": "ENABLED",
+   "table_name": "CLIENTES"
+  },
+  {
+   "constraint_name": "CK_POLIZAS_ESTADO",
+   "constraint_type": "C",
+   "delete_rule": null,
+   "search_condition": "estado IN ('VIGENTE', 'ANULADA')",
+   "status": "ENABLED",
+   "table_name": "POLIZAS"
+  },
+  {
+   "constraint_name": "FK_POLIZAS_CLIENTE",
+   "constraint_type": "R",
+   "delete_rule": "CASCADE",
+   "search_condition": null,
+   "status": "ENABLED",
+   "table_name": "POLIZAS"
+  },
+  {
+   "constraint_name": "PK_POLIZAS",
+   "constraint_type": "P",
+   "delete_rule": null,
+   "search_condition": null,
+   "status": "ENABLED",
+   "table_name": "POLIZAS"
+  },
+  {
+   "constraint_name": "SYS_C008959",
+   "constraint_type": "C",
+   "delete_rule": null,
+   "search_condition": "\"NUMERO\" IS NOT NULL",
+   "status": "ENABLED",
+   "table_name": "POLIZAS"
+  },
+  {
+   "constraint_name": "SYS_C008960",
+   "constraint_type": "C",
+   "delete_rule": null,
+   "search_condition": "\"CLIENTE_ID\" IS NOT NULL",
+   "status": "ENABLED",
+   "table_name": "POLIZAS"
+  }
+ ],
+ "secuencias": [
+  {
+   "cache_size": 0,
+   "cycle_flag": "N",
+   "increment_by": 1,
+   "max_value": 9999999999999999999999999999,
+   "min_value": 1,
+   "order_flag": "N",
+   "sequence_name": "SEQ_POLIZAS"
+  }
+ ],
+ "sinonimos": [
+  {
+   "db_link": null,
+   "synonym_name": "CLI",
+   "table_name": "CLIENTES",
+   "table_owner": "LX_SINT"
+  }
+ ],
+ "triggers": [
+  {
+   "base_object_type": "TABLE",
+   "status": "ENABLED",
+   "table_name": "POLIZAS",
+   "table_owner": "LX_SINT",
+   "trigger_name": "TRG_POLIZAS_AUD",
+   "trigger_type": "AFTER EACH ROW",
+   "triggering_event": "INSERT OR UPDATE OR DELETE",
+   "when_clause": null
+  },
+  {
+   "base_object_type": "TABLE",
+   "status": "ENABLED",
+   "table_name": "POLIZAS",
+   "table_owner": "LX_SINT",
+   "trigger_name": "TRG_POLIZAS_BI",
+   "trigger_type": "BEFORE EACH ROW",
+   "triggering_event": "INSERT",
+   "when_clause": "new.poliza_id IS NULL"
+  }
+ ],
+ "version_bd": "23.26.4.0.0",
+ "version_formato": 1,
+ "vistas": [
+  {
+   "text": "SELECT p.poliza_id, p.numero, c.nombre\n    FROM polizas p JOIN clientes c ON c.cliente_id = p.cliente_id\n   WHERE p.estado = 'VIGENTE'",
+   "view_name": "V_POLIZAS_VIGENTES"
+  }
+ ],
+ "vistas_diccionario": "DBA"
+}

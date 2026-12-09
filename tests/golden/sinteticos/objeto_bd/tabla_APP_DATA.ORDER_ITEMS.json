@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "ORDER_ITEMS",
+    "origen": {
+      "fuente": "bd",
+      "archivo": "APP_DATA.lxbd.json",
+      "sha256": "b2b2bf88f99142ee834918cb1ace342a28103b03082205fb37e8c55f286440a3",
+      "linea": null
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "objeto_bd:tabla:APP_DATA.ORDER_ITEMS",
+    "fuentes_usadas": [
+      "bd"
+    ],
+    "version_herramienta_oracle": "23.26.4.0.0",
+    "riesgos": [],
+    "tipo": "objeto_bd",
+    "esquema": "APP_DATA",
+    "tipo_objeto": "tabla",
+    "estado": "VALID",
+    "codigo": null,
+    "columnas": [
+      {
+        "nombre": "ITEM_ID",
+        "tipo_dato": "NUMBER",
+        "longitud": null,
+        "precision": null,
+        "escala": null,
+        "nulo": false,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "ORDER_ID_FK",
+        "tipo_dato": "NUMBER",
+        "longitud": null,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "PRODUCT_ID_FK",
+        "tipo_dato": "NUMBER",
+        "longitud": null,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "QUANTITY",
+        "tipo_dato": "NUMBER",
+        "longitud": null,
+        "precision": null,
+        "escala": null,
+        "nulo": false,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "UNIT_PRICE",
+        "tipo_dato": "NUMBER",
+        "longitud": null,
+        "precision": 8,
+        "escala": 2,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "TOTAL_PRICE",
+        "tipo_dato": "NUMBER",
+        "longitud": null,
+        "precision": 10,
+        "escala": 2,
+        "nulo": true,
+        "valor_defecto": null
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "FK_ORDER_LINK",
+        "tipo": "fk",
+        "columnas": [
+          "ORDER_ID_FK"
+        ],
+        "tabla_referenciada": "ORDERS",
+        "columnas_referenciadas": [
+          "ORDER_ID"
+        ],
+        "condicion": null,
+        "regla_borrado": "NO ACTION"
+      },
+      {
+        "nombre": "FK_PROD_LINK",
+        "tipo": "fk",
+        "columnas": [
+          "PRODUCT_ID_FK"
+        ],
+        "tabla_referenciada": "PRODUCTS",
+        "columnas_referenciadas": [
+          "PRODUCT_ID"
+        ],
+        "condicion": null,
+        "regla_borrado": "NO ACTION"
+      },
+      {
+        "nombre": "SYS_C008937",
+        "tipo": "pk",
+        "columnas": [
+          "ITEM_ID"
+        ],
+        "tabla_referenciada": null,
+        "columnas_referenciadas": [],
+        "condicion": null,
+        "regla_borrado": null
+      }
+    ],
+    "tabla_trigger": null,
+    "propiedades": {},
+    "dependencias": []
+  }
+}

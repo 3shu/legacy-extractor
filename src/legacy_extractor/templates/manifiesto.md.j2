@@ -1,0 +1,80 @@
+# Manifiesto de migración — módulo {{ m.modulo }}
+
+{{ m.descripcion }}
+
+- Módulo por: {{ m.origen_modulo }}
+- Complejidad: {{ m.complejidad.puntos }} puntos ({{ m.complejidad.nivel }}; índice relativo, no horas)
+- Reglas de negocio candidatas: {{ m.reglas_negocio }} (`docs/modulos/{{ m.modulo }}/REGLAS_DE_NEGOCIO.md`)
+- Datos completos en `manifiesto_{{ m.modulo }}.json` (formato {{ m.formato_manifiesto }}, esquema {{ m.schema_version }}); el detalle de cada artefacto está en su `archivo_modelo`.
+
+## Artefactos
+
+| Artefacto | Tipo | Confianza | Puntos | Nivel | Riesgos | Modelo |
+|---|---|---|---:|---|---|---|
+{% for a in m.artefactos %}
+| {{ a.id }} | {{ a.tipo }} | {{ a.confianza }} | {{ a.complejidad.puntos }} | {{ a.complejidad.nivel }} | {% for r in a.riesgos %}{{ r.tipo }} ({{ r.nivel }}){{ ", " if not loop.last }}{% endfor %} | `{{ a.archivo_modelo }}` |
+{% endfor %}
+
+## Tablas
+
+{% if m.tablas %}
+| Tabla | Acceso | Usada por | Módulo de la tabla | En la entrada |
+|---|---|---|---|---|
+{% for t in m.tablas %}
+| {{ t.nombre }} | {{ t.acceso | join(", ") }} | {{ t.usado_por | join(", ") }} | {{ t.modulo or "-" }} | {{ "sí" if t.resuelto else "no" }} |
+{% endfor %}
+{% else %}
+Ninguna.
+{% endif %}
+
+## Dependencias hacia otros módulos o no resueltas
+
+{% if m.dependencias_externas %}
+| Origen | Relación | Destino | Módulo destino | En la entrada |
+|---|---|---|---|---|
+{% for e in m.dependencias_externas %}
+| {{ e.origen }} | {{ tipos_arista[e.relacion] }} | {{ e.destino }} | {{ e.modulo_destino or "-" }} | {{ "sí" if e.resuelto else "no" }} |
+{% endfor %}
+{% else %}
+Ninguna.
+{% endif %}
+
+## Usado desde otros módulos
+
+{% if m.usado_por %}
+| Origen | Módulo origen | Relación | Destino |
+|---|---|---|---|
+{% for e in m.usado_por %}
+| {{ e.origen }} | {{ e.modulo_origen or "-" }} | {{ tipos_arista[e.relacion] }} | {{ e.destino }} |
+{% endfor %}
+{% else %}
+Nada.
+{% endif %}
+
+## Built-ins de Forms y patrón sugerido
+
+{% if m.builtins %}
+| Built-in | Categoría | Riesgo | Usos | NestJS | React |
+|---|---|---|---:|---|---|
+{% for b in m.builtins %}
+| {{ b.simbolo }} | {{ b.categoria }} | {{ b.riesgo or "-" }} | {{ b.usos }} | {{ b.nestjs | celda }} | {{ b.react | celda }} |
+{% endfor %}
+{% else %}
+Ninguno.
+{% endif %}
+
+## Riesgos
+
+{% for r in m.riesgos %}
+- **[{{ r.nivel }}] {{ r.tipo }}** ({{ r.artefacto }}): {{ r.descripcion }}
+{% else %}
+Ninguno.
+{% endfor %}
+
+## Preguntas abiertas
+
+{% for p in m.preguntas_abiertas %}
+- {{ p.artefacto }}: {{ p.pregunta }}
+{% else %}
+Ninguna.
+{% endfor %}

@@ -1,0 +1,87 @@
+# Estimación de esfuerzo de migración (analysis/estimacion.py). Se ajusta sin tocar código.
+#
+# SUPUESTO: todos los valores de este archivo son iniciales y NO están calibrados con un
+# proyecto real. Ajustarlos con los datos del primer cliente (horas reales por artefacto)
+# y anotar la calibración en context.md §6.
+#
+# Neutral respecto de la tecnología destino: las horas cubren reconstruir el artefacto con
+# su lógica y pruebas unitarias, en cualquier plataforma. La comparación de tecnologías es
+# una discusión posterior y no cambia este archivo.
+#
+# Cálculo por artefacto: [mínimo, probable, máximo] en horas según su tipo y el nivel de
+# complejidad de data/complejidad.yaml (baja, media, alta, muy_alta), más `por_riesgo` por
+# cada riesgo detectado. Un tipo con una sola terna usa la misma para todos los niveles.
+# Valor esperado (PERT) = (mínimo + 4 × probable + máximo) / 6.
+#
+# Módulo: suma de sus artefactos (construcción) + actividades transversales como porcentaje
+# de la construcción + contingencia como porcentaje del subtotal.
+
+horas_por_dia: 8
+
+construccion:
+  formulario:
+    baja: [8, 16, 24]
+    media: [24, 40, 64]
+    alta: [56, 88, 136]
+    muy_alta: [120, 180, 280]
+  menu:
+    baja: [2, 4, 8]
+    media: [6, 10, 16]
+    alta: [12, 20, 32]
+    muy_alta: [24, 36, 56]
+  reporte:
+    baja: [4, 8, 16]
+    media: [12, 24, 40]
+    alta: [32, 56, 88]
+    muy_alta: [72, 112, 176]
+  libreria:
+    baja: [4, 8, 12]
+    media: [12, 24, 40]
+    alta: [32, 56, 88]
+    muy_alta: [72, 112, 176]
+  biblioteca_objetos: [2, 4, 8]
+  # Objetos de base de datos (por tipo_objeto): revisar, adaptar y probar.
+  tabla: [0.5, 1, 2]
+  vista: [1, 2, 4]
+  secuencia: [0.25, 0.5, 1]
+  sinonimo: [0.25, 0.5, 1]
+  paquete: [0.5, 1, 2]          # especificación; la lógica se estima en el cuerpo
+  cuerpo_paquete:
+    baja: [2, 4, 8]
+    media: [8, 16, 24]
+    alta: [24, 40, 64]
+    muy_alta: [56, 88, 136]
+  procedimiento:
+    baja: [1, 2, 4]
+    media: [4, 8, 12]
+    alta: [12, 20, 32]
+    muy_alta: [28, 44, 68]
+  funcion:
+    baja: [1, 2, 4]
+    media: [4, 8, 12]
+    alta: [12, 20, 32]
+    muy_alta: [28, 44, 68]
+  trigger:
+    baja: [1, 2, 4]
+    media: [4, 8, 12]
+    alta: [8, 16, 24]
+    muy_alta: [16, 32, 48]
+  tipo: [1, 2, 4]
+  cuerpo_tipo: [2, 4, 8]
+  otro: [1, 2, 4]
+
+# Horas adicionales por cada riesgo detectado en el artefacto (analysis/riesgos.py).
+por_riesgo:
+  alto: [4, 8, 16]
+  medio: [1, 2, 4]
+  bajo: [0, 0.5, 1]
+
+# Porcentaje sobre la construcción del módulo.
+transversales:
+  analisis_y_diseno: 15
+  pruebas_integrales_y_aceptacion: 20
+  datos_y_despliegue: 10
+  gestion: 10
+
+# Porcentaje sobre construcción + transversales.
+contingencia: 10

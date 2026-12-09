@@ -1,0 +1,6 @@
+{
+  "elemento": "POST-QUERY",
+  "nivel": "bloque",
+  "patron": "lookup_descripcion@1",
+  "ambito": "B1"
+}

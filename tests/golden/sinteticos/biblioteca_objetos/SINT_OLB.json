@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "SINT_OLB",
+    "origen": {
+      "fuente": "xml_oficial",
+      "archivo": "SINT_OLB_olb.xml",
+      "sha256": "1e1467ed5191daec8b791f5a0faa09bc4ee6fc244c046060f7a9de4d73c6f99c",
+      "linea": 3
+    },
+    "confianza": "alta",
+    "no_extraido": [
+      {
+        "campo": "objetos",
+        "razon": "de los objetos de la biblioteca solo se registran tipo y nombre (y el código de sus unidades de programa); sus propiedades y triggers se ven en los formularios que los heredan"
+      }
+    ],
+    "discrepancias": [],
+    "id": "biblioteca_objetos:SINT_OLB",
+    "fuentes_usadas": [
+      "xml_oficial"
+    ],
+    "version_herramienta_oracle": "12.2.1.4.0",
+    "riesgos": [],
+    "tipo": "biblioteca_objetos",
+    "pestanas": [
+      "ESTANDAR",
+      "BLOQUES"
+    ],
+    "objetos": [
+      "VisualAttribute:VA_OBLIGATORIO",
+      "ProgramUnit:VALIDA_RUT",
+      "Block:BLK_AUDITORIA"
+    ],
+    "unidades_programa": [
+      {
+        "nombre": "VALIDA_RUT",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SINT_OLB_olb.xml",
+          "sha256": "1e1467ed5191daec8b791f5a0faa09bc4ee6fc244c046060f7a9de4d73c6f99c",
+          "linea": 6
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "procedimiento",
+        "codigo": {
+          "texto": "PROCEDURE Valida_Rut(p VARCHAR2) IS\nBEGIN\n  IF p IS NULL THEN\n    RAISE FORM_TRIGGER_FAILURE;\n  END IF;\nEND;",
+          "lineas": 6,
+          "linea_inicio_archivo": 6,
+          "hallazgos": [
+            {
+              "categoria": "control_errores",
+              "simbolo": "RAISE",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": "FORM_TRIGGER_FAILURE",
+              "linea": 4,
+              "columna": 5,
+              "riesgo": null
+            }
+          ]
+        },
+        "hereda_de": null
+      }
+    ]
+  }
+}

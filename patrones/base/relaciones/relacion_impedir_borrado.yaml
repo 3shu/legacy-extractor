@@ -1,0 +1,12 @@
+id: relacion_impedir_borrado
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: ON-CHECK-DELETE-MASTER generado por Forms (no borrar el maestro si tiene detalles)
+aplica_a:
+  triggers:
+  - ON-CHECK-DELETE-MASTER
+firma: DECLARE {var} CHAR ( {n1:numero} ) ; CURSOR {cur} IS SELECT {n2:numero} FROM {tabla} {alias} WHERE {alias} . {columna} = {clave:bind} [* AND {alias} . {columnas} = {claves:bind} *] ; BEGIN OPEN {cur} ; FETCH {cur} INTO {var} ; IF ( {cur} % FOUND ) THEN MESSAGE ( {mensaje:cadena} ) ; CLOSE {cur} ; RAISE FORM_TRIGGER_FAILURE ; END IF ; CLOSE {cur} ; END ;
+destinos:
+  react: Restricción de borrado (FK o validación en el servicio)
+  apex: Validación antes de borrar / FK en la BD

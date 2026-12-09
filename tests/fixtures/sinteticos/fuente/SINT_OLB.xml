@@ -1,0 +1,16 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<!-- SINTÉTICO: fuente escrita a mano; frmxml2f -> .olb -> frmf2xml (Forms 12.2.1.4) produce ../SINT_OLB_olb.xml -->
+<Module version="122010400" xmlns="http://xmlns.oracle.com/Forms">
+   <ObjectLibrary Name="SINT_OLB">
+      <ObjectLibraryTab Name="ESTANDAR" Label="Estándar">
+         <VisualAttribute Name="VA_OBLIGATORIO" BackColor="yellow" FontWeight="Bold"/>
+         <ProgramUnit Name="VALIDA_RUT" ProgramUnitType="Procedure" ProgramUnitText="PROCEDURE Valida_Rut(p VARCHAR2) IS&amp;#10;BEGIN&amp;#10;  IF p IS NULL THEN&amp;#10;    RAISE FORM_TRIGGER_FAILURE;&amp;#10;  END IF;&amp;#10;END;"/>
+      </ObjectLibraryTab>
+      <ObjectLibraryTab Name="BLOQUES" Label="Bloques">
+         <Block Name="BLK_AUDITORIA" DatabaseBlock="false">
+            <Item Name="USUARIO" ItemType="Display Item" DataType="Char" MaximumLength="30"/>
+            <Trigger Name="WHEN-NEW-BLOCK-INSTANCE" TriggerText=":BLK_AUDITORIA.USUARIO := USER;"/>
+         </Block>
+      </ObjectLibraryTab>
+   </ObjectLibrary>
+</Module>

@@ -1,0 +1,20 @@
+id: validar_condicion
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: 'Validación sin SQL: si se cumple una condición, mensaje (o rutina de mensaje) y FORM_TRIGGER_FAILURE'
+aplica_a:
+  triggers:
+  - WHEN-VALIDATE-ITEM
+  - WHEN-VALIDATE-RECORD
+  - PRE-INSERT
+  - PRE-UPDATE
+  - PRE-DELETE
+  - KEY-COMMIT
+  - WHEN-BUTTON-PRESSED
+firma:
+- IF {condicion*} THEN [? BELL ; ?] {aviso=MESSAGE} ( {mensaje*} ) ; RAISE FORM_TRIGGER_FAILURE ; END IF ;
+- IF {condicion*} THEN [? BELL ; ?] {aviso:rutina} [? . {sub} ?] [? ( {mensaje*} ) ?] ; RAISE FORM_TRIGGER_FAILURE ; END IF ;
+destinos:
+  react: Validación en el formulario y en el DTO del servicio, con el mismo mensaje
+  apex: Validación del ítem con el mismo mensaje

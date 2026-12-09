@@ -1,0 +1,57 @@
+-- SINTÉTICO: librería escrita a mano para casos borde del extractor .pld
+.ATTACH LIB LIBA START
+PACKAGE pkg_estado IS
+  -- SINTÉTICO
+  g_usuario VARCHAR2(30);
+  FUNCTION nivel(p NUMBER) RETURN VARCHAR2;
+  PROCEDURE reiniciar;
+END pkg_estado;
+PACKAGE BODY pkg_estado IS
+  -- SINTÉTICO
+  v_texto VARCHAR2(100) := 'END; PROCEDURE falso IS BEGIN NULL; END;';
+  v_q VARCHAR2(100) := q'[END; BEGIN]';
+
+  FUNCTION interna(x NUMBER) RETURN NUMBER;
+
+
+FUNCTION interna(x NUMBER) RETURN NUMBER IS
+BEGIN
+  RETURN CASE WHEN x > 0 THEN x ELSE -x END;
+END interna;
+  FUNCTION nivel(p NUMBER) RETURN VARCHAR2 IS
+    v NUMBER;
+  BEGIN
+    v := interna(p);
+    CASE
+      WHEN v > 10 THEN RETURN 'ALTO';
+      ELSE NULL;
+    END CASE;
+    IF v > 5 THEN
+      RETURN 'MEDIO';
+    END IF;
+    FOR i IN 1..3 LOOP
+      v := v + i;
+    END LOOP;
+    BEGIN
+      SELECT nombre INTO g_usuario FROM usuarios WHERE id = p;
+    EXCEPTION
+      WHEN OTHERS THEN NULL; /* END; en comentario */
+    END;
+    RETURN 'BAJO';
+  END nivel;
+  PROCEDURE reiniciar IS
+  BEGIN
+    g_usuario := NULL;
+    COMMIT;
+  END;
+BEGIN
+  g_usuario := USER;
+END pkg_estado;
+PROCEDURE abrir(p_form VARCHAR2) IS
+BEGIN
+  -- SINTÉTICO
+  :GLOBAL.origen := :SYSTEM.CURRENT_FORM;
+  call_form(p_form);
+  pkg_util.doble(1);
+  host('ls');
+END;

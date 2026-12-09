@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "PKG_SESION",
+    "origen": {
+      "fuente": "bd",
+      "archivo": "LX_SINT.lxbd.json",
+      "sha256": "a00fe60625bca3ec12119a6d8730b9a92e6ed6e4d1161c73247f1863f39b6b84",
+      "linea": null
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "objeto_bd:cuerpo_paquete:LX_SINT.PKG_SESION",
+    "fuentes_usadas": [
+      "bd"
+    ],
+    "version_herramienta_oracle": "23.26.4.0.0",
+    "riesgos": [
+      {
+        "tipo": "estado_paquete",
+        "nivel": "alto",
+        "descripcion": "Variables de paquete: guardan estado por sesión; con un pool de conexiones ese estado se comparte o se pierde entre peticiones",
+        "evidencias": [
+          "PKG_SESION (línea 2): G_CONTADOR",
+          "PKG_SESION (línea 3): G_IDS"
+        ]
+      },
+      {
+        "tipo": "sesion",
+        "nivel": "alto",
+        "descripcion": "Depende de la sesión de BD (USER, SYS_CONTEXT, LOGON...): con un pool de conexiones la sesión es la del pool; pasar el usuario autenticado de forma explícita",
+        "evidencias": [
+          "PKG_SESION (línea 12): SYS_CONTEXT",
+          "PKG_SESION (línea 21): USER"
+        ]
+      }
+    ],
+    "tipo": "objeto_bd",
+    "esquema": "LX_SINT",
+    "tipo_objeto": "cuerpo_paquete",
+    "estado": "VALID",
+    "codigo": {
+      "texto": "PACKAGE BODY pkg_sesion AS\n  g_contador NUMBER := 0;\n  g_ids      t_ids;\n\n  PROCEDURE registrar (p_texto VARCHAR2) IS\n  BEGIN\n    g_contador := g_contador + 1;\n  END registrar;\n\n  PROCEDURE iniciar IS\n  BEGIN\n    g_usuario := SYS_CONTEXT('USERENV', 'SESSION_USER');\n    registrar('inicio');\n  END iniciar;\n\n  FUNCTION contador RETURN NUMBER IS\n  BEGIN\n    RETURN g_contador;\n  END contador;\nBEGIN\n  g_usuario := USER;\nEND pkg_sesion;",
+      "lineas": 22,
+      "linea_inicio_archivo": null,
+      "hallazgos": [
+        {
+          "categoria": "estado_paquete",
+          "simbolo": "G_CONTADOR",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": null,
+          "linea": 2,
+          "columna": 3,
+          "riesgo": "alto"
+        },
+        {
+          "categoria": "estado_paquete",
+          "simbolo": "G_IDS",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": null,
+          "linea": 3,
+          "columna": 3,
+          "riesgo": "alto"
+        },
+        {
+          "categoria": "sesion_bd",
+          "simbolo": "SYS_CONTEXT",
+          "acceso": null,
+          "argumentos": [
+            "USERENV",
+            "SESSION_USER"
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 12,
+          "columna": 18,
+          "riesgo": "alto"
+        },
+        {
+          "categoria": "llamada",
+          "simbolo": "REGISTRAR",
+          "acceso": null,
+          "argumentos": [
+            "inicio"
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 13,
+          "columna": 5,
+          "riesgo": null
+        },
+        {
+          "categoria": "sesion_bd",
+          "simbolo": "USER",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": null,
+          "linea": 21,
+          "columna": 16,
+          "riesgo": "alto"
+        }
+      ]
+    },
+    "columnas": [],
+    "restricciones": [],
+    "tabla_trigger": null,
+    "propiedades": {},
+    "dependencias": [
+      {
+        "tipo": "PACKAGE",
+        "nombre": "PKG_SESION",
+        "esquema": "LX_SINT"
+      }
+    ]
+  }
+}

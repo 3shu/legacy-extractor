@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "EBA_SALES_CUSTOMERS_BIU",
+    "origen": {
+      "fuente": "bd",
+      "archivo": "APEX_SAMPLE.lxbd.json",
+      "sha256": "c6311c2dea572166f3b396d4db9a1287e7814a9a366249b38c5097c2ccd86dad",
+      "linea": null
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "objeto_bd:trigger:APEX_SAMPLE.EBA_SALES_CUSTOMERS_BIU",
+    "fuentes_usadas": [
+      "bd"
+    ],
+    "version_herramienta_oracle": "23.26.4.0.0",
+    "riesgos": [
+      {
+        "tipo": "sesion",
+        "nivel": "alto",
+        "descripcion": "Depende de la sesión de BD (USER, SYS_CONTEXT, LOGON...): con un pool de conexiones la sesión es la del pool; pasar el usuario autenticado de forma explícita",
+        "evidencias": [
+          "EBA_SALES_CUSTOMERS_BIU (línea 10): SYS_CONTEXT",
+          "EBA_SALES_CUSTOMERS_BIU (línea 14): SYS_CONTEXT"
+        ]
+      }
+    ],
+    "tipo": "objeto_bd",
+    "esquema": "APEX_SAMPLE",
+    "tipo_objeto": "trigger",
+    "estado": "VALID",
+    "codigo": {
+      "texto": "TRIGGER apex_sample.eba_sales_customers_biu\nBEFORE INSERT OR UPDATE ON apex_sample.eba_sales_customers FOR EACH ROW\nBEGIN\n  IF INSERTING AND :new.id IS NULL THEN\n    :new.id := TO_NUMBER(SYS_GUID(), 'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX');\n  END IF;\n  IF INSERTING THEN\n    :new.row_key := SYS_GUID();\n    :new.created := SYSTIMESTAMP;\n    :new.created_by := NVL(SYS_CONTEXT('USERENV','SESSION_USER'), 'SAMPLE_USER');\n  END IF;\n  :new.row_version_number := NVL(:new.row_version_number, 0) + 1;\n  :new.updated := SYSTIMESTAMP;\n  :new.updated_by := NVL(SYS_CONTEXT('USERENV','SESSION_USER'), 'SAMPLE_USER');\nEND;",
+      "lineas": 15,
+      "linea_inicio_archivo": null,
+      "hallazgos": [
+        {
+          "categoria": "sesion_bd",
+          "simbolo": "SYS_CONTEXT",
+          "acceso": null,
+          "argumentos": [
+            "USERENV",
+            "SESSION_USER"
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 10,
+          "columna": 28,
+          "riesgo": "alto"
+        },
+        {
+          "categoria": "sesion_bd",
+          "simbolo": "SYS_CONTEXT",
+          "acceso": null,
+          "argumentos": [
+            "USERENV",
+            "SESSION_USER"
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 14,
+          "columna": 26,
+          "riesgo": "alto"
+        }
+      ]
+    },
+    "columnas": [],
+    "restricciones": [],
+    "tabla_trigger": "EBA_SALES_CUSTOMERS",
+    "propiedades": {
+      "momento": "BEFORE EACH ROW",
+      "evento": "INSERT OR UPDATE",
+      "objeto_base": "TABLE",
+      "habilitado": "true"
+    },
+    "dependencias": [
+      {
+        "tipo": "TABLE",
+        "nombre": "EBA_SALES_CUSTOMERS",
+        "esquema": "APEX_SAMPLE"
+      }
+    ]
+  }
+}

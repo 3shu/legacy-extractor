@@ -1,0 +1,236 @@
+# {{ r.tipo }} {{ a.nombre }}
+
+| | |
+|---|---|
+| Id | `{{ a.id }}` |
+| Módulo | {{ r.modulo }} |
+| Archivos de origen | {{ r.archivos_origen | join(", ") | celda }} |
+| Fuentes / confianza | {{ r.fuentes | join(", ") }} / {{ a.confianza }} |
+{% if a.version_herramienta_oracle %}
+| Versión Oracle | {{ a.version_herramienta_oracle }} |
+{% endif %}
+| Complejidad | {{ r.complejidad.puntos }} puntos ({{ r.complejidad.nivel }}) |
+| Modelo | `{{ r.archivo_modelo }}` |
+{% if a.tipo == "formulario" %}
+{% if a.titulo %}| Título | {{ a.titulo | celda }} |
+{% endif %}
+{% if a.modulo_menu %}| Menú | {{ a.modulo_menu }} |
+{% endif %}
+{% endif %}
+{% if a.librerias_adjuntas is defined and a.librerias_adjuntas %}
+| Librerías adjuntas | {{ a.librerias_adjuntas | join(", ") | celda }} |
+{% endif %}
+{% if a.tipo == "libreria" and a.adjuntada_por %}
+| Adjuntada por | {{ a.adjuntada_por | join(", ") }} |
+{% endif %}
+{% if a.tipo == "objeto_bd" %}
+| Esquema / tipo | {{ a.esquema }} / {{ a.tipo_objeto }} |
+| Estado | {{ a.estado or "sin dato" }} |
+{% if a.tabla_trigger %}| Tabla del trigger | {{ a.tabla_trigger }} |
+{% endif %}
+{% endif %}
+{% if a.tipo == "formulario" %}
+
+{% if a.parametros %}
+## Parámetros
+
+| Parámetro | Tipo | Longitud | Valor inicial |
+|---|---|---|---|
+{% for p in a.parametros %}
+| {{ p.nombre }} | {{ p.tipo_dato or "" }} | {{ p.longitud or "" }} | {{ p.valor_inicial | celda }} |
+{% endfor %}
+{% endif %}
+
+## Bloques
+
+| Bloque | Fuente | DML | Consulta/Inserta/Actualiza/Borra | Ítems | Where por defecto |
+|---|---|---|---|---:|---|
+{% for b in a.bloques %}
+| {{ b.nombre }} | {% if b.es_control %}control{% elif b.fuente_datos %}{{ b.fuente_datos.tipo }} {{ (b.fuente_datos.nombre or b.fuente_datos.texto or "") | celda }}{% endif %} | {{ b.dml_target or "" }} | {% for f in [b.permite_consulta, b.permite_insercion, b.permite_actualizacion, b.permite_borrado] %}{{ "sí" if f else ("no" if f is not none else "?") }}{{ "/" if not loop.last }}{% endfor %} | {{ b.items | length }} | {{ b.where_defecto | celda }} |
+{% endfor %}
+{% for b in a.bloques if b.items %}
+
+### Ítems de {{ b.nombre }}
+
+| Ítem | Tipo | Columna | Dato | Obligatorio | LOV | Etiqueta |
+|---|---|---|---|---|---|---|
+{% for i in b.items %}
+| {{ i.nombre }} | {{ i.tipo }} | {{ i.columna or "" }} | {{ i.tipo_dato or "" }}{% if i.longitud %}({{ i.longitud }}){% endif %} | {{ "sí" if i.obligatorio else "" }} | {{ i.lov or "" }} | {{ i.etiqueta | celda }} |
+{% endfor %}
+{% endfor %}
+{% if a.relaciones %}
+
+## Relaciones
+
+| Relación | Maestro | Detalle | Condición | Borrado |
+|---|---|---|---|---|
+{% for x in a.relaciones %}
+| {{ x.nombre }} | {{ x.bloque_maestro }} | {{ x.bloque_detalle }} | {{ x.condicion | celda }} | {{ x.borrado or "" }} |
+{% endfor %}
+{% endif %}
+{% if a.lovs %}
+
+## Listas de valores
+
+| LOV | Grupo de registros | Columnas -> ítem |
+|---|---|---|
+{% for x in a.lovs %}
+| {{ x.nombre }} | {{ x.grupo_registros or "" }} | {% for c in x.columnas %}{{ c.columna }}{% if c.item_retorno %} -> {{ c.item_retorno }}{% endif %}{{ ", " if not loop.last }}{% endfor %} |
+{% endfor %}
+{% endif %}
+{% if a.grupos_registros %}
+
+## Grupos de registros
+
+| Grupo | Tipo | Consulta |
+|---|---|---|
+{% for x in a.grupos_registros %}
+| {{ x.nombre }} | {{ x.tipo }} | {{ x.consulta | celda }} |
+{% endfor %}
+{% endif %}
+{% if a.alertas or a.timers or a.objetos_reporte or a.ventanas %}
+
+## Otros objetos
+
+{% for x in a.ventanas %}
+- Ventana {{ x.nombre }}{% if x.titulo %} «{{ x.titulo }}»{% endif %}{% if x.modal %} (modal){% endif %}{{ "\n" }}
+{%- endfor %}
+{% for x in a.alertas %}
+- Alerta {{ x.nombre }}: {{ x.mensaje or "" }} [{{ x.botones | join(", ") }}]
+{% endfor %}
+{% for x in a.timers %}
+- Timer {{ x.nombre }}
+{% endfor %}
+{% for x in a.objetos_reporte %}
+- Objeto Report {{ x.nombre }}: {{ x.archivo or "sin archivo" }}
+{% endfor %}
+{% endif %}
+{% elif a.tipo == "menu" %}
+
+## Opciones de menú
+
+Menú principal: {{ a.menu_principal or "sin dato" }}. Seguridad por roles: {{ "sí" if a.usa_seguridad else "no" }}{% if a.roles %} (roles: {{ a.roles | join(", ") }}){% endif %}.
+
+| Menú | Opción | Etiqueta | Comando | Submenú | Roles | Formularios |
+|---|---|---|---|---|---|---|
+{% for s in a.menus %}
+{% for i in s.items %}
+| {{ s.nombre }} | {{ i.nombre }} | {{ i.etiqueta | celda }} | {{ i.tipo_comando or "" }} | {{ i.submenu or "" }} | {{ i.roles | join(", ") }} | {{ i.formularios_llamados | join(", ") }} |
+{% endfor %}
+{% endfor %}
+{% elif a.tipo == "biblioteca_objetos" %}
+
+## Objetos
+
+Pestañas: {{ a.pestanas | join(", ") or "ninguna" }}.
+
+{% for o in a.objetos %}
+- {{ o }}
+{% endfor %}
+{% elif a.tipo == "reporte" %}
+
+{% if a.parametros %}
+## Parámetros
+
+| Parámetro | Sistema | Tipo | Valor inicial |
+|---|---|---|---|
+{% for p in a.parametros %}
+| {{ p.nombre }} | {{ "sí" if p.es_sistema else "no" }} | {{ p.tipo_dato or "" }} | {{ p.valor_inicial | celda }} |
+{% endfor %}
+{% endif %}
+
+## Consultas
+
+{% for c in a.consultas %}
+### {{ c.nombre }}
+
+```sql
+{{ c.sql or "-- sin SQL" }}
+```
+
+{% endfor %}
+## Grupos
+
+| Grupo | Consulta | Padre | Columnas |
+|---|---|---|---|
+{% for g in a.grupos %}
+| {{ g.nombre }} | {{ g.consulta or "" }} | {{ g.grupo_padre or "" }} | {% for c in g.columnas %}{{ c.nombre }} ({{ c.tipo }}){{ ", " if not loop.last }}{% endfor %} |
+{% endfor %}
+{% elif a.tipo == "objeto_bd" and (a.columnas or a.restricciones) %}
+
+## Columnas
+
+| Columna | Tipo | Nulo | Por defecto |
+|---|---|---|---|
+{% for c in a.columnas %}
+| {{ c.nombre }} | {{ c.tipo_dato or "" }}{% if c.longitud %}({{ c.longitud }}){% elif c.precision %}({{ c.precision }}{% if c.escala %},{{ c.escala }}{% endif %}){% endif %} | {{ "sí" if c.nulo else "no" }} | {{ c.valor_defecto | celda }} |
+{% endfor %}
+{% if a.restricciones %}
+
+## Restricciones
+
+| Restricción | Tipo | Columnas | Referencia / condición |
+|---|---|---|---|
+{% for x in a.restricciones %}
+| {{ x.nombre }} | {{ x.tipo }} | {{ x.columnas | join(", ") }} | {{ ((x.tabla_referenciada or "") ~ " " ~ (x.condicion or "")) | trim | celda }} |
+{% endfor %}
+{% endif %}
+{% endif %}
+{% if codigos %}
+
+## Código
+
+| Ubicación | Líneas | Hallazgos |
+|---|---:|---:|
+{% for ruta, c in codigos %}
+| {{ (ruta or a.nombre) | celda }} | {{ c.lineas }} | {{ c.hallazgos | length }} |
+{% endfor %}
+{% for ruta, c in codigos %}
+
+<details><summary>{{ ruta or a.nombre }}</summary>
+
+```sql
+{{ c.texto }}
+```
+
+</details>
+{% endfor %}
+{% endif %}
+
+## Relaciones con otros artefactos
+
+{% if rel.salientes or rel.entrantes %}
+| Dirección | Relación | Artefacto | Módulo | En la entrada |
+|---|---|---|---|---|
+{% for x in rel.salientes %}
+| usa | {{ tipos_arista[x.relacion] }} | {{ x.id }} | {{ x.modulo or "-" }} | {{ "sí" if x.resuelto else "no" }} |
+{% endfor %}
+{% for x in rel.entrantes %}
+| usado por | {{ tipos_arista[x.relacion] }} | {{ x.id }} | {{ x.modulo or "-" }} | sí |
+{% endfor %}
+{% else %}
+Ninguna detectada.
+{% endif %}
+
+## Riesgos
+
+{% for x in a.riesgos %}
+- **[{{ x.nivel }}] {{ x.tipo }}**: {{ x.descripcion }}
+{% for e in x.evidencias %}
+  - {{ e }}
+{% endfor %}
+{% else %}
+Ninguno.
+{% endfor %}
+
+## Reglas de negocio candidatas
+
+{{ reglas | length }} (ver `docs/modulos/{{ r.modulo }}/REGLAS_DE_NEGOCIO.md`).
+
+## Preguntas abiertas
+
+{% for p in preguntas %}
+- {{ p }}
+{% else %}
+Ninguna.
+{% endfor %}

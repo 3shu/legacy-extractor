@@ -1,0 +1,5 @@
+IF :B1.ULTIMO = 'S' THEN
+  NULL;
+ELSE
+  DOWN;
+END IF;

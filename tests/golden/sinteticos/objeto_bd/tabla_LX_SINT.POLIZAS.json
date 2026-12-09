@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "POLIZAS",
+    "origen": {
+      "fuente": "bd",
+      "archivo": "LX_SINT.lxbd.json",
+      "sha256": "a00fe60625bca3ec12119a6d8730b9a92e6ed6e4d1161c73247f1863f39b6b84",
+      "linea": null
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "objeto_bd:tabla:LX_SINT.POLIZAS",
+    "fuentes_usadas": [
+      "bd"
+    ],
+    "version_herramienta_oracle": "23.26.4.0.0",
+    "riesgos": [
+      {
+        "tipo": "sesion",
+        "nivel": "alto",
+        "descripcion": "Depende de la sesión de BD (USER, SYS_CONTEXT, LOGON...): con un pool de conexiones la sesión es la del pool; pasar el usuario autenticado de forma explícita",
+        "evidencias": [
+          "CREADO_POR DEFAULT USER"
+        ]
+      }
+    ],
+    "tipo": "objeto_bd",
+    "esquema": "LX_SINT",
+    "tipo_objeto": "tabla",
+    "estado": "VALID",
+    "codigo": null,
+    "columnas": [
+      {
+        "nombre": "POLIZA_ID",
+        "tipo_dato": "NUMBER",
+        "longitud": null,
+        "precision": 10,
+        "escala": 0,
+        "nulo": false,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "NUMERO",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 20,
+        "precision": null,
+        "escala": null,
+        "nulo": false,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "CLIENTE_ID",
+        "tipo_dato": "NUMBER",
+        "longitud": null,
+        "precision": 10,
+        "escala": 0,
+        "nulo": false,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "ESTADO",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 10,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": "'VIGENTE'"
+      },
+      {
+        "nombre": "PRIMA",
+        "tipo_dato": "NUMBER",
+        "longitud": null,
+        "precision": 12,
+        "escala": 2,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "CREADO_POR",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 128,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": "USER"
+      },
+      {
+        "nombre": "CREADO_EN",
+        "tipo_dato": "DATE",
+        "longitud": null,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": "SYSDATE"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "CK_POLIZAS_ESTADO",
+        "tipo": "check",
+        "columnas": [
+          "ESTADO"
+        ],
+        "tabla_referenciada": null,
+        "columnas_referenciadas": [],
+        "condicion": "estado IN ('VIGENTE', 'ANULADA')",
+        "regla_borrado": null
+      },
+      {
+        "nombre": "FK_POLIZAS_CLIENTE",
+        "tipo": "fk",
+        "columnas": [
+          "CLIENTE_ID"
+        ],
+        "tabla_referenciada": "CLIENTES",
+        "columnas_referenciadas": [
+          "CLIENTE_ID"
+        ],
+        "condicion": null,
+        "regla_borrado": "CASCADE"
+      },
+      {
+        "nombre": "PK_POLIZAS",
+        "tipo": "pk",
+        "columnas": [
+          "POLIZA_ID"
+        ],
+        "tabla_referenciada": null,
+        "columnas_referenciadas": [],
+        "condicion": null,
+        "regla_borrado": null
+      }
+    ],
+    "tabla_trigger": null,
+    "propiedades": {},
+    "dependencias": []
+  }
+}

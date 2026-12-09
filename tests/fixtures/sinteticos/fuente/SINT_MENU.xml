@@ -1,0 +1,21 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<!-- SINTÉTICO: fuente escrita a mano; frmxml2f -> .mmb -> frmf2xml (Forms 12.2.1.4) produce ../SINT_MENU_mmb.xml -->
+<Module version="122010400" xmlns="http://xmlns.oracle.com/Forms">
+   <MenuModule Name="SINT_MENU" MainMenu="MENU_PRINCIPAL" UseSecurity="true" StartupCode=":GLOBAL.USUARIO := USER;&amp;#10;:GLOBAL.RAMO := 'AUTOS';">
+      <AttachedLibrary Name="LIBPRUEBA" LibraryLocation="LIBPRUEBA"/>
+      <MenuModuleRole Index="1" Value="ADMIN"/>
+      <MenuModuleRole Index="2" Value="SUSCRIPTOR"/>
+      <Menu Name="MENU_PRINCIPAL">
+         <MenuItem Name="POLIZAS" Label="Pólizas" CommandType="Menu" SubMenuName="MENU_POLIZAS"/>
+         <MenuItem Name="SEP1" MenuItemType="Separator" CommandType="Null"/>
+         <MenuItem Name="SALIR" Label="Salir" CommandType="PL/SQL" MenuItemCode="EXIT_FORM(ASK_COMMIT);"/>
+      </Menu>
+      <Menu Name="MENU_POLIZAS">
+         <MenuItem Name="EMITIR" Label="Emitir &amp; cotizar" CommandType="PL/SQL" MenuItemCode="IF :GLOBAL.RAMO = 'AUTOS' THEN&amp;#10;  CALL_FORM('C:\acsel\forms\EMISION.fmx', NO_HIDE);&amp;#10;ELSE&amp;#10;  OPEN_FORM('/u01/forms/COTIZA');&amp;#10;END IF;">
+            <MenuItemRole Index="1" Value="SUSCRIPTOR"/>
+         </MenuItem>
+         <MenuItem Name="REPORTE" Label="Reporte" CommandType="PL/SQL" MenuItemCode="HOST('lpr /tmp/x.txt');"/>
+      </Menu>
+      <ProgramUnit Name="PERMITIDO" ProgramUnitType="Function" ProgramUnitText="FUNCTION Permitido(p_rol VARCHAR2) RETURN BOOLEAN IS&amp;#10;BEGIN&amp;#10;  RETURN p_rol = 'ADMIN';&amp;#10;END;"/>
+   </MenuModule>
+</Module>

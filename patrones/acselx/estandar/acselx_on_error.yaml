@@ -1,0 +1,55 @@
+id: acselx_on_error
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: 'ON-ERROR estándar de Acsel/x: busca si el error se muestra como alerta o mensaje y usa la rutina de mensajes'
+aplica_a:
+  triggers:
+  - ON-ERROR
+firma:
+- 'DECLARE
+
+  {i1} NUMBER ;
+
+  {i2} VARCHAR2 ( {n1:numero} ) := ERROR_TYPE ;
+
+  {i3} NUMBER := ERROR_CODE ;
+
+  {i4} VARCHAR2 ( {n2:numero} ) := ERROR_TEXT ;
+
+  {i5} VARCHAR2 ( {n3:numero} ) := {s1:cadena} ;
+
+  BEGIN
+
+  BEGIN
+
+  SELECT DISTINCT ( {s2:cadena} ) INTO {i6} FROM {i7} WHERE {i8} = {i9} AND {i10} = {i11} ;
+
+  EXCEPTION WHEN NO_DATA_FOUND THEN
+
+  {i12} := {s3:cadena} ;
+
+  WHEN OTHERS THEN
+
+  {i13} := {s4:cadena} ;
+
+  END ;
+
+  IF {i14} = {s5:cadena} THEN
+
+  {i15} := {i16} ( {i17} . {i18} ( {i19} , {i20} , {i21} , NULL , NULL ) , {s6:cadena} ) ;
+
+  RAISE FORM_TRIGGER_FAILURE ;
+
+  ELSE
+
+  MESSAGE ( {i22} . {i23} ( {i24} , {i25} , {i26} , NULL , NULL ) , {i27} ) ;
+
+  END IF ;
+
+  END ;
+
+  '
+destinos:
+  react: Filtro global de errores Oracle de la app (mensaje traducido)
+  apex: Manejo de errores de la aplicación

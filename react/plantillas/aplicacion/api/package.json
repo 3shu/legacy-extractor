@@ -1,0 +1,36 @@
+{
+  "name": "lx-plantilla-api",
+  "private": true,
+  "description": "API NestJS de LX Plantilla (fachada delgada sobre el PL/SQL de Oracle)",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node --env-file-if-exists=../.env dist/main.js",
+    "dev": "tsc -p tsconfig.json && node --env-file-if-exists=../.env dist/main.js",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "rootDir": "src"
+  },
+  "dependencies": {
+    "@nestjs/common": "^12.6.2",
+    "@nestjs/core": "^12.6.2",
+    "@nestjs/platform-express": "^12.6.2",
+    "@nestjs/swagger": "^12.1.2",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "oracledb": "^26.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^12.6.2",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.10",
+    "@types/oracledb": "^26.0.1",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,5 @@
+FUNCTION v1 ( v2 VARCHAR2 ) RETURN NUMBER IS
+BEGIN
+SET_ALERT_PROPERTY ( 'texto1' , v3 , v4 ) ;
+RETURN ( SHOW_ALERT ( 'texto2' ) ) ;
+END ;

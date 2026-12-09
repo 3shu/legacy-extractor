@@ -1,0 +1,13 @@
+id: anula_proceso_estandar
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: 'Trigger ON-* que solo hace NULL: anula el proceso estándar de Forms (p. ej. no insertar)'
+aplica_a:
+  triggers:
+  - ON-*
+firma: '[? BEGIN ?] NULL ; [? END ; ?]'
+prioridad: 10
+destinos:
+  react: La operación estándar no se ofrece (o no hace nada) en la API
+  apex: Desactivar el proceso automático correspondiente

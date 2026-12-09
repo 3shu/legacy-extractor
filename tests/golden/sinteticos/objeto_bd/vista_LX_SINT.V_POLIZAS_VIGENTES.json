@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "V_POLIZAS_VIGENTES",
+    "origen": {
+      "fuente": "bd",
+      "archivo": "LX_SINT.lxbd.json",
+      "sha256": "a00fe60625bca3ec12119a6d8730b9a92e6ed6e4d1161c73247f1863f39b6b84",
+      "linea": null
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "objeto_bd:vista:LX_SINT.V_POLIZAS_VIGENTES",
+    "fuentes_usadas": [
+      "bd"
+    ],
+    "version_herramienta_oracle": "23.26.4.0.0",
+    "riesgos": [],
+    "tipo": "objeto_bd",
+    "esquema": "LX_SINT",
+    "tipo_objeto": "vista",
+    "estado": "VALID",
+    "codigo": {
+      "texto": "SELECT p.poliza_id, p.numero, c.nombre\n    FROM polizas p JOIN clientes c ON c.cliente_id = p.cliente_id\n   WHERE p.estado = 'VIGENTE'",
+      "lineas": 3,
+      "linea_inicio_archivo": null,
+      "hallazgos": [
+        {
+          "categoria": "consulta",
+          "simbolo": "SELECT",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": "POLIZAS",
+          "linea": 1,
+          "columna": 1,
+          "riesgo": null
+        }
+      ]
+    },
+    "columnas": [
+      {
+        "nombre": "POLIZA_ID",
+        "tipo_dato": "NUMBER",
+        "longitud": null,
+        "precision": 10,
+        "escala": 0,
+        "nulo": false,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "NUMERO",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 20,
+        "precision": null,
+        "escala": null,
+        "nulo": false,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "NOMBRE",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 100,
+        "precision": null,
+        "escala": null,
+        "nulo": false,
+        "valor_defecto": null
+      }
+    ],
+    "restricciones": [],
+    "tabla_trigger": null,
+    "propiedades": {},
+    "dependencias": [
+      {
+        "tipo": "TABLE",
+        "nombre": "CLIENTES",
+        "esquema": "LX_SINT"
+      },
+      {
+        "tipo": "TABLE",
+        "nombre": "POLIZAS",
+        "esquema": "LX_SINT"
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+id: siguiente_con_lista
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: KEY-NEXT-ITEM que abre la lista de valores si el campo está vacío y si no pasa al siguiente
+aplica_a:
+  triggers:
+  - KEY-NEXT-ITEM
+  - KEY-ENTER
+firma:
+- IF {campo:bind} IS NULL THEN {accion=LIST_VALUES|DO_KEY} [? ( {arg:cadena} ) ?] ; ELSE NEXT_ITEM ; END IF ;
+- IF {campo:bind} IS NULL THEN {accion=LIST_VALUES|DO_KEY} [? ( {arg:cadena} ) ?] ; END IF ; NEXT_ITEM ;
+- IF {campo:bind} IS NULL THEN {accion=LIST_VALUES|DO_KEY} [? ( {arg:cadena} ) ?] ; NEXT_ITEM ; ELSE NEXT_ITEM ; END IF ;
+restricciones:
+- item_actual: '{campo}'
+destinos:
+  react: Campo con lista de valores que se abre al avanzar vacío
+  apex: Popup LOV que se abre si el campo está vacío

@@ -1,0 +1,1 @@
+PROCEDURE basura IS BEGIN NULL; END;

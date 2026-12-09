@@ -1,0 +1,145 @@
+id: acselx_fr_confirmar
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: Unidad estándar de Acsel/x que confirma borrar o guardar con una alerta y ejecuta la acción
+aplica_a:
+  unidades:
+  - procedimiento
+firma:
+- 'PROCEDURE {i1} ( {i2} IN VARCHAR2 ) IS
+
+  {i3} NUMBER ;
+
+  BEGIN
+
+  IF {i4} = {s1:cadena} THEN
+
+  {i5} := {i6} ( {s2:cadena} ) ;
+
+  IF {i7} = {i8} THEN
+
+  IF {b1:bind} IN ( {s3:cadena} , {s4:cadena} ) THEN
+
+  CLEAR_RECORD ;
+
+  ELSE
+
+  DELETE_RECORD ;
+
+  END IF ;
+
+  {i9} ;
+
+  ELSIF {i10} = {i11} THEN
+
+  NULL ;
+
+  END IF ;
+
+  ELSIF {i12} = {s5:cadena} THEN
+
+  {i13} := {i14} ( {s6:cadena} ) ;
+
+  IF {i15} = {i16} THEN
+
+  {i17} ;
+
+  ELSIF {i18} = {i19} THEN
+
+  NULL ;
+
+  END IF ;
+
+  END IF ;
+
+  END ;
+
+  '
+- 'PROCEDURE {i1} ( {i2} IN VARCHAR2 ) IS
+
+  {i3} NUMBER ;
+
+  BEGIN
+
+  IF {i4} = {s1:cadena} THEN
+
+  {i5} := {i6} ( {s2:cadena} ) ;
+
+  END IF ;
+
+  IF {i7} = {i8} THEN
+
+  IF {b1:bind} IN ( {s3:cadena} , {s4:cadena} ) THEN
+
+  CLEAR_RECORD ;
+
+  ELSE
+
+  DELETE_RECORD ;
+
+  END IF ;
+
+  COMMIT_FORM ;
+
+  ELSIF {i9} = {i10} THEN
+
+  NULL ;
+
+  END IF ;
+
+  END ;
+
+  '
+- 'PROCEDURE {i1} ( {i2} IN VARCHAR2 ) IS
+
+  {i3} NUMBER ;
+
+  BEGIN
+
+  IF {i4} = {s1:cadena} THEN
+
+  {i5} := {i6} ( {i7} . {i8} ( {s2:cadena} , {n1:numero} , NULL , NULL , NULL ) , {s3:cadena} ) ;
+
+  IF {i9} = {i10} THEN
+
+  IF {b1:bind} IN ( {s4:cadena} , {s5:cadena} ) THEN
+
+  CLEAR_RECORD ;
+
+  ELSE
+
+  DELETE_RECORD ;
+
+  END IF ;
+
+  {i11} ;
+
+  ELSIF {i12} = {i13} THEN
+
+  NULL ;
+
+  END IF ;
+
+  ELSIF {i14} = {s6:cadena} THEN
+
+  {i15} := {i16} ( {i17} . {i18} ( {s7:cadena} , {n2:numero} , NULL , NULL , NULL ) , {s8:cadena} ) ;
+
+  IF {i19} = {i20} THEN
+
+  {i21} ;
+
+  ELSIF {i22} = {i23} THEN
+
+  NULL ;
+
+  END IF ;
+
+  END IF ;
+
+  END ;
+
+  '
+destinos:
+  react: Confirmar y borrar/guardar (diálogo + llamada al servicio)
+  apex: Confirmación y proceso de borrado/guardado

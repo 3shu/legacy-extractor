@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "CLI",
+    "origen": {
+      "fuente": "bd",
+      "archivo": "LX_SINT.lxbd.json",
+      "sha256": "a00fe60625bca3ec12119a6d8730b9a92e6ed6e4d1161c73247f1863f39b6b84",
+      "linea": null
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "objeto_bd:sinonimo:LX_SINT.CLI",
+    "fuentes_usadas": [
+      "bd"
+    ],
+    "version_herramienta_oracle": "23.26.4.0.0",
+    "riesgos": [],
+    "tipo": "objeto_bd",
+    "esquema": "LX_SINT",
+    "tipo_objeto": "sinonimo",
+    "estado": "VALID",
+    "codigo": null,
+    "columnas": [],
+    "restricciones": [],
+    "tabla_trigger": null,
+    "propiedades": {
+      "objetivo": "CLIENTES"
+    },
+    "dependencias": [
+      {
+        "tipo": "TABLE",
+        "nombre": "CLIENTES",
+        "esquema": "LX_SINT"
+      }
+    ]
+  }
+}

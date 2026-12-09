@@ -1,0 +1,33 @@
+authorization administration-rights (
+    name: Administration Rights
+    type: plSqlFunctionBody
+    settings {
+        plsqlFunctionBody: return true;
+    }
+    error {
+        errorMessage: Insufficient privileges, user is not an Administrator
+    }
+)
+
+authorization rol-lx-ventas (
+    name: Rol LX_VENTAS
+    type: plSqlFunctionBody
+    settings {
+        plsqlFunctionBody:
+            ```plsql
+            -- Origen (patrón): rol de menú / rol de BD de Forms. Con "Database Accounts", :APP_USER es el usuario de BD.
+            -- Requiere SELECT sobre DBA_ROLE_PRIVS para el esquema de análisis.
+            for r in (select 1 from dba_role_privs where grantee = :APP_USER and granted_role = 'LX_VENTAS') loop
+                return true;
+            end loop;
+            return false;
+            ```
+    }
+    error {
+        errorMessage: No tiene el rol LX_VENTAS.
+    }
+    advanced {
+        evaluationType: perSession
+    }
+)
+

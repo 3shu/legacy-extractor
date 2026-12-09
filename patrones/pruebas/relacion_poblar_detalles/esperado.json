@@ -1,0 +1,5 @@
+{
+  "elemento": "ON-POPULATE-DETAILS",
+  "nivel": "bloque",
+  "patron": "relacion_poblar_detalles@1"
+}

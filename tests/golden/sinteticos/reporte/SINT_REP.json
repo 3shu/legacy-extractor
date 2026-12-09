@@ -1,0 +1,589 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "SINT_REP",
+    "origen": {
+      "fuente": "xml_reportes",
+      "archivo": "SINT_REP.xml",
+      "sha256": "86fa8230f923c2186a7192f2e234d3a9c442a1c2e3b24fff2056a17d7f47b188",
+      "linea": 5
+    },
+    "confianza": "alta",
+    "no_extraido": [
+      {
+        "campo": "elementos",
+        "razon": "elementos del XML aún no modelados: parameterForm (1)"
+      }
+    ],
+    "discrepancias": [],
+    "id": "reporte:SINT_REP",
+    "fuentes_usadas": [
+      "xml_reportes"
+    ],
+    "version_herramienta_oracle": "9.0.2.0.10",
+    "riesgos": [
+      {
+        "tipo": "sql_dinamico",
+        "nivel": "medio",
+        "descripcion": "SQL dinámico: dependencias ocultas y riesgo de inyección",
+        "evidencias": [
+          "BEFORE REPORT (línea 3): SRW.DO_SQL"
+        ]
+      },
+      {
+        "tipo": "estado_paquete",
+        "nivel": "alto",
+        "descripcion": "Variables de paquete: guardan estado por sesión; con un pool de conexiones ese estado se comparte o se pierde entre peticiones",
+        "evidencias": [
+          "PKG_REP (línea 2): TOTAL"
+        ]
+      }
+    ],
+    "tipo": "reporte",
+    "titulo": null,
+    "parametros": [
+      {
+        "nombre": "P_RAMO",
+        "origen": {
+          "fuente": "xml_reportes",
+          "archivo": "SINT_REP.xml",
+          "sha256": "86fa8230f923c2186a7192f2e234d3a9c442a1c2e3b24fff2056a17d7f47b188",
+          "linea": 9
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "es_sistema": false,
+        "tipo_dato": "character",
+        "longitud": 10,
+        "valor_inicial": "AUTOS",
+        "lov_consulta": "SELECT codigo FROM ramos",
+        "lov_valores": [],
+        "trigger_validacion": {
+          "texto": "function P_RAMOValidTrigger return boolean is\nbegin\n  return :p_ramo IS NOT NULL;\nend;",
+          "lineas": 4,
+          "linea_inicio_archivo": 91,
+          "hallazgos": [
+            {
+              "categoria": "referencia_item",
+              "simbolo": ":P_RAMO",
+              "acceso": "lectura",
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 3,
+              "columna": 10,
+              "riesgo": null
+            }
+          ]
+        }
+      },
+      {
+        "nombre": "DESTYPE",
+        "origen": {
+          "fuente": "xml_reportes",
+          "archivo": "SINT_REP.xml",
+          "sha256": "86fa8230f923c2186a7192f2e234d3a9c442a1c2e3b24fff2056a17d7f47b188",
+          "linea": 14
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "es_sistema": true,
+        "tipo_dato": null,
+        "longitud": null,
+        "valor_inicial": "File",
+        "lov_consulta": null,
+        "lov_valores": [],
+        "trigger_validacion": null
+      },
+      {
+        "nombre": "DESFORMAT",
+        "origen": {
+          "fuente": "xml_reportes",
+          "archivo": "SINT_REP.xml",
+          "sha256": "86fa8230f923c2186a7192f2e234d3a9c442a1c2e3b24fff2056a17d7f47b188",
+          "linea": 15
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "es_sistema": true,
+        "tipo_dato": null,
+        "longitud": null,
+        "valor_inicial": "PDF",
+        "lov_consulta": null,
+        "lov_valores": [],
+        "trigger_validacion": null
+      }
+    ],
+    "consultas": [
+      {
+        "nombre": "Q_POLIZAS",
+        "origen": {
+          "fuente": "xml_reportes",
+          "archivo": "SINT_REP.xml",
+          "sha256": "86fa8230f923c2186a7192f2e234d3a9c442a1c2e3b24fff2056a17d7f47b188",
+          "linea": 16
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "sql": "SELECT p.numero, p.ramo, p.prima FROM polizas p WHERE p.ramo = :P_RAMO"
+      },
+      {
+        "nombre": "Q_SINIESTROS",
+        "origen": {
+          "fuente": "xml_reportes",
+          "archivo": "SINT_REP.xml",
+          "sha256": "86fa8230f923c2186a7192f2e234d3a9c442a1c2e3b24fff2056a17d7f47b188",
+          "linea": 34
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "sql": "SELECT s.poliza, s.monto FROM siniestros s"
+      }
+    ],
+    "grupos": [
+      {
+        "nombre": "G_POLIZA",
+        "origen": {
+          "fuente": "xml_reportes",
+          "archivo": "SINT_REP.xml",
+          "sha256": "86fa8230f923c2186a7192f2e234d3a9c442a1c2e3b24fff2056a17d7f47b188",
+          "linea": 21
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "consulta": "Q_POLIZAS",
+        "grupo_padre": null,
+        "columnas": [
+          {
+            "nombre": "NUMERO",
+            "origen": {
+              "fuente": "xml_reportes",
+              "archivo": "SINT_REP.xml",
+              "sha256": "86fa8230f923c2186a7192f2e234d3a9c442a1c2e3b24fff2056a17d7f47b188",
+              "linea": 23
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "base",
+            "tipo_dato": "vchar2",
+            "expresion_origen": "p.numero",
+            "funcion": null,
+            "funcion_resumen": null,
+            "columna_resumida": null,
+            "reinicio": null
+          },
+          {
+            "nombre": "PRIMA",
+            "origen": {
+              "fuente": "xml_reportes",
+              "archivo": "SINT_REP.xml",
+              "sha256": "86fa8230f923c2186a7192f2e234d3a9c442a1c2e3b24fff2056a17d7f47b188",
+              "linea": 26
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "base",
+            "tipo_dato": "number",
+            "expresion_origen": "p.prima",
+            "funcion": null,
+            "funcion_resumen": null,
+            "columna_resumida": null,
+            "reinicio": null
+          },
+          {
+            "nombre": "CF_IVA",
+            "origen": {
+              "fuente": "xml_reportes",
+              "archivo": "SINT_REP.xml",
+              "sha256": "86fa8230f923c2186a7192f2e234d3a9c442a1c2e3b24fff2056a17d7f47b188",
+              "linea": 29
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "formula",
+            "tipo_dato": "number",
+            "expresion_origen": null,
+            "funcion": {
+              "texto": "function CF_IVAFormula return Number is\nbegin\n  return :prima * 0.13;\nend;",
+              "lineas": 4,
+              "linea_inicio_archivo": 70,
+              "hallazgos": [
+                {
+                  "categoria": "referencia_item",
+                  "simbolo": ":PRIMA",
+                  "acceso": "lectura",
+                  "argumentos": [],
+                  "propiedad": null,
+                  "valor": null,
+                  "linea": 3,
+                  "columna": 10,
+                  "riesgo": null
+                }
+              ]
+            },
+            "funcion_resumen": null,
+            "columna_resumida": null,
+            "reinicio": null
+          },
+          {
+            "nombre": "CP_NOTA",
+            "origen": {
+              "fuente": "xml_reportes",
+              "archivo": "SINT_REP.xml",
+              "sha256": "86fa8230f923c2186a7192f2e234d3a9c442a1c2e3b24fff2056a17d7f47b188",
+              "linea": 30
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "placeholder",
+            "tipo_dato": "character",
+            "expresion_origen": null,
+            "funcion": null,
+            "funcion_resumen": null,
+            "columna_resumida": null,
+            "reinicio": null
+          },
+          {
+            "nombre": "CS_TOTAL",
+            "origen": {
+              "fuente": "xml_reportes",
+              "archivo": "SINT_REP.xml",
+              "sha256": "86fa8230f923c2186a7192f2e234d3a9c442a1c2e3b24fff2056a17d7f47b188",
+              "linea": 31
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "resumen",
+            "tipo_dato": null,
+            "expresion_origen": null,
+            "funcion": null,
+            "funcion_resumen": "sum",
+            "columna_resumida": "PRIMA",
+            "reinicio": "REPORT"
+          }
+        ],
+        "filtro": null
+      },
+      {
+        "nombre": "G_SINIESTRO",
+        "origen": {
+          "fuente": "xml_reportes",
+          "archivo": "SINT_REP.xml",
+          "sha256": "86fa8230f923c2186a7192f2e234d3a9c442a1c2e3b24fff2056a17d7f47b188",
+          "linea": 36
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "consulta": "Q_SINIESTROS",
+        "grupo_padre": "G_POLIZA",
+        "columnas": [
+          {
+            "nombre": "POLIZA",
+            "origen": {
+              "fuente": "xml_reportes",
+              "archivo": "SINT_REP.xml",
+              "sha256": "86fa8230f923c2186a7192f2e234d3a9c442a1c2e3b24fff2056a17d7f47b188",
+              "linea": 37
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "base",
+            "tipo_dato": "vchar2",
+            "expresion_origen": null,
+            "funcion": null,
+            "funcion_resumen": null,
+            "columna_resumida": null,
+            "reinicio": null
+          },
+          {
+            "nombre": "MONTO",
+            "origen": {
+              "fuente": "xml_reportes",
+              "archivo": "SINT_REP.xml",
+              "sha256": "86fa8230f923c2186a7192f2e234d3a9c442a1c2e3b24fff2056a17d7f47b188",
+              "linea": 38
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "base",
+            "tipo_dato": "number",
+            "expresion_origen": null,
+            "funcion": null,
+            "funcion_resumen": null,
+            "columna_resumida": null,
+            "reinicio": null
+          }
+        ],
+        "filtro": null
+      }
+    ],
+    "enlaces": [
+      {
+        "nombre": "L_1",
+        "origen": {
+          "fuente": "xml_reportes",
+          "archivo": "SINT_REP.xml",
+          "sha256": "86fa8230f923c2186a7192f2e234d3a9c442a1c2e3b24fff2056a17d7f47b188",
+          "linea": 42
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "grupo_padre": "G_POLIZA",
+        "columna_padre": "NUMERO",
+        "consulta_hija": "Q_SINIESTROS",
+        "columna_hija": "POLIZA",
+        "condicion": "eq",
+        "clausula": "where"
+      }
+    ],
+    "triggers": [
+      {
+        "nombre": "BEFORE REPORT",
+        "origen": {
+          "fuente": "xml_reportes",
+          "archivo": "SINT_REP.xml",
+          "sha256": "86fa8230f923c2186a7192f2e234d3a9c442a1c2e3b24fff2056a17d7f47b188",
+          "linea": 5
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "nivel": "reporte",
+        "ambito": "REPORTE",
+        "ejecucion": null,
+        "codigo": {
+          "texto": "function BeforeReport return boolean is\nbegin\n  srw.do_sql('ALTER SESSION SET NLS_DATE_FORMAT = ''DD/MM/YYYY''');\n  return (TRUE);\nend;",
+          "lineas": 5,
+          "linea_inicio_archivo": 77,
+          "hallazgos": [
+            {
+              "categoria": "sql_dinamico",
+              "simbolo": "SRW.DO_SQL",
+              "acceso": null,
+              "argumentos": [
+                "ALTER SESSION SET NLS_DATE_FORMAT = 'DD/MM/YYYY'"
+              ],
+              "propiedad": null,
+              "valor": null,
+              "linea": 3,
+              "columna": 3,
+              "riesgo": "medio"
+            }
+          ]
+        },
+        "hereda_de": null
+      },
+      {
+        "nombre": "AFTER REPORT",
+        "origen": {
+          "fuente": "xml_reportes",
+          "archivo": "SINT_REP.xml",
+          "sha256": "86fa8230f923c2186a7192f2e234d3a9c442a1c2e3b24fff2056a17d7f47b188",
+          "linea": 5
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "nivel": "reporte",
+        "ambito": "REPORTE",
+        "ejecucion": null,
+        "codigo": {
+          "texto": "function AfterReport return boolean is\nbegin\n  srw.message(100, 'fin');\n  return (TRUE);\nend;",
+          "lineas": 5,
+          "linea_inicio_archivo": 84,
+          "hallazgos": [
+            {
+              "categoria": "mensaje",
+              "simbolo": "SRW.MESSAGE",
+              "acceso": null,
+              "argumentos": [
+                "100",
+                "fin"
+              ],
+              "propiedad": null,
+              "valor": null,
+              "linea": 3,
+              "columna": 3,
+              "riesgo": null
+            }
+          ]
+        },
+        "hereda_de": null
+      }
+    ],
+    "unidades_programa": [
+      {
+        "nombre": "PKG_REP",
+        "origen": {
+          "fuente": "xml_reportes",
+          "archivo": "SINT_REP.xml",
+          "sha256": "86fa8230f923c2186a7192f2e234d3a9c442a1c2e3b24fff2056a17d7f47b188",
+          "linea": 105
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "paquete_especificacion",
+        "codigo": {
+          "texto": "PACKAGE pkg_rep IS\n  total NUMBER;\nEND;",
+          "lineas": 3,
+          "linea_inicio_archivo": 106,
+          "hallazgos": [
+            {
+              "categoria": "estado_paquete",
+              "simbolo": "TOTAL",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 2,
+              "columna": 3,
+              "riesgo": "alto"
+            }
+          ]
+        },
+        "hereda_de": null
+      }
+    ],
+    "librerias_adjuntas": [],
+    "layout": [
+      {
+        "tipo": "seccion",
+        "nombre": "MAIN",
+        "origen_datos": null,
+        "trigger_formato": null,
+        "propiedades": {},
+        "hijos": [
+          {
+            "tipo": "marco",
+            "nombre": "M_G_POLIZA_GRPFR",
+            "origen_datos": null,
+            "trigger_formato": null,
+            "propiedades": {
+              "zona": "body"
+            },
+            "hijos": [
+              {
+                "tipo": "repetidor",
+                "nombre": "R_G_POLIZA",
+                "origen_datos": "G_POLIZA",
+                "trigger_formato": null,
+                "propiedades": {
+                  "maxRecordsPerPage": "20",
+                  "printDirection": "down"
+                },
+                "hijos": [
+                  {
+                    "tipo": "campo",
+                    "nombre": "F_NUMERO",
+                    "origen_datos": "NUMERO",
+                    "trigger_formato": {
+                      "texto": "function F_NUMEROFormatTrigger return boolean is\nbegin\n  if :prima > 1000 then\n    srw.set_foreground_color('red');\n  end if;\n  return (TRUE);\nend;",
+                      "lineas": 7,
+                      "linea_inicio_archivo": 97,
+                      "hallazgos": [
+                        {
+                          "categoria": "referencia_item",
+                          "simbolo": ":PRIMA",
+                          "acceso": "lectura",
+                          "argumentos": [],
+                          "propiedad": null,
+                          "valor": null,
+                          "linea": 3,
+                          "columna": 6,
+                          "riesgo": null
+                        },
+                        {
+                          "categoria": "interfaz_dinamica",
+                          "simbolo": "SRW.SET_FOREGROUND_COLOR",
+                          "acceso": null,
+                          "argumentos": [
+                            "red"
+                          ],
+                          "propiedad": null,
+                          "valor": null,
+                          "linea": 4,
+                          "columna": 5,
+                          "riesgo": null
+                        }
+                      ]
+                    },
+                    "propiedades": {},
+                    "hijos": []
+                  },
+                  {
+                    "tipo": "campo",
+                    "nombre": "F_PRIMA",
+                    "origen_datos": "PRIMA",
+                    "trigger_formato": null,
+                    "propiedades": {
+                      "formatMask": "NNN,NN0.00"
+                    },
+                    "hijos": []
+                  },
+                  {
+                    "tipo": "repetidor",
+                    "nombre": "R_G_SINIESTRO",
+                    "origen_datos": "G_SINIESTRO",
+                    "trigger_formato": null,
+                    "propiedades": {},
+                    "hijos": [
+                      {
+                        "tipo": "campo",
+                        "nombre": "F_MONTO",
+                        "origen_datos": "MONTO",
+                        "trigger_formato": null,
+                        "propiedades": {},
+                        "hijos": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tipo": "texto",
+                "nombre": "B_NUMERO",
+                "origen_datos": null,
+                "trigger_formato": null,
+                "propiedades": {
+                  "texto": "Número"
+                },
+                "hijos": []
+              }
+            ]
+          },
+          {
+            "tipo": "campo",
+            "nombre": "F_TOTAL",
+            "origen_datos": "CS_TOTAL",
+            "trigger_formato": null,
+            "propiedades": {
+              "zona": "margin"
+            },
+            "hijos": []
+          }
+        ]
+      }
+    ],
+    "salida": {
+      "formato": "PDF",
+      "destino": "File",
+      "propiedades": {}
+    }
+  }
+}

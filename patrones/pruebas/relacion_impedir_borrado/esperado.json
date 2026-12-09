@@ -1,0 +1,5 @@
+{
+  "elemento": "ON-CHECK-DELETE-MASTER",
+  "nivel": "bloque",
+  "patron": "relacion_impedir_borrado@1"
+}

@@ -1,0 +1,6 @@
+{
+  "elemento": "POST-QUERY",
+  "nivel": "bloque",
+  "patron": "asignar_funcion@1",
+  "ambito": "B1"
+}

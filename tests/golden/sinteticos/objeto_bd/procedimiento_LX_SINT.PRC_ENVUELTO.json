@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "PRC_ENVUELTO",
+    "origen": {
+      "fuente": "bd",
+      "archivo": "LX_SINT.lxbd.json",
+      "sha256": "a00fe60625bca3ec12119a6d8730b9a92e6ed6e4d1161c73247f1863f39b6b84",
+      "linea": null
+    },
+    "confianza": "media",
+    "no_extraido": [
+      {
+        "campo": "codigo",
+        "razon": "código envuelto (wrap) en la BD: no legible"
+      }
+    ],
+    "discrepancias": [],
+    "id": "objeto_bd:procedimiento:LX_SINT.PRC_ENVUELTO",
+    "fuentes_usadas": [
+      "bd"
+    ],
+    "version_herramienta_oracle": "23.26.4.0.0",
+    "riesgos": [
+      {
+        "tipo": "codigo_envuelto",
+        "nivel": "alto",
+        "descripcion": "Código envuelto (wrap): la lógica no se puede leer desde el diccionario; pedir la fuente al cliente",
+        "evidencias": []
+      }
+    ],
+    "tipo": "objeto_bd",
+    "esquema": "LX_SINT",
+    "tipo_objeto": "procedimiento",
+    "estado": "VALID",
+    "codigo": null,
+    "columnas": [],
+    "restricciones": [],
+    "tabla_trigger": null,
+    "propiedades": {
+      "envuelto": "si"
+    },
+    "dependencias": []
+  }
+}

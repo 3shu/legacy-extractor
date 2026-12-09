@@ -1,0 +1,631 @@
+{
+  "schema_version": "1.4.0",
+  "herramienta": "legacy-extractor",
+  "version_herramienta": "0.1.0",
+  "artefactos": [
+    {
+      "id": "biblioteca_objetos:SINT_OLB",
+      "tipo": "biblioteca_objetos",
+      "nombre": "SINT_OLB",
+      "archivo_modelo": "biblioteca_objetos/SINT_OLB.json",
+      "archivos_origen": [
+        "SINT_OLB_olb.xml"
+      ],
+      "fuentes_usadas": [
+        "xml_oficial"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "formulario:SINT_FORM",
+      "tipo": "formulario",
+      "nombre": "SINT_FORM",
+      "archivo_modelo": "formulario/SINT_FORM.json",
+      "archivos_origen": [
+        "SINT_FORM_fmb.xml"
+      ],
+      "fuentes_usadas": [
+        "xml_oficial"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "formulario:SONDA_FORM",
+      "tipo": "formulario",
+      "nombre": "SONDA_FORM",
+      "archivo_modelo": "formulario/SONDA_FORM.json",
+      "archivos_origen": [
+        "SONDA_FORM_fmb.xml"
+      ],
+      "fuentes_usadas": [
+        "xml_oficial"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "libreria:SINT_LIB",
+      "tipo": "libreria",
+      "nombre": "SINT_LIB",
+      "archivo_modelo": "libreria/SINT_LIB.json",
+      "archivos_origen": [
+        "SINT_LIB.pld"
+      ],
+      "fuentes_usadas": [
+        "pld"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "libreria:SINT_LIB2",
+      "tipo": "libreria",
+      "nombre": "SINT_LIB2",
+      "archivo_modelo": "libreria/SINT_LIB2.json",
+      "archivos_origen": [
+        "SINT_LIB2.pld"
+      ],
+      "fuentes_usadas": [
+        "pld"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "menu:SINT_MENU",
+      "tipo": "menu",
+      "nombre": "SINT_MENU",
+      "archivo_modelo": "menu/SINT_MENU.json",
+      "archivos_origen": [
+        "SINT_MENU_mmb.xml"
+      ],
+      "fuentes_usadas": [
+        "xml_oficial"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:cuerpo_paquete:APP_DATA.PKG_ORDERS",
+      "tipo": "objeto_bd",
+      "nombre": "PKG_ORDERS",
+      "archivo_modelo": "objeto_bd/cuerpo_paquete_APP_DATA.PKG_ORDERS.json",
+      "archivos_origen": [
+        "APP_DATA.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:cuerpo_paquete:APP_DATA.PKG_PRICING",
+      "tipo": "objeto_bd",
+      "nombre": "PKG_PRICING",
+      "archivo_modelo": "objeto_bd/cuerpo_paquete_APP_DATA.PKG_PRICING.json",
+      "archivos_origen": [
+        "APP_DATA.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:cuerpo_paquete:LX_SINT.PKG_SESION",
+      "tipo": "objeto_bd",
+      "nombre": "PKG_SESION",
+      "archivo_modelo": "objeto_bd/cuerpo_paquete_LX_SINT.PKG_SESION.json",
+      "archivos_origen": [
+        "LX_SINT.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:cuerpo_tipo:LX_SINT.T_MONTO",
+      "tipo": "objeto_bd",
+      "nombre": "T_MONTO",
+      "archivo_modelo": "objeto_bd/cuerpo_tipo_LX_SINT.T_MONTO.json",
+      "archivos_origen": [
+        "LX_SINT.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:funcion:LX_SINT.FNC_INVALIDA",
+      "tipo": "objeto_bd",
+      "nombre": "FNC_INVALIDA",
+      "archivo_modelo": "objeto_bd/funcion_LX_SINT.FNC_INVALIDA.json",
+      "archivos_origen": [
+        "LX_SINT.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:paquete:APP_DATA.PKG_ORDERS",
+      "tipo": "objeto_bd",
+      "nombre": "PKG_ORDERS",
+      "archivo_modelo": "objeto_bd/paquete_APP_DATA.PKG_ORDERS.json",
+      "archivos_origen": [
+        "APP_DATA.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:paquete:APP_DATA.PKG_PRICING",
+      "tipo": "objeto_bd",
+      "nombre": "PKG_PRICING",
+      "archivo_modelo": "objeto_bd/paquete_APP_DATA.PKG_PRICING.json",
+      "archivos_origen": [
+        "APP_DATA.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:paquete:LX_SINT.PKG_SESION",
+      "tipo": "objeto_bd",
+      "nombre": "PKG_SESION",
+      "archivo_modelo": "objeto_bd/paquete_LX_SINT.PKG_SESION.json",
+      "archivos_origen": [
+        "LX_SINT.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:procedimiento:LX_SINT.PRC_ANULAR_POLIZA",
+      "tipo": "objeto_bd",
+      "nombre": "PRC_ANULAR_POLIZA",
+      "archivo_modelo": "objeto_bd/procedimiento_LX_SINT.PRC_ANULAR_POLIZA.json",
+      "archivos_origen": [
+        "LX_SINT.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:procedimiento:LX_SINT.PRC_ENVUELTO",
+      "tipo": "objeto_bd",
+      "nombre": "PRC_ENVUELTO",
+      "archivo_modelo": "objeto_bd/procedimiento_LX_SINT.PRC_ENVUELTO.json",
+      "archivos_origen": [
+        "LX_SINT.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "media"
+    },
+    {
+      "id": "objeto_bd:secuencia:APP_DATA.CAT_SEQ",
+      "tipo": "objeto_bd",
+      "nombre": "CAT_SEQ",
+      "archivo_modelo": "objeto_bd/secuencia_APP_DATA.CAT_SEQ.json",
+      "archivos_origen": [
+        "APP_DATA.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:secuencia:APP_DATA.CUST_SEQ",
+      "tipo": "objeto_bd",
+      "nombre": "CUST_SEQ",
+      "archivo_modelo": "objeto_bd/secuencia_APP_DATA.CUST_SEQ.json",
+      "archivos_origen": [
+        "APP_DATA.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:secuencia:APP_DATA.EMP_SEQ",
+      "tipo": "objeto_bd",
+      "nombre": "EMP_SEQ",
+      "archivo_modelo": "objeto_bd/secuencia_APP_DATA.EMP_SEQ.json",
+      "archivos_origen": [
+        "APP_DATA.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:secuencia:APP_DATA.ITEM_SEQ",
+      "tipo": "objeto_bd",
+      "nombre": "ITEM_SEQ",
+      "archivo_modelo": "objeto_bd/secuencia_APP_DATA.ITEM_SEQ.json",
+      "archivos_origen": [
+        "APP_DATA.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:secuencia:APP_DATA.ORDER_SEQ",
+      "tipo": "objeto_bd",
+      "nombre": "ORDER_SEQ",
+      "archivo_modelo": "objeto_bd/secuencia_APP_DATA.ORDER_SEQ.json",
+      "archivos_origen": [
+        "APP_DATA.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:secuencia:APP_DATA.ORD_SEQ",
+      "tipo": "objeto_bd",
+      "nombre": "ORD_SEQ",
+      "archivo_modelo": "objeto_bd/secuencia_APP_DATA.ORD_SEQ.json",
+      "archivos_origen": [
+        "APP_DATA.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:secuencia:APP_DATA.PAY_SEQ",
+      "tipo": "objeto_bd",
+      "nombre": "PAY_SEQ",
+      "archivo_modelo": "objeto_bd/secuencia_APP_DATA.PAY_SEQ.json",
+      "archivos_origen": [
+        "APP_DATA.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:secuencia:APP_DATA.PROD_SEQ",
+      "tipo": "objeto_bd",
+      "nombre": "PROD_SEQ",
+      "archivo_modelo": "objeto_bd/secuencia_APP_DATA.PROD_SEQ.json",
+      "archivos_origen": [
+        "APP_DATA.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:secuencia:LX_SINT.SEQ_POLIZAS",
+      "tipo": "objeto_bd",
+      "nombre": "SEQ_POLIZAS",
+      "archivo_modelo": "objeto_bd/secuencia_LX_SINT.SEQ_POLIZAS.json",
+      "archivos_origen": [
+        "LX_SINT.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:sinonimo:LX_SINT.CLI",
+      "tipo": "objeto_bd",
+      "nombre": "CLI",
+      "archivo_modelo": "objeto_bd/sinonimo_LX_SINT.CLI.json",
+      "archivos_origen": [
+        "LX_SINT.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:tabla:APEX_SAMPLE.EBA_SALES_CUSTOMERS",
+      "tipo": "objeto_bd",
+      "nombre": "EBA_SALES_CUSTOMERS",
+      "archivo_modelo": "objeto_bd/tabla_APEX_SAMPLE.EBA_SALES_CUSTOMERS.json",
+      "archivos_origen": [
+        "APEX_SAMPLE.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:tabla:APEX_SAMPLE.EBA_SALES_TERRITORIES",
+      "tipo": "objeto_bd",
+      "nombre": "EBA_SALES_TERRITORIES",
+      "archivo_modelo": "objeto_bd/tabla_APEX_SAMPLE.EBA_SALES_TERRITORIES.json",
+      "archivos_origen": [
+        "APEX_SAMPLE.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:tabla:APP_DATA.CATEGORIES",
+      "tipo": "objeto_bd",
+      "nombre": "CATEGORIES",
+      "archivo_modelo": "objeto_bd/tabla_APP_DATA.CATEGORIES.json",
+      "archivos_origen": [
+        "APP_DATA.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:tabla:APP_DATA.CUSTOMERS",
+      "tipo": "objeto_bd",
+      "nombre": "CUSTOMERS",
+      "archivo_modelo": "objeto_bd/tabla_APP_DATA.CUSTOMERS.json",
+      "archivos_origen": [
+        "APP_DATA.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:tabla:APP_DATA.EMPLOYEES",
+      "tipo": "objeto_bd",
+      "nombre": "EMPLOYEES",
+      "archivo_modelo": "objeto_bd/tabla_APP_DATA.EMPLOYEES.json",
+      "archivos_origen": [
+        "APP_DATA.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:tabla:APP_DATA.ORDERS",
+      "tipo": "objeto_bd",
+      "nombre": "ORDERS",
+      "archivo_modelo": "objeto_bd/tabla_APP_DATA.ORDERS.json",
+      "archivos_origen": [
+        "APP_DATA.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:tabla:APP_DATA.ORDER_ITEMS",
+      "tipo": "objeto_bd",
+      "nombre": "ORDER_ITEMS",
+      "archivo_modelo": "objeto_bd/tabla_APP_DATA.ORDER_ITEMS.json",
+      "archivos_origen": [
+        "APP_DATA.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:tabla:APP_DATA.PAYMENTS",
+      "tipo": "objeto_bd",
+      "nombre": "PAYMENTS",
+      "archivo_modelo": "objeto_bd/tabla_APP_DATA.PAYMENTS.json",
+      "archivos_origen": [
+        "APP_DATA.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:tabla:APP_DATA.PRICING_CONFIG",
+      "tipo": "objeto_bd",
+      "nombre": "PRICING_CONFIG",
+      "archivo_modelo": "objeto_bd/tabla_APP_DATA.PRICING_CONFIG.json",
+      "archivos_origen": [
+        "APP_DATA.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:tabla:APP_DATA.PRODUCTS",
+      "tipo": "objeto_bd",
+      "nombre": "PRODUCTS",
+      "archivo_modelo": "objeto_bd/tabla_APP_DATA.PRODUCTS.json",
+      "archivos_origen": [
+        "APP_DATA.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:tabla:APP_DATA.REPORT_REGISTRY",
+      "tipo": "objeto_bd",
+      "nombre": "REPORT_REGISTRY",
+      "archivo_modelo": "objeto_bd/tabla_APP_DATA.REPORT_REGISTRY.json",
+      "archivos_origen": [
+        "APP_DATA.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:tabla:LX_SINT.AUDITORIA",
+      "tipo": "objeto_bd",
+      "nombre": "AUDITORIA",
+      "archivo_modelo": "objeto_bd/tabla_LX_SINT.AUDITORIA.json",
+      "archivos_origen": [
+        "LX_SINT.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:tabla:LX_SINT.CLIENTES",
+      "tipo": "objeto_bd",
+      "nombre": "CLIENTES",
+      "archivo_modelo": "objeto_bd/tabla_LX_SINT.CLIENTES.json",
+      "archivos_origen": [
+        "LX_SINT.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:tabla:LX_SINT.POLIZAS",
+      "tipo": "objeto_bd",
+      "nombre": "POLIZAS",
+      "archivo_modelo": "objeto_bd/tabla_LX_SINT.POLIZAS.json",
+      "archivos_origen": [
+        "LX_SINT.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:tipo:LX_SINT.T_MONTO",
+      "tipo": "objeto_bd",
+      "nombre": "T_MONTO",
+      "archivo_modelo": "objeto_bd/tipo_LX_SINT.T_MONTO.json",
+      "archivos_origen": [
+        "LX_SINT.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:trigger:APEX_SAMPLE.EBA_SALES_CUSTOMERS_BIU",
+      "tipo": "objeto_bd",
+      "nombre": "EBA_SALES_CUSTOMERS_BIU",
+      "archivo_modelo": "objeto_bd/trigger_APEX_SAMPLE.EBA_SALES_CUSTOMERS_BIU.json",
+      "archivos_origen": [
+        "APEX_SAMPLE.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:trigger:APP_DATA.TRG_ITEMS_STATUS_GUARD",
+      "tipo": "objeto_bd",
+      "nombre": "TRG_ITEMS_STATUS_GUARD",
+      "archivo_modelo": "objeto_bd/trigger_APP_DATA.TRG_ITEMS_STATUS_GUARD.json",
+      "archivos_origen": [
+        "APP_DATA.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:trigger:APP_DATA.TRG_ITEMS_STOCK",
+      "tipo": "objeto_bd",
+      "nombre": "TRG_ITEMS_STOCK",
+      "archivo_modelo": "objeto_bd/trigger_APP_DATA.TRG_ITEMS_STOCK.json",
+      "archivos_origen": [
+        "APP_DATA.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:trigger:LX_SINT.TRG_POLIZAS_AUD",
+      "tipo": "objeto_bd",
+      "nombre": "TRG_POLIZAS_AUD",
+      "archivo_modelo": "objeto_bd/trigger_LX_SINT.TRG_POLIZAS_AUD.json",
+      "archivos_origen": [
+        "LX_SINT.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:trigger:LX_SINT.TRG_POLIZAS_BI",
+      "tipo": "objeto_bd",
+      "nombre": "TRG_POLIZAS_BI",
+      "archivo_modelo": "objeto_bd/trigger_LX_SINT.TRG_POLIZAS_BI.json",
+      "archivos_origen": [
+        "LX_SINT.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "objeto_bd:vista:LX_SINT.V_POLIZAS_VIGENTES",
+      "tipo": "objeto_bd",
+      "nombre": "V_POLIZAS_VIGENTES",
+      "archivo_modelo": "objeto_bd/vista_LX_SINT.V_POLIZAS_VIGENTES.json",
+      "archivos_origen": [
+        "LX_SINT.lxbd.json"
+      ],
+      "fuentes_usadas": [
+        "bd"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "reporte:SINT_REP",
+      "tipo": "reporte",
+      "nombre": "SINT_REP",
+      "archivo_modelo": "reporte/SINT_REP.json",
+      "archivos_origen": [
+        "SINT_REP.xml"
+      ],
+      "fuentes_usadas": [
+        "xml_reportes"
+      ],
+      "confianza": "alta"
+    }
+  ]
+}

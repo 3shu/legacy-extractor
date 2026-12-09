@@ -1,0 +1,29 @@
+# Entorno
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+
+# Código y resultados de clientes: CONFIDENCIAL, nunca se versiona
+entrada/
+salida/
+clientes/
+convertidos/
+*.cache/
+.cache/
+reporte_ejecucion.json
+manifest_conversion.json
+
+# Credenciales
+.env
+.env.*
+!.env.example
+
+# Salidas temporales de pruebas
+tests/_tmp/
+
+# Node (react/)
+node_modules/
+dist/
+.tanstack/
+coverage/

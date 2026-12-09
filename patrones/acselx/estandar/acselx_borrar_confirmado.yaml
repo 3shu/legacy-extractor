@@ -1,0 +1,23 @@
+id: acselx_borrar_confirmado
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: 'KEY-DELREC de Acsel/x: si el registro es nuevo lo limpia, si no pide confirmación con la rutina estándar'
+aplica_a:
+  triggers:
+  - KEY-DELREC
+firma:
+- 'IF {b1:bind} = {s1:cadena} THEN
+
+  CLEAR_RECORD ;
+
+  ELSE
+
+  {i1} ( {s2:cadena} ) ;
+
+  END IF ;
+
+  '
+destinos:
+  react: Borrar con diálogo de confirmación
+  apex: Botón borrar con confirmación

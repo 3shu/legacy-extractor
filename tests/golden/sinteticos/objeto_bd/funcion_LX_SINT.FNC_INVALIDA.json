@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "FNC_INVALIDA",
+    "origen": {
+      "fuente": "bd",
+      "archivo": "LX_SINT.lxbd.json",
+      "sha256": "a00fe60625bca3ec12119a6d8730b9a92e6ed6e4d1161c73247f1863f39b6b84",
+      "linea": null
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "objeto_bd:funcion:LX_SINT.FNC_INVALIDA",
+    "fuentes_usadas": [
+      "bd"
+    ],
+    "version_herramienta_oracle": "23.26.4.0.0",
+    "riesgos": [
+      {
+        "tipo": "objeto_invalido",
+        "nivel": "medio",
+        "descripcion": "El objeto no compila en la BD: confirmar si sigue en uso antes de migrarlo",
+        "evidencias": [
+          "estado INVALID"
+        ]
+      }
+    ],
+    "tipo": "objeto_bd",
+    "esquema": "LX_SINT",
+    "tipo_objeto": "funcion",
+    "estado": "INVALID",
+    "codigo": {
+      "texto": "FUNCTION fnc_invalida RETURN NUMBER IS\n  v NUMBER;\nBEGIN\n  SELECT COUNT(*) INTO v FROM tabla_que_no_existe;\n  RETURN v;\nEND fnc_invalida;",
+      "lineas": 6,
+      "linea_inicio_archivo": null,
+      "hallazgos": [
+        {
+          "categoria": "consulta",
+          "simbolo": "SELECT",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": "TABLA_QUE_NO_EXISTE",
+          "linea": 4,
+          "columna": 3,
+          "riesgo": null
+        }
+      ]
+    },
+    "columnas": [],
+    "restricciones": [],
+    "tabla_trigger": null,
+    "propiedades": {},
+    "dependencias": []
+  }
+}

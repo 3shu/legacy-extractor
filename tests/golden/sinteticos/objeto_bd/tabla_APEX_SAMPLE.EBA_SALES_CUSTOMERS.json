@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "EBA_SALES_CUSTOMERS",
+    "origen": {
+      "fuente": "bd",
+      "archivo": "APEX_SAMPLE.lxbd.json",
+      "sha256": "c6311c2dea572166f3b396d4db9a1287e7814a9a366249b38c5097c2ccd86dad",
+      "linea": null
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "objeto_bd:tabla:APEX_SAMPLE.EBA_SALES_CUSTOMERS",
+    "fuentes_usadas": [
+      "bd"
+    ],
+    "version_herramienta_oracle": "23.26.4.0.0",
+    "riesgos": [],
+    "tipo": "objeto_bd",
+    "esquema": "APEX_SAMPLE",
+    "tipo_objeto": "tabla",
+    "estado": "VALID",
+    "codigo": null,
+    "columnas": [
+      {
+        "nombre": "ID",
+        "tipo_dato": "NUMBER",
+        "longitud": null,
+        "precision": null,
+        "escala": null,
+        "nulo": false,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "ROW_VERSION_NUMBER",
+        "tipo_dato": "NUMBER",
+        "longitud": null,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "ROW_KEY",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 255,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "CUSTOMER_NAME",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 255,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "TAGS",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 4000,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "CUSTOMER_WEB_SITE",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 512,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "CUSTOMER_NUMBER_OF_EMP",
+        "tipo_dato": "NUMBER",
+        "longitud": null,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "CUSTOMER_FACEBOOK",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 1000,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "CUSTOMER_LINKEDIN",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 1000,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "CUSTOMER_TWITTER",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 1000,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "CUSTOMER_DESCRIPTION",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 4000,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "CUSTOMER_TERRITORY_ID",
+        "tipo_dato": "NUMBER",
+        "longitud": null,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "CUSTOMER_IS_KEY_ACCOUNT_YN",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 1,
+        "precision": null,
+        "escala": null,
+        "nulo": false,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "CREATED_BY",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 255,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "CREATED",
+        "tipo_dato": "TIMESTAMP(6) WITH TIME ZONE",
+        "longitud": null,
+        "precision": null,
+        "escala": 6,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "UPDATED_BY",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 255,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "UPDATED",
+        "tipo_dato": "TIMESTAMP(6) WITH TIME ZONE",
+        "longitud": null,
+        "precision": null,
+        "escala": 6,
+        "nulo": true,
+        "valor_defecto": null
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "EBA_SALES_CUST_CK_KEY_ACCT",
+        "tipo": "check",
+        "columnas": [
+          "CUSTOMER_IS_KEY_ACCOUNT_YN"
+        ],
+        "tabla_referenciada": null,
+        "columnas_referenciadas": [],
+        "condicion": "customer_is_key_account_yn IN ('Y','N')",
+        "regla_borrado": null
+      },
+      {
+        "nombre": "EBA_SALES_CUST_TERR_FK",
+        "tipo": "fk",
+        "columnas": [
+          "CUSTOMER_TERRITORY_ID"
+        ],
+        "tabla_referenciada": "EBA_SALES_TERRITORIES",
+        "columnas_referenciadas": [
+          "ID"
+        ],
+        "condicion": null,
+        "regla_borrado": "NO ACTION"
+      },
+      {
+        "nombre": "SYS_C008950",
+        "tipo": "pk",
+        "columnas": [
+          "ID"
+        ],
+        "tabla_referenciada": null,
+        "columnas_referenciadas": [],
+        "condicion": null,
+        "regla_borrado": null
+      }
+    ],
+    "tabla_trigger": null,
+    "propiedades": {},
+    "dependencias": []
+  }
+}

@@ -1,0 +1,490 @@
+{
+ "columnas": [
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 1,
+   "column_name": "ID",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "N",
+   "table_name": "EBA_SALES_CUSTOMERS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 2,
+   "column_name": "ROW_VERSION_NUMBER",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "Y",
+   "table_name": "EBA_SALES_CUSTOMERS"
+  },
+  {
+   "char_length": 255,
+   "char_used": "B",
+   "column_id": 3,
+   "column_name": "ROW_KEY",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "EBA_SALES_CUSTOMERS"
+  },
+  {
+   "char_length": 255,
+   "char_used": "B",
+   "column_id": 4,
+   "column_name": "CUSTOMER_NAME",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "EBA_SALES_CUSTOMERS"
+  },
+  {
+   "char_length": 4000,
+   "char_used": "B",
+   "column_id": 5,
+   "column_name": "TAGS",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "EBA_SALES_CUSTOMERS"
+  },
+  {
+   "char_length": 512,
+   "char_used": "B",
+   "column_id": 6,
+   "column_name": "CUSTOMER_WEB_SITE",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "EBA_SALES_CUSTOMERS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 7,
+   "column_name": "CUSTOMER_NUMBER_OF_EMP",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "Y",
+   "table_name": "EBA_SALES_CUSTOMERS"
+  },
+  {
+   "char_length": 1000,
+   "char_used": "B",
+   "column_id": 8,
+   "column_name": "CUSTOMER_FACEBOOK",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "EBA_SALES_CUSTOMERS"
+  },
+  {
+   "char_length": 1000,
+   "char_used": "B",
+   "column_id": 9,
+   "column_name": "CUSTOMER_LINKEDIN",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "EBA_SALES_CUSTOMERS"
+  },
+  {
+   "char_length": 1000,
+   "char_used": "B",
+   "column_id": 10,
+   "column_name": "CUSTOMER_TWITTER",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "EBA_SALES_CUSTOMERS"
+  },
+  {
+   "char_length": 4000,
+   "char_used": "B",
+   "column_id": 11,
+   "column_name": "CUSTOMER_DESCRIPTION",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "EBA_SALES_CUSTOMERS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 12,
+   "column_name": "CUSTOMER_TERRITORY_ID",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "Y",
+   "table_name": "EBA_SALES_CUSTOMERS"
+  },
+  {
+   "char_length": 1,
+   "char_used": "B",
+   "column_id": 13,
+   "column_name": "CUSTOMER_IS_KEY_ACCOUNT_YN",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "N",
+   "table_name": "EBA_SALES_CUSTOMERS"
+  },
+  {
+   "char_length": 255,
+   "char_used": "B",
+   "column_id": 14,
+   "column_name": "CREATED_BY",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "EBA_SALES_CUSTOMERS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 15,
+   "column_name": "CREATED",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": 6,
+   "data_type": "TIMESTAMP(6) WITH TIME ZONE",
+   "nullable": "Y",
+   "table_name": "EBA_SALES_CUSTOMERS"
+  },
+  {
+   "char_length": 255,
+   "char_used": "B",
+   "column_id": 16,
+   "column_name": "UPDATED_BY",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "EBA_SALES_CUSTOMERS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 17,
+   "column_name": "UPDATED",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": 6,
+   "data_type": "TIMESTAMP(6) WITH TIME ZONE",
+   "nullable": "Y",
+   "table_name": "EBA_SALES_CUSTOMERS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 1,
+   "column_name": "ID",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "N",
+   "table_name": "EBA_SALES_TERRITORIES"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 2,
+   "column_name": "ROW_VERSION_NUMBER",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "Y",
+   "table_name": "EBA_SALES_TERRITORIES"
+  },
+  {
+   "char_length": 255,
+   "char_used": "B",
+   "column_id": 3,
+   "column_name": "ROW_KEY",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "EBA_SALES_TERRITORIES"
+  },
+  {
+   "char_length": 255,
+   "char_used": "B",
+   "column_id": 4,
+   "column_name": "TERRITORY_NAME",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "N",
+   "table_name": "EBA_SALES_TERRITORIES"
+  },
+  {
+   "char_length": 4000,
+   "char_used": "B",
+   "column_id": 5,
+   "column_name": "TERRITORY_DESCRIPTION",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "EBA_SALES_TERRITORIES"
+  },
+  {
+   "char_length": 255,
+   "char_used": "B",
+   "column_id": 6,
+   "column_name": "TERRITORY_TYPE",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "EBA_SALES_TERRITORIES"
+  },
+  {
+   "char_length": 4000,
+   "char_used": "B",
+   "column_id": 7,
+   "column_name": "TAGS",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "EBA_SALES_TERRITORIES"
+  },
+  {
+   "char_length": 255,
+   "char_used": "B",
+   "column_id": 8,
+   "column_name": "CREATED_BY",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "EBA_SALES_TERRITORIES"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 9,
+   "column_name": "CREATED",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": 6,
+   "data_type": "TIMESTAMP(6) WITH TIME ZONE",
+   "nullable": "Y",
+   "table_name": "EBA_SALES_TERRITORIES"
+  },
+  {
+   "char_length": 255,
+   "char_used": "B",
+   "column_id": 10,
+   "column_name": "UPDATED_BY",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "EBA_SALES_TERRITORIES"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 11,
+   "column_name": "UPDATED",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": 6,
+   "data_type": "TIMESTAMP(6) WITH TIME ZONE",
+   "nullable": "Y",
+   "table_name": "EBA_SALES_TERRITORIES"
+  }
+ ],
+ "columnas_restriccion": [
+  {
+   "column_name": "CUSTOMER_IS_KEY_ACCOUNT_YN",
+   "constraint_name": "EBA_SALES_CUST_CK_KEY_ACCT"
+  },
+  {
+   "column_name": "CUSTOMER_TERRITORY_ID",
+   "constraint_name": "EBA_SALES_CUST_TERR_FK"
+  },
+  {
+   "column_name": "TERRITORY_TYPE",
+   "constraint_name": "EBA_SALES_TERR_TERR_CC"
+  },
+  {
+   "column_name": "TERRITORY_NAME",
+   "constraint_name": "SYS_C008945"
+  },
+  {
+   "column_name": "ID",
+   "constraint_name": "SYS_C008947"
+  },
+  {
+   "column_name": "CUSTOMER_IS_KEY_ACCOUNT_YN",
+   "constraint_name": "SYS_C008948"
+  },
+  {
+   "column_name": "ID",
+   "constraint_name": "SYS_C008950"
+  }
+ ],
+ "dependencias": [
+  {
+   "name": "EBA_SALES_CUSTOMERS_BIU",
+   "referenced_link_name": null,
+   "referenced_name": "EBA_SALES_CUSTOMERS",
+   "referenced_owner": "APEX_SAMPLE",
+   "referenced_type": "TABLE",
+   "type": "TRIGGER"
+  }
+ ],
+ "esquema": "APEX_SAMPLE",
+ "formato": "legacy-extractor/bd",
+ "fuente": [
+  {
+   "name": "EBA_SALES_CUSTOMERS_BIU",
+   "texto": "TRIGGER apex_sample.eba_sales_customers_biu\nBEFORE INSERT OR UPDATE ON apex_sample.eba_sales_customers FOR EACH ROW\nBEGIN\n  IF INSERTING AND :new.id IS NULL THEN\n    :new.id := TO_NUMBER(SYS_GUID(), 'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX');\n  END IF;\n  IF INSERTING THEN\n    :new.row_key := SYS_GUID();\n    :new.created := SYSTIMESTAMP;\n    :new.created_by := NVL(SYS_CONTEXT('USERENV','SESSION_USER'), 'SAMPLE_USER');\n  END IF;\n  :new.row_version_number := NVL(:new.row_version_number, 0) + 1;\n  :new.updated := SYSTIMESTAMP;\n  :new.updated_by := NVL(SYS_CONTEXT('USERENV','SESSION_USER'), 'SAMPLE_USER');\nEND;",
+   "type": "TRIGGER"
+  }
+ ],
+ "objetos": [
+  {
+   "object_name": "EBA_SALES_CUSTOMERS",
+   "object_type": "TABLE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "EBA_SALES_TERRITORIES",
+   "object_type": "TABLE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "EBA_SALES_CUSTOMERS_BIU",
+   "object_type": "TRIGGER",
+   "status": "VALID"
+  }
+ ],
+ "referencias": [
+  {
+   "constraint_name": "EBA_SALES_CUST_TERR_FK",
+   "r_column": "ID",
+   "r_owner": "APEX_SAMPLE",
+   "r_table": "EBA_SALES_TERRITORIES"
+  }
+ ],
+ "restricciones": [
+  {
+   "constraint_name": "EBA_SALES_CUST_CK_KEY_ACCT",
+   "constraint_type": "C",
+   "delete_rule": null,
+   "search_condition": "customer_is_key_account_yn IN ('Y','N')",
+   "status": "ENABLED",
+   "table_name": "EBA_SALES_CUSTOMERS"
+  },
+  {
+   "constraint_name": "EBA_SALES_CUST_TERR_FK",
+   "constraint_type": "R",
+   "delete_rule": "NO ACTION",
+   "search_condition": null,
+   "status": "ENABLED",
+   "table_name": "EBA_SALES_CUSTOMERS"
+  },
+  {
+   "constraint_name": "SYS_C008948",
+   "constraint_type": "C",
+   "delete_rule": null,
+   "search_condition": "\"CUSTOMER_IS_KEY_ACCOUNT_YN\" IS NOT NULL",
+   "status": "ENABLED",
+   "table_name": "EBA_SALES_CUSTOMERS"
+  },
+  {
+   "constraint_name": "SYS_C008950",
+   "constraint_type": "P",
+   "delete_rule": null,
+   "search_condition": null,
+   "status": "ENABLED",
+   "table_name": "EBA_SALES_CUSTOMERS"
+  },
+  {
+   "constraint_name": "EBA_SALES_TERR_TERR_CC",
+   "constraint_type": "C",
+   "delete_rule": null,
+   "search_condition": "territory_type IN ('STATE','NAMED_ACCOUNT','KEY_ACCOUNT','COUNTRY','REGION')",
+   "status": "ENABLED",
+   "table_name": "EBA_SALES_TERRITORIES"
+  },
+  {
+   "constraint_name": "SYS_C008945",
+   "constraint_type": "C",
+   "delete_rule": null,
+   "search_condition": "\"TERRITORY_NAME\" IS NOT NULL",
+   "status": "ENABLED",
+   "table_name": "EBA_SALES_TERRITORIES"
+  },
+  {
+   "constraint_name": "SYS_C008947",
+   "constraint_type": "P",
+   "delete_rule": null,
+   "search_condition": null,
+   "status": "ENABLED",
+   "table_name": "EBA_SALES_TERRITORIES"
+  }
+ ],
+ "secuencias": [],
+ "sinonimos": [],
+ "triggers": [
+  {
+   "base_object_type": "TABLE",
+   "status": "ENABLED",
+   "table_name": "EBA_SALES_CUSTOMERS",
+   "table_owner": "APEX_SAMPLE",
+   "trigger_name": "EBA_SALES_CUSTOMERS_BIU",
+   "trigger_type": "BEFORE EACH ROW",
+   "triggering_event": "INSERT OR UPDATE",
+   "when_clause": null
+  }
+ ],
+ "version_bd": "23.26.4.0.0",
+ "version_formato": 1,
+ "vistas": [],
+ "vistas_diccionario": "DBA"
+}

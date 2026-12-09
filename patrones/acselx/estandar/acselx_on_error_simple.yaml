@@ -1,0 +1,38 @@
+id: acselx_on_error_simple
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: ON-ERROR de Acsel/x que traduce el error (de BD o de Forms) con la rutina de mensajes y detiene
+aplica_a:
+  triggers:
+  - ON-ERROR
+firma:
+- 'IF ERROR_CODE = {n1:numero} THEN
+
+  MESSAGE ( {i1} ( {s1:cadena} , DBMS_ERROR_CODE , DBMS_ERROR_TEXT , {s2:cadena} , {s3:cadena} ) ) ;
+
+  ELSE
+
+  MESSAGE ( {i2} ( ERROR_TYPE , ERROR_CODE , ERROR_TEXT , {s4:cadena} , {s5:cadena} ) ) ;
+
+  END IF ;
+
+  RAISE FORM_TRIGGER_FAILURE ;
+
+  '
+- 'IF ERROR_CODE = {n1:numero} THEN
+
+  MESSAGE ( {i1} ( {s1:cadena} , DBMS_ERROR_CODE , DBMS_ERROR_TEXT , NULL , NULL ) , {i2} ) ;
+
+  ELSE
+
+  MESSAGE ( {i3} ( ERROR_TYPE , ERROR_CODE , ERROR_TEXT , NULL , NULL ) , {i4} ) ;
+
+  END IF ;
+
+  RAISE FORM_TRIGGER_FAILURE ;
+
+  '
+destinos:
+  react: Filtro global de errores Oracle de la app (mensaje traducido)
+  apex: Manejo de errores de la aplicación

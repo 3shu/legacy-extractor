@@ -1,0 +1,981 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "PRODUCT_FORM",
+    "origen": {
+      "fuente": "xml_oficial",
+      "archivo": "product_form_fmb.xml",
+      "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+      "linea": 3
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "formulario:PRODUCT_FORM",
+    "fuentes_usadas": [
+      "xml_oficial"
+    ],
+    "version_herramienta_oracle": "12.2.1.4.0",
+    "riesgos": [],
+    "tipo": "formulario",
+    "titulo": "MODULE4",
+    "modulo_menu": "DEFAULT&SMARTBAR",
+    "parametros": [],
+    "librerias_adjuntas": [],
+    "grupos_objetos": [],
+    "propiedades": {
+      "ConsoleWindow": "WINDOW1",
+      "version_modulo": "122010400"
+    },
+    "ventanas": [
+      {
+        "nombre": "WINDOW1",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "product_form_fmb.xml",
+          "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+          "linea": 55
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "titulo": null,
+        "tipo": "document",
+        "modal": false
+      }
+    ],
+    "canvas": [
+      {
+        "nombre": "CANVAS4",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "product_form_fmb.xml",
+          "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+          "linea": 43
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "contenido",
+        "ventana": "WINDOW1",
+        "pestanas": [],
+        "items": [
+          "PRODUCTS.PRODUCT_ID",
+          "PRODUCTS.NAME",
+          "PRODUCTS.PRICE",
+          "PRODUCTS.CATEGORY_ID_FK",
+          "PRODUCTS.COST",
+          "PRODUCTS.AVAILABLE",
+          "PRODUCTS.NEXT_BTN",
+          "PRODUCTS.PRE_BTN",
+          "PRODUCTS.ADD_BTN",
+          "PRODUCTS.DELETE_BTN",
+          "PRODUCTS.SAVE_BTN",
+          "PRODUCTS.PUSH_BUTTON11",
+          "PRODUCTS.ITEM15",
+          "PRODUCTS.ITEM16"
+        ]
+      }
+    ],
+    "bloques": [
+      {
+        "nombre": "PRODUCTS",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "product_form_fmb.xml",
+          "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+          "linea": 5
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "es_control": false,
+        "fuente_datos": {
+          "tipo": "tabla",
+          "nombre": "PRODUCTS",
+          "texto": null
+        },
+        "dml_target": "PRODUCTS",
+        "where_defecto": null,
+        "order_by_defecto": null,
+        "permite_consulta": true,
+        "permite_insercion": true,
+        "permite_actualizacion": true,
+        "permite_borrado": true,
+        "registros_visibles": 1,
+        "columnas_fuente": [
+          {
+            "nombre": "PRODUCT_ID",
+            "tipo_dato": "NUMBER",
+            "obligatorio": true,
+            "longitud": null,
+            "precision": null,
+            "escala": null
+          },
+          {
+            "nombre": "NAME",
+            "tipo_dato": "VARCHAR2",
+            "obligatorio": true,
+            "longitud": 60,
+            "precision": null,
+            "escala": null
+          },
+          {
+            "nombre": "PRICE",
+            "tipo_dato": "NUMBER",
+            "obligatorio": true,
+            "longitud": null,
+            "precision": 8,
+            "escala": 2
+          },
+          {
+            "nombre": "CATEGORY_ID_FK",
+            "tipo_dato": "NUMBER",
+            "obligatorio": false,
+            "longitud": null,
+            "precision": null,
+            "escala": null
+          },
+          {
+            "nombre": "COST",
+            "tipo_dato": "NUMBER",
+            "obligatorio": false,
+            "longitud": null,
+            "precision": 8,
+            "escala": 2
+          },
+          {
+            "nombre": "AVAILABLE",
+            "tipo_dato": "VARCHAR2",
+            "obligatorio": false,
+            "longitud": 20,
+            "precision": null,
+            "escala": null
+          }
+        ],
+        "modo_bloqueo": "Automatic",
+        "propiedades": {},
+        "items": [
+          {
+            "nombre": "PRODUCT_ID",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "product_form_fmb.xml",
+              "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+              "linea": 6
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "PRODUCT_ID",
+            "es_base_datos": true,
+            "tipo_dato": "Number",
+            "longitud": 40,
+            "obligatorio": true,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Product Id",
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "NAME",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "product_form_fmb.xml",
+              "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+              "linea": 7
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "NAME",
+            "es_base_datos": true,
+            "tipo_dato": "Char",
+            "longitud": 60,
+            "obligatorio": true,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Name",
+            "propiedades": {
+              "DataLengthSemantics": "BYTE"
+            },
+            "triggers": []
+          },
+          {
+            "nombre": "PRICE",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "product_form_fmb.xml",
+              "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+              "linea": 8
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "PRICE",
+            "es_base_datos": true,
+            "tipo_dato": "Number",
+            "longitud": 10,
+            "obligatorio": true,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Price",
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "CATEGORY_ID_FK",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "product_form_fmb.xml",
+              "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+              "linea": 9
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "CATEGORY_ID_FK",
+            "es_base_datos": true,
+            "tipo_dato": "Number",
+            "longitud": 40,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": "LOV6",
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Category Id Fk",
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "COST",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "product_form_fmb.xml",
+              "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+              "linea": 10
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "COST",
+            "es_base_datos": true,
+            "tipo_dato": "Number",
+            "longitud": 10,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Cost",
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "AVAILABLE",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "product_form_fmb.xml",
+              "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+              "linea": 11
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "AVAILABLE",
+            "es_base_datos": true,
+            "tipo_dato": "Char",
+            "longitud": 20,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Available",
+            "propiedades": {
+              "DataLengthSemantics": "BYTE"
+            },
+            "triggers": []
+          },
+          {
+            "nombre": "NEXT_BTN",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "product_form_fmb.xml",
+              "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+              "linea": 12
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Next",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "product_form_fmb.xml",
+                  "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+                  "linea": 13
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "PRODUCTS.NEXT_BTN",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "NEXT_RECORD;",
+                  "lineas": 1,
+                  "linea_inicio_archivo": 13,
+                  "hallazgos": [
+                    {
+                      "categoria": "navegacion",
+                      "simbolo": "NEXT_RECORD",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "PRE_BTN",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "product_form_fmb.xml",
+              "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+              "linea": 15
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "PRE",
+            "propiedades": {
+              "MouseNavigate": "false"
+            },
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "product_form_fmb.xml",
+                  "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+                  "linea": 16
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "PRODUCTS.PRE_BTN",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "PREVIOUS_RECORD;",
+                  "lineas": 1,
+                  "linea_inicio_archivo": 16,
+                  "hallazgos": [
+                    {
+                      "categoria": "navegacion",
+                      "simbolo": "PREVIOUS_RECORD",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "ADD_BTN",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "product_form_fmb.xml",
+              "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+              "linea": 18
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "ADD NEW",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "product_form_fmb.xml",
+                  "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+                  "linea": 19
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "PRODUCTS.ADD_BTN",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "CREATE_RECORD;",
+                  "lineas": 1,
+                  "linea_inicio_archivo": 19,
+                  "hallazgos": [
+                    {
+                      "categoria": "transaccion",
+                      "simbolo": "CREATE_RECORD",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "DELETE_BTN",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "product_form_fmb.xml",
+              "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+              "linea": 21
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "DELETE",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "product_form_fmb.xml",
+                  "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+                  "linea": 22
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "PRODUCTS.DELETE_BTN",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "DELETE_RECORD;\nCOMMIT_FORM; ",
+                  "lineas": 2,
+                  "linea_inicio_archivo": 22,
+                  "hallazgos": [
+                    {
+                      "categoria": "transaccion",
+                      "simbolo": "DELETE_RECORD",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "transaccion",
+                      "simbolo": "COMMIT_FORM",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 2,
+                      "columna": 1,
+                      "riesgo": "medio"
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "SAVE_BTN",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "product_form_fmb.xml",
+              "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+              "linea": 24
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "SAVE",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "product_form_fmb.xml",
+                  "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+                  "linea": 25
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "PRODUCTS.SAVE_BTN",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "COMMIT_FORM;",
+                  "lineas": 1,
+                  "linea_inicio_archivo": 25,
+                  "hallazgos": [
+                    {
+                      "categoria": "transaccion",
+                      "simbolo": "COMMIT_FORM",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": "medio"
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "PUSH_BUTTON11",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "product_form_fmb.xml",
+              "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+              "linea": 27
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "EXIT",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "product_form_fmb.xml",
+                  "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+                  "linea": 28
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "PRODUCTS.PUSH_BUTTON11",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "EXIT_FORM(NO_VALIDATE);",
+                  "lineas": 1,
+                  "linea_inicio_archivo": 28,
+                  "hallazgos": [
+                    {
+                      "categoria": "navegacion",
+                      "simbolo": "EXIT_FORM",
+                      "acceso": null,
+                      "argumentos": [
+                        null
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "ITEM15",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "product_form_fmb.xml",
+              "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+              "linea": 30
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "first record",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "product_form_fmb.xml",
+                  "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+                  "linea": 31
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "PRODUCTS.ITEM15",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "FIRST_RECORD;",
+                  "lineas": 1,
+                  "linea_inicio_archivo": 31,
+                  "hallazgos": [
+                    {
+                      "categoria": "navegacion",
+                      "simbolo": "FIRST_RECORD",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "ITEM16",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "product_form_fmb.xml",
+              "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+              "linea": 33
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "last record",
+            "propiedades": {
+              "MouseNavigate": "false"
+            },
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "product_form_fmb.xml",
+                  "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+                  "linea": 34
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "PRODUCTS.ITEM16",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "LAST_RECORD;",
+                  "lineas": 1,
+                  "linea_inicio_archivo": 34,
+                  "hallazgos": [
+                    {
+                      "categoria": "navegacion",
+                      "simbolo": "LAST_RECORD",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          }
+        ],
+        "triggers": []
+      }
+    ],
+    "relaciones": [],
+    "lovs": [
+      {
+        "nombre": "LOV6",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "product_form_fmb.xml",
+          "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+          "linea": 46
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "grupo_registros": "LOV6",
+        "titulo": "Categories List",
+        "columnas": [
+          {
+            "columna": "CATEGORY_ID",
+            "item_retorno": "PRODUCTS.CATEGORY_ID_FK"
+          },
+          {
+            "columna": "CATEGORY_NAME",
+            "item_retorno": null
+          }
+        ]
+      }
+    ],
+    "grupos_registros": [
+      {
+        "nombre": "LOV6",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "product_form_fmb.xml",
+          "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+          "linea": 50
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "consulta",
+        "consulta": "SELECT CATEGORY_ID, CATEGORY_NAME FROM CATEGORIES",
+        "columnas": [
+          {
+            "nombre": "CATEGORY_ID",
+            "tipo_dato": "Number",
+            "valores": []
+          },
+          {
+            "nombre": "CATEGORY_NAME",
+            "tipo_dato": "Character",
+            "valores": []
+          }
+        ]
+      }
+    ],
+    "triggers": [
+      {
+        "nombre": "WHEN-NEW-FORM-INSTANCE",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "product_form_fmb.xml",
+          "sha256": "b75a24392668fcd5d0000553859b21a2487a50f9384c48197f7c8670f1f94f45",
+          "linea": 54
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "nivel": "formulario",
+        "ambito": "PRODUCT_FORM",
+        "ejecucion": "override",
+        "codigo": {
+          "texto": "EXECUTE_QUERY;",
+          "lineas": 1,
+          "linea_inicio_archivo": 54,
+          "hallazgos": [
+            {
+              "categoria": "consulta",
+              "simbolo": "EXECUTE_QUERY",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 1,
+              "columna": 1,
+              "riesgo": null
+            }
+          ]
+        },
+        "hereda_de": null
+      }
+    ],
+    "unidades_programa": [],
+    "alertas": [],
+    "atributos_visuales": [],
+    "timers": [],
+    "objetos_reporte": []
+  }
+}

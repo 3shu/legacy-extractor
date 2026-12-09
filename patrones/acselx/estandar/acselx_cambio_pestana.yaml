@@ -1,0 +1,58 @@
+id: acselx_cambio_pestana
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: WHEN-TAB-PAGE-CHANGED de Acsel/x que según la pestaña no hace nada o va a un bloque y consulta
+aplica_a:
+  triggers:
+  - WHEN-TAB-PAGE-CHANGED
+firma:
+- 'DECLARE
+
+  {i1} VARCHAR2 ( {n1:numero} ) ;
+
+  BEGIN
+
+  {i2} := {i3} ( {s1:cadena} , {i4} ) ;
+
+  IF {i5} = {s2:cadena} THEN
+
+  NULL ;
+
+  ELSIF {i6} = {s3:cadena} THEN
+
+  NULL ;
+
+  END IF ;
+
+  END ;
+
+  '
+- 'DECLARE
+
+  {i1} VARCHAR2 ( {n1:numero} ) ;
+
+  BEGIN
+
+  {i2} := {i3} ( {s1:cadena} , {i4} ) ;
+
+  IF {i5} = {s2:cadena} THEN
+
+  GO_BLOCK ( {s3:cadena} ) ;
+
+  {i6} ;
+
+  ELSIF {i7} = {s4:cadena} THEN
+
+  GO_BLOCK ( {s5:cadena} ) ;
+
+  {i8} ;
+
+  END IF ;
+
+  END ;
+
+  '
+destinos:
+  react: Cambio de pestaña (y consulta de la sección)
+  apex: Pestañas de la página

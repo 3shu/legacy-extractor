@@ -1,0 +1,33 @@
+id: acselx_item_navegable
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: Unidad de Acsel/x que cambia propiedades de un ítem por nombre según un indicador
+aplica_a:
+  unidades:
+  - procedimiento
+firma:
+- 'PROCEDURE {i1} ( {i2} VARCHAR2 , {i3} VARCHAR2 ) IS
+
+  {i4} {i5} ;
+
+  BEGIN
+
+  {i6} := FIND_ITEM ( {i7} ) ;
+
+  IF {i8} = {s1:cadena} THEN
+
+  {i9} ( {i10} , {i11} , {i12} ) ;
+
+  ELSIF {i13} = {s2:cadena} THEN
+
+  {i14} ( {i15} , {i16} , {i17} ) ;
+
+  END IF ;
+
+  END ;
+
+  '
+destinos:
+  react: Habilitar o deshabilitar un campo (estado del formulario)
+  apex: Acción dinámica habilitar/deshabilitar

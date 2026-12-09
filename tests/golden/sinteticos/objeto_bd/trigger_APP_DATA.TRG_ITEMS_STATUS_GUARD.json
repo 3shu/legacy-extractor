@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "TRG_ITEMS_STATUS_GUARD",
+    "origen": {
+      "fuente": "bd",
+      "archivo": "APP_DATA.lxbd.json",
+      "sha256": "b2b2bf88f99142ee834918cb1ace342a28103b03082205fb37e8c55f286440a3",
+      "linea": null
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "objeto_bd:trigger:APP_DATA.TRG_ITEMS_STATUS_GUARD",
+    "fuentes_usadas": [
+      "bd"
+    ],
+    "version_herramienta_oracle": "23.26.4.0.0",
+    "riesgos": [],
+    "tipo": "objeto_bd",
+    "esquema": "APP_DATA",
+    "tipo_objeto": "trigger",
+    "estado": "VALID",
+    "codigo": {
+      "texto": "TRIGGER trg_items_status_guard\nBEFORE INSERT OR UPDATE OR DELETE ON Order_Items\nFOR EACH ROW\nDECLARE\n  v_status Orders.Statues%TYPE;\n  v_order  NUMBER := COALESCE(:new.Order_id_fk, :old.Order_id_fk);\nBEGIN\n  SELECT Statues INTO v_status FROM Orders WHERE Order_ID = v_order;\n  IF v_status <> 'Open' THEN\n    RAISE_APPLICATION_ERROR(-20004,\n      'Order lines can only be modified while the order is Open (current status: \"'\n      || v_status || '\")');\n  END IF;\nEXCEPTION WHEN NO_DATA_FOUND THEN NULL; -- master inserted in same tx\nEND;",
+      "lineas": 15,
+      "linea_inicio_archivo": null,
+      "hallazgos": [
+        {
+          "categoria": "consulta",
+          "simbolo": "SELECT",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": "ORDERS",
+          "linea": 8,
+          "columna": 3,
+          "riesgo": null
+        },
+        {
+          "categoria": "control_errores",
+          "simbolo": "RAISE_APPLICATION_ERROR",
+          "acceso": null,
+          "argumentos": [
+            "-20004",
+            null
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 10,
+          "columna": 5,
+          "riesgo": null
+        }
+      ]
+    },
+    "columnas": [],
+    "restricciones": [],
+    "tabla_trigger": "ORDER_ITEMS",
+    "propiedades": {
+      "momento": "BEFORE EACH ROW",
+      "evento": "INSERT OR UPDATE OR DELETE",
+      "objeto_base": "TABLE",
+      "habilitado": "true"
+    },
+    "dependencias": [
+      {
+        "tipo": "TABLE",
+        "nombre": "ORDERS",
+        "esquema": "APP_DATA"
+      },
+      {
+        "tipo": "TABLE",
+        "nombre": "ORDER_ITEMS",
+        "esquema": "APP_DATA"
+      }
+    ]
+  }
+}

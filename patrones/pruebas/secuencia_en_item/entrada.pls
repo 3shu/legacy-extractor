@@ -1,0 +1,1 @@
+SELECT seq_poliza.NEXTVAL INTO :B1.ID FROM dual;

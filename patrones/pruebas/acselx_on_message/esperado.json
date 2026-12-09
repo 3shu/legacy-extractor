@@ -1,0 +1,5 @@
+{
+  "elemento": "ON-MESSAGE",
+  "nivel": "formulario",
+  "patron": "acselx_on_message@1"
+}

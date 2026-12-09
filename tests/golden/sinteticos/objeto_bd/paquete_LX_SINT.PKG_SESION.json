@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "PKG_SESION",
+    "origen": {
+      "fuente": "bd",
+      "archivo": "LX_SINT.lxbd.json",
+      "sha256": "a00fe60625bca3ec12119a6d8730b9a92e6ed6e4d1161c73247f1863f39b6b84",
+      "linea": null
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "objeto_bd:paquete:LX_SINT.PKG_SESION",
+    "fuentes_usadas": [
+      "bd"
+    ],
+    "version_herramienta_oracle": "23.26.4.0.0",
+    "riesgos": [
+      {
+        "tipo": "estado_paquete",
+        "nivel": "alto",
+        "descripcion": "Variables de paquete: guardan estado por sesión; con un pool de conexiones ese estado se comparte o se pierde entre peticiones",
+        "evidencias": [
+          "PKG_SESION (línea 2): G_USUARIO"
+        ]
+      }
+    ],
+    "tipo": "objeto_bd",
+    "esquema": "LX_SINT",
+    "tipo_objeto": "paquete",
+    "estado": "VALID",
+    "codigo": {
+      "texto": "PACKAGE pkg_sesion AS\n  g_usuario      VARCHAR2(128);\n  c_max_intentos CONSTANT PLS_INTEGER := 3;\n  e_bloqueada    EXCEPTION;\n  TYPE t_ids IS TABLE OF NUMBER INDEX BY PLS_INTEGER;\n  CURSOR c_polizas (p_cliente NUMBER) IS\n    SELECT poliza_id FROM polizas WHERE cliente_id = p_cliente;\n  PROCEDURE iniciar;\n  FUNCTION contador RETURN NUMBER;\nEND pkg_sesion;",
+      "lineas": 10,
+      "linea_inicio_archivo": null,
+      "hallazgos": [
+        {
+          "categoria": "estado_paquete",
+          "simbolo": "G_USUARIO",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": null,
+          "linea": 2,
+          "columna": 3,
+          "riesgo": "alto"
+        },
+        {
+          "categoria": "consulta",
+          "simbolo": "SELECT",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": "POLIZAS",
+          "linea": 7,
+          "columna": 5,
+          "riesgo": null
+        }
+      ]
+    },
+    "columnas": [],
+    "restricciones": [],
+    "tabla_trigger": null,
+    "propiedades": {},
+    "dependencias": [
+      {
+        "tipo": "TABLE",
+        "nombre": "POLIZAS",
+        "esquema": "LX_SINT"
+      }
+    ]
+  }
+}

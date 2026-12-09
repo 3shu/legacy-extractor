@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "TRG_POLIZAS_BI",
+    "origen": {
+      "fuente": "bd",
+      "archivo": "LX_SINT.lxbd.json",
+      "sha256": "a00fe60625bca3ec12119a6d8730b9a92e6ed6e4d1161c73247f1863f39b6b84",
+      "linea": null
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "objeto_bd:trigger:LX_SINT.TRG_POLIZAS_BI",
+    "fuentes_usadas": [
+      "bd"
+    ],
+    "version_herramienta_oracle": "23.26.4.0.0",
+    "riesgos": [],
+    "tipo": "objeto_bd",
+    "esquema": "LX_SINT",
+    "tipo_objeto": "trigger",
+    "estado": "VALID",
+    "codigo": {
+      "texto": "TRIGGER trg_polizas_bi\nBEFORE INSERT ON polizas\nFOR EACH ROW\nWHEN (new.poliza_id IS NULL)\nBEGIN\n  :new.poliza_id := seq_polizas.NEXTVAL;\nEND;",
+      "lineas": 7,
+      "linea_inicio_archivo": null,
+      "hallazgos": [
+        {
+          "categoria": "consulta",
+          "simbolo": "SECUENCIA",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": "SEQ_POLIZAS",
+          "linea": 6,
+          "columna": 21,
+          "riesgo": null
+        }
+      ]
+    },
+    "columnas": [],
+    "restricciones": [],
+    "tabla_trigger": "POLIZAS",
+    "propiedades": {
+      "momento": "BEFORE EACH ROW",
+      "evento": "INSERT",
+      "objeto_base": "TABLE",
+      "habilitado": "true",
+      "condicion": "new.poliza_id IS NULL"
+    },
+    "dependencias": [
+      {
+        "tipo": "TABLE",
+        "nombre": "POLIZAS",
+        "esquema": "LX_SINT"
+      },
+      {
+        "tipo": "SEQUENCE",
+        "nombre": "SEQ_POLIZAS",
+        "esquema": "LX_SINT"
+      }
+    ]
+  }
+}

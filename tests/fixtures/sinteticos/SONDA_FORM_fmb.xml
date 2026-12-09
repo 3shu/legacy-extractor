@@ -1,0 +1,61 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Module version="122010400" xmlns="http://xmlns.oracle.com/Forms">
+   <FormModule Name="SONDA_FORM" Title="Sonda" MenuModule="SINT_MENU">
+      <Coordinate CharacterCellWidth="7587" RealUnit="Point" DefaultFontScaling="true" CharacterCellHeight="0" CoordinateSystem="Real"/>
+      <Alert Name="AL_NOTA" Button1Label="Uno" Button2Label="Dos" Title="Nota" Button3Label="Tres" AlertMessage="Mensaje nota" AlertStyle="Note"/>
+      <Alert Name="AL_PARA" Button1Label="Aceptar" AlertStyle="Stop"/>
+      <Alert Name="AL_CUIDADO" AlertStyle="Caution"/>
+      <AttachedLibrary Name="LIBPRUEBA" LibraryLocation="LIBPRUEBA" LibrarySource="File"/>
+      <Block Name="B_MAESTRO" QueryDataSourceName="MAESTRO" RecordsDisplayCount="3" QueryDataSourceType="Table" LockMode="Immediate" UpdateAllowed="false">
+         <Item Name="I_TEXTO" Required="true" ValidateFromList="true" CanvasName="CV_CONTENIDO" MaximumLength="7" ItemType="Text Item" ColumnName="COL_TEXTO" DataType="Integer" InitializeValue="ABC" LovName="LV_SONDA"/>
+         <Item Name="I_DATETIME" CanvasName="CV_CONTENIDO" ItemType="Text Item" ColumnName="COL_DT" DataType="Datetime"/>
+         <Item Name="I_LONG" CanvasName="CV_CONTENIDO" ItemType="Text Item" ColumnName="COL_LONG" DataType="Long"/>
+         <Item Name="I_LISTA" CanvasName="CV_CONTENIDO" ItemType="List Item" ListElementCount="2" ColumnName="COL_LISTA">
+            <ListItemElement Index="1" Name="Primero" Value="P1"/>
+            <ListItemElement Index="2" Name="Segundo" Value="P2"/>
+         </Item>
+         <Item Name="I_IMAGEN" DatabaseItem="false" CanvasName="CV_CONTENIDO" ItemType="Image"/>
+         <Item Name="I_BEAN" DatabaseItem="false" CanvasName="CV_CONTENIDO" ItemType="Bean Area"/>
+         <Item Name="I_ARBOL" DatabaseItem="false" CanvasName="CV_CONTENIDO" ItemType="Hierarchical Tree"/>
+         <Item Name="I_BOTON" Label="Pulsar" CanvasName="CV_CONTENIDO" ItemType="Push Button">
+            <Trigger Name="WHEN-BUTTON-PRESSED" ExecuteHierarchy="Override" TriggerText="GO_BLOCK('B_DETALLE');"/>
+         </Item>
+         <Relation Name="R_CASCADA" Deferred="true" JoinCondition="B_DETALLE.ID = B_MAESTRO.ID" DeleteRecord="Cascading" DetailBlock="B_DETALLE" AutoQuery="true"/>
+         <Relation Name="R_AISLADA" Deferred="false" JoinCondition="B_OTRO.ID = B_MAESTRO.ID" DeleteRecord="Isolated" DetailBlock="B_OTRO" AutoQuery="false"/>
+         <Trigger Name="PRE-QUERY" ExecuteHierarchy="Before" TriggerText="NULL;"/>
+      </Block>
+      <Block Name="B_DETALLE" QueryDataSourceName="DETALLE">
+         <Item Name="ID" CanvasName="CV_CONTENIDO" ItemType="Text Item" ColumnName="ID" CopyValueFromItem="B_MAESTRO.I_TEXTO" DataType="Number"/>
+      </Block>
+      <Block Name="B_OTRO" QueryDataSourceName="OTRO" InsertAllowed="false">
+         <Item Name="ID" CanvasName="CV_CONTENIDO" ItemType="Text Item" ColumnName="ID" DataType="Number"/>
+      </Block>
+      <Block Name="B_SIN_BORRAR" DeleteAllowed="false" QueryDataSourceName="SIN_BORRAR"/>
+      <Block Name="B_SIN_CONSULTA" QueryDataSourceName="SIN_CONSULTA" QueryAllowed="false"/>
+      <Block Name="B_CONTROL" DatabaseBlock="false">
+         <Item Name="I_DISPLAY" CanvasName="CV_VERTICAL" ItemType="Display Item"/>
+         <Item Name="I_CHECK" CheckedValue="Y" CanvasName="CV_HORIZONTAL" ItemType="Check Box" UncheckedValue="N"/>
+      </Block>
+      <Canvas Name="CV_CONTENIDO" CanvasType="Content" WindowName="W_DOC"/>
+      <Canvas Name="CV_VERTICAL" CanvasType="Vertical Toolbar" WindowName="W_DOC"/>
+      <Canvas Name="CV_HORIZONTAL" CanvasType="Horizontal Toolbar" WindowName="W_DOC"/>
+      <ModuleParameter Name="P_FECHA" ParameterDataType="Date" ParameterInitializeValue="01-JAN-2000"/>
+      <ModuleParameter Name="P_NUM" ParameterDataType="Number" ParameterInitializeValue="5"/>
+      <ModuleParameter Name="P_TEXTO" ParameterInitializeValue="XYZ"/>
+      <LOV Name="LV_SONDA" Title="Lista sonda" RecordGroupName="RG_CONSULTA">
+         <LOVColumnMapping Name="CODIGO" ReturnItem="B_MAESTRO.I_TEXTO" Title="Código"/>
+      </LOV>
+      <ProgramUnit Name="PROC_SONDA" ProgramUnitText="PROCEDURE proc_sonda IS&amp;#10;BEGIN&amp;#10;  NULL;&amp;#10;END;" ProgramUnitType="Procedure"/>
+      <RecordGroup Name="RG_CONSULTA" RecordGroupFetchSize="0" RecordGroupQuery="SELECT codigo FROM ramos ORDER BY 1" RecordGroupType="Query">
+         <RecordGroupColumn Name="CODIGO" ColumnDataType="Character" MaximumLength="10"/>
+      </RecordGroup>
+      <RecordGroup Name="RG_NUMEROS" RecordGroupFetchSize="0" RecordGroupType="Static">
+         <RecordGroupColumn Name="NUMERO" ColumnDataType="Number" ColumnValuesCount="1">
+            <RecordGroupColumnRow Index="1" Value="7"/>
+         </RecordGroupColumn>
+      </RecordGroup>
+      <Trigger Name="POST-FORMS-COMMIT" ExecuteHierarchy="After" TriggerText="NULL;"/>
+      <Window Name="W_DOC" Modal="true" Title="Documento"/>
+      <Window Name="W_DIALOGO" Modal="false" WindowStyle="Dialog"/>
+   </FormModule>
+</Module>

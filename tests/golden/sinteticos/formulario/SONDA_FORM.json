@@ -1,0 +1,1029 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "SONDA_FORM",
+    "origen": {
+      "fuente": "xml_oficial",
+      "archivo": "SONDA_FORM_fmb.xml",
+      "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+      "linea": 3
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "formulario:SONDA_FORM",
+    "fuentes_usadas": [
+      "xml_oficial"
+    ],
+    "version_herramienta_oracle": "12.2.1.4.0",
+    "riesgos": [
+      {
+        "tipo": "transaccion_multibloque",
+        "nivel": "medio",
+        "descripcion": "El COMMIT de Forms guarda todos los bloques en una sola transacción: la aplicación nueva debe guardar estos bloques juntos en una sola transacción, no por separado",
+        "evidencias": [
+          "bloque B_MAESTRO",
+          "bloque B_DETALLE",
+          "bloque B_OTRO",
+          "bloque B_SIN_BORRAR",
+          "bloque B_SIN_CONSULTA",
+          "relación B_MAESTRO -> B_DETALLE",
+          "relación B_MAESTRO -> B_OTRO"
+        ]
+      }
+    ],
+    "tipo": "formulario",
+    "titulo": "Sonda",
+    "modulo_menu": "SINT_MENU",
+    "parametros": [
+      {
+        "nombre": "P_FECHA",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SONDA_FORM_fmb.xml",
+          "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+          "linea": 42
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo_dato": "Date",
+        "longitud": null,
+        "valor_inicial": "01-JAN-2000"
+      },
+      {
+        "nombre": "P_NUM",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SONDA_FORM_fmb.xml",
+          "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+          "linea": 43
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo_dato": "Number",
+        "longitud": null,
+        "valor_inicial": "5"
+      },
+      {
+        "nombre": "P_TEXTO",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SONDA_FORM_fmb.xml",
+          "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+          "linea": 44
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo_dato": "Char",
+        "longitud": null,
+        "valor_inicial": "XYZ"
+      }
+    ],
+    "librerias_adjuntas": [
+      "LIBPRUEBA"
+    ],
+    "grupos_objetos": [],
+    "propiedades": {
+      "version_modulo": "122010400"
+    },
+    "ventanas": [
+      {
+        "nombre": "W_DOC",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SONDA_FORM_fmb.xml",
+          "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+          "linea": 58
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "titulo": "Documento",
+        "tipo": "document",
+        "modal": true
+      },
+      {
+        "nombre": "W_DIALOGO",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SONDA_FORM_fmb.xml",
+          "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+          "linea": 59
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "titulo": null,
+        "tipo": "dialog",
+        "modal": false
+      }
+    ],
+    "canvas": [
+      {
+        "nombre": "CV_CONTENIDO",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SONDA_FORM_fmb.xml",
+          "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+          "linea": 39
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "contenido",
+        "ventana": "W_DOC",
+        "pestanas": [],
+        "items": [
+          "B_MAESTRO.I_TEXTO",
+          "B_MAESTRO.I_DATETIME",
+          "B_MAESTRO.I_LONG",
+          "B_MAESTRO.I_LISTA",
+          "B_MAESTRO.I_IMAGEN",
+          "B_MAESTRO.I_BEAN",
+          "B_MAESTRO.I_ARBOL",
+          "B_MAESTRO.I_BOTON",
+          "B_DETALLE.ID",
+          "B_OTRO.ID"
+        ]
+      },
+      {
+        "nombre": "CV_VERTICAL",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SONDA_FORM_fmb.xml",
+          "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+          "linea": 40
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "barra_herramientas",
+        "ventana": "W_DOC",
+        "pestanas": [],
+        "items": [
+          "B_CONTROL.I_DISPLAY"
+        ]
+      },
+      {
+        "nombre": "CV_HORIZONTAL",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SONDA_FORM_fmb.xml",
+          "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+          "linea": 41
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "barra_herramientas",
+        "ventana": "W_DOC",
+        "pestanas": [],
+        "items": [
+          "B_CONTROL.I_CHECK"
+        ]
+      }
+    ],
+    "bloques": [
+      {
+        "nombre": "B_MAESTRO",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SONDA_FORM_fmb.xml",
+          "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+          "linea": 9
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "es_control": false,
+        "fuente_datos": {
+          "tipo": "tabla",
+          "nombre": "MAESTRO",
+          "texto": null
+        },
+        "dml_target": "MAESTRO",
+        "where_defecto": null,
+        "order_by_defecto": null,
+        "permite_consulta": true,
+        "permite_insercion": true,
+        "permite_actualizacion": false,
+        "permite_borrado": true,
+        "registros_visibles": 3,
+        "columnas_fuente": [],
+        "modo_bloqueo": "Immediate",
+        "propiedades": {},
+        "items": [
+          {
+            "nombre": "I_TEXTO",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "SONDA_FORM_fmb.xml",
+              "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+              "linea": 10
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "COL_TEXTO",
+            "es_base_datos": true,
+            "tipo_dato": "Integer",
+            "longitud": 7,
+            "obligatorio": true,
+            "valor_inicial": "ABC",
+            "mascara_formato": null,
+            "lov": "LV_SONDA",
+            "valida_desde_lista": true,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CV_CONTENIDO",
+            "pestana": null,
+            "etiqueta": null,
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "I_DATETIME",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "SONDA_FORM_fmb.xml",
+              "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+              "linea": 11
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "COL_DT",
+            "es_base_datos": true,
+            "tipo_dato": "Datetime",
+            "longitud": 30,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CV_CONTENIDO",
+            "pestana": null,
+            "etiqueta": null,
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "I_LONG",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "SONDA_FORM_fmb.xml",
+              "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+              "linea": 12
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "COL_LONG",
+            "es_base_datos": true,
+            "tipo_dato": "Long",
+            "longitud": 30,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CV_CONTENIDO",
+            "pestana": null,
+            "etiqueta": null,
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "I_LISTA",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "SONDA_FORM_fmb.xml",
+              "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+              "linea": 13
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "lista",
+            "columna": "COL_LISTA",
+            "es_base_datos": true,
+            "tipo_dato": "Char",
+            "longitud": 30,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [
+              {
+                "etiqueta": "Primero",
+                "valor": "P1"
+              },
+              {
+                "etiqueta": "Segundo",
+                "valor": "P2"
+              }
+            ],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CV_CONTENIDO",
+            "pestana": null,
+            "etiqueta": null,
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "I_IMAGEN",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "SONDA_FORM_fmb.xml",
+              "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+              "linea": 17
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "imagen",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": "Char",
+            "longitud": 30,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CV_CONTENIDO",
+            "pestana": null,
+            "etiqueta": null,
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "I_BEAN",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "SONDA_FORM_fmb.xml",
+              "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+              "linea": 18
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "bean",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": "Char",
+            "longitud": 30,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CV_CONTENIDO",
+            "pestana": null,
+            "etiqueta": null,
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "I_ARBOL",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "SONDA_FORM_fmb.xml",
+              "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+              "linea": 19
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "otro",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": "Char",
+            "longitud": 30,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CV_CONTENIDO",
+            "pestana": null,
+            "etiqueta": null,
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "I_BOTON",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "SONDA_FORM_fmb.xml",
+              "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+              "linea": 20
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CV_CONTENIDO",
+            "pestana": null,
+            "etiqueta": "Pulsar",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "SONDA_FORM_fmb.xml",
+                  "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+                  "linea": 21
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "B_MAESTRO.I_BOTON",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "GO_BLOCK('B_DETALLE');",
+                  "lineas": 1,
+                  "linea_inicio_archivo": 21,
+                  "hallazgos": [
+                    {
+                      "categoria": "navegacion",
+                      "simbolo": "GO_BLOCK",
+                      "acceso": null,
+                      "argumentos": [
+                        "B_DETALLE"
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          }
+        ],
+        "triggers": [
+          {
+            "nombre": "PRE-QUERY",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "SONDA_FORM_fmb.xml",
+              "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+              "linea": 25
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "nivel": "bloque",
+            "ambito": "B_MAESTRO",
+            "ejecucion": "before",
+            "codigo": {
+              "texto": "NULL;",
+              "lineas": 1,
+              "linea_inicio_archivo": 25,
+              "hallazgos": []
+            },
+            "hereda_de": null
+          }
+        ]
+      },
+      {
+        "nombre": "B_DETALLE",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SONDA_FORM_fmb.xml",
+          "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+          "linea": 27
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "es_control": false,
+        "fuente_datos": {
+          "tipo": "tabla",
+          "nombre": "DETALLE",
+          "texto": null
+        },
+        "dml_target": "DETALLE",
+        "where_defecto": null,
+        "order_by_defecto": null,
+        "permite_consulta": true,
+        "permite_insercion": true,
+        "permite_actualizacion": true,
+        "permite_borrado": true,
+        "registros_visibles": 1,
+        "columnas_fuente": [],
+        "modo_bloqueo": "Automatic",
+        "propiedades": {},
+        "items": [
+          {
+            "nombre": "ID",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "SONDA_FORM_fmb.xml",
+              "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+              "linea": 28
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "ID",
+            "es_base_datos": true,
+            "tipo_dato": "Number",
+            "longitud": 30,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": "B_MAESTRO.I_TEXTO",
+            "calculo": null,
+            "canvas": "CV_CONTENIDO",
+            "pestana": null,
+            "etiqueta": null,
+            "propiedades": {},
+            "triggers": []
+          }
+        ],
+        "triggers": []
+      },
+      {
+        "nombre": "B_OTRO",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SONDA_FORM_fmb.xml",
+          "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+          "linea": 30
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "es_control": false,
+        "fuente_datos": {
+          "tipo": "tabla",
+          "nombre": "OTRO",
+          "texto": null
+        },
+        "dml_target": "OTRO",
+        "where_defecto": null,
+        "order_by_defecto": null,
+        "permite_consulta": true,
+        "permite_insercion": false,
+        "permite_actualizacion": true,
+        "permite_borrado": true,
+        "registros_visibles": 1,
+        "columnas_fuente": [],
+        "modo_bloqueo": "Automatic",
+        "propiedades": {},
+        "items": [
+          {
+            "nombre": "ID",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "SONDA_FORM_fmb.xml",
+              "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+              "linea": 31
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "ID",
+            "es_base_datos": true,
+            "tipo_dato": "Number",
+            "longitud": 30,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CV_CONTENIDO",
+            "pestana": null,
+            "etiqueta": null,
+            "propiedades": {},
+            "triggers": []
+          }
+        ],
+        "triggers": []
+      },
+      {
+        "nombre": "B_SIN_BORRAR",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SONDA_FORM_fmb.xml",
+          "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+          "linea": 33
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "es_control": false,
+        "fuente_datos": {
+          "tipo": "tabla",
+          "nombre": "SIN_BORRAR",
+          "texto": null
+        },
+        "dml_target": "SIN_BORRAR",
+        "where_defecto": null,
+        "order_by_defecto": null,
+        "permite_consulta": true,
+        "permite_insercion": true,
+        "permite_actualizacion": true,
+        "permite_borrado": false,
+        "registros_visibles": 1,
+        "columnas_fuente": [],
+        "modo_bloqueo": "Automatic",
+        "propiedades": {},
+        "items": [],
+        "triggers": []
+      },
+      {
+        "nombre": "B_SIN_CONSULTA",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SONDA_FORM_fmb.xml",
+          "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+          "linea": 34
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "es_control": false,
+        "fuente_datos": {
+          "tipo": "tabla",
+          "nombre": "SIN_CONSULTA",
+          "texto": null
+        },
+        "dml_target": "SIN_CONSULTA",
+        "where_defecto": null,
+        "order_by_defecto": null,
+        "permite_consulta": false,
+        "permite_insercion": true,
+        "permite_actualizacion": true,
+        "permite_borrado": true,
+        "registros_visibles": 1,
+        "columnas_fuente": [],
+        "modo_bloqueo": "Automatic",
+        "propiedades": {},
+        "items": [],
+        "triggers": []
+      },
+      {
+        "nombre": "B_CONTROL",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SONDA_FORM_fmb.xml",
+          "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+          "linea": 35
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "es_control": true,
+        "fuente_datos": {
+          "tipo": "ninguna",
+          "nombre": null,
+          "texto": null
+        },
+        "dml_target": null,
+        "where_defecto": null,
+        "order_by_defecto": null,
+        "permite_consulta": true,
+        "permite_insercion": true,
+        "permite_actualizacion": true,
+        "permite_borrado": true,
+        "registros_visibles": 1,
+        "columnas_fuente": [],
+        "modo_bloqueo": "Automatic",
+        "propiedades": {},
+        "items": [
+          {
+            "nombre": "I_DISPLAY",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "SONDA_FORM_fmb.xml",
+              "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+              "linea": 36
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "display",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": "Char",
+            "longitud": 30,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CV_VERTICAL",
+            "pestana": null,
+            "etiqueta": null,
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "I_CHECK",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "SONDA_FORM_fmb.xml",
+              "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+              "linea": 37
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "checkbox",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": "Char",
+            "longitud": 30,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CV_HORIZONTAL",
+            "pestana": null,
+            "etiqueta": null,
+            "propiedades": {
+              "CheckedValue": "Y",
+              "UncheckedValue": "N"
+            },
+            "triggers": []
+          }
+        ],
+        "triggers": []
+      }
+    ],
+    "relaciones": [
+      {
+        "nombre": "R_CASCADA",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SONDA_FORM_fmb.xml",
+          "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+          "linea": 23
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "bloque_maestro": "B_MAESTRO",
+        "bloque_detalle": "B_DETALLE",
+        "condicion": "B_DETALLE.ID = B_MAESTRO.ID",
+        "borrado": "cascading",
+        "coordinacion_diferida": true,
+        "coordinacion_automatica": true
+      },
+      {
+        "nombre": "R_AISLADA",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SONDA_FORM_fmb.xml",
+          "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+          "linea": 24
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "bloque_maestro": "B_MAESTRO",
+        "bloque_detalle": "B_OTRO",
+        "condicion": "B_OTRO.ID = B_MAESTRO.ID",
+        "borrado": "isolated",
+        "coordinacion_diferida": false,
+        "coordinacion_automatica": false
+      }
+    ],
+    "lovs": [
+      {
+        "nombre": "LV_SONDA",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SONDA_FORM_fmb.xml",
+          "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+          "linea": 45
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "grupo_registros": "RG_CONSULTA",
+        "titulo": "Lista sonda",
+        "columnas": [
+          {
+            "columna": "CODIGO",
+            "item_retorno": "B_MAESTRO.I_TEXTO"
+          }
+        ]
+      }
+    ],
+    "grupos_registros": [
+      {
+        "nombre": "RG_CONSULTA",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SONDA_FORM_fmb.xml",
+          "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+          "linea": 49
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "consulta",
+        "consulta": "SELECT codigo FROM ramos ORDER BY 1",
+        "columnas": [
+          {
+            "nombre": "CODIGO",
+            "tipo_dato": "Character",
+            "valores": []
+          }
+        ]
+      },
+      {
+        "nombre": "RG_NUMEROS",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SONDA_FORM_fmb.xml",
+          "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+          "linea": 52
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "estatico",
+        "consulta": null,
+        "columnas": [
+          {
+            "nombre": "NUMERO",
+            "tipo_dato": "Number",
+            "valores": [
+              "7"
+            ]
+          }
+        ]
+      }
+    ],
+    "triggers": [
+      {
+        "nombre": "POST-FORMS-COMMIT",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SONDA_FORM_fmb.xml",
+          "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+          "linea": 57
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "nivel": "formulario",
+        "ambito": "SONDA_FORM",
+        "ejecucion": "after",
+        "codigo": {
+          "texto": "NULL;",
+          "lineas": 1,
+          "linea_inicio_archivo": 57,
+          "hallazgos": []
+        },
+        "hereda_de": null
+      }
+    ],
+    "unidades_programa": [
+      {
+        "nombre": "PROC_SONDA",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SONDA_FORM_fmb.xml",
+          "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+          "linea": 48
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "procedimiento",
+        "codigo": {
+          "texto": "PROCEDURE proc_sonda IS\nBEGIN\n  NULL;\nEND;",
+          "lineas": 4,
+          "linea_inicio_archivo": 48,
+          "hallazgos": []
+        },
+        "hereda_de": null
+      }
+    ],
+    "alertas": [
+      {
+        "nombre": "AL_NOTA",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SONDA_FORM_fmb.xml",
+          "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+          "linea": 5
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "titulo": "Nota",
+        "mensaje": "Mensaje nota",
+        "estilo": "Note",
+        "botones": [
+          "Uno",
+          "Dos",
+          "Tres"
+        ]
+      },
+      {
+        "nombre": "AL_PARA",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SONDA_FORM_fmb.xml",
+          "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+          "linea": 6
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "titulo": null,
+        "mensaje": null,
+        "estilo": "Stop",
+        "botones": [
+          "Aceptar",
+          "Cancel"
+        ]
+      },
+      {
+        "nombre": "AL_CUIDADO",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SONDA_FORM_fmb.xml",
+          "sha256": "679a21fd8b8a893c8eb08577f105220b53a76cf7b6f747118370727fd51995db",
+          "linea": 7
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "titulo": null,
+        "mensaje": null,
+        "estilo": "Caution",
+        "botones": [
+          "OK",
+          "Cancel"
+        ]
+      }
+    ],
+    "atributos_visuales": [],
+    "timers": [],
+    "objetos_reporte": []
+  }
+}

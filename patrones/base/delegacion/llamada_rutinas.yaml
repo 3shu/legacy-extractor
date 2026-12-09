@@ -1,0 +1,15 @@
+id: llamada_rutinas
+version: 1
+estado: verificado
+categoria: delegacion
+descripcion: El trigger solo llama una o más rutinas (unidad local, librería o paquete), con argumentos; la lógica está en ellas
+aplica_a:
+  triggers:
+  - '*'
+firma:
+- '[+ {rutina:rutina} [? . {sub} ?] [? ( {args*} ) ?] ; +]'
+- BEGIN [+ {rutina:rutina} [? . {sub} ?] [? ( {args*} ) ?] ; +] END ;
+prioridad: 900
+destinos:
+  react: Invocar la rutina migrada (servicio o paquete de BD) en el evento equivalente
+  apex: Llamar al proceso o paquete en el evento equivalente

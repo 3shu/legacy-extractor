@@ -1,0 +1,1328 @@
+{
+ "columnas": [
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 1,
+   "column_name": "CATEGORY_ID",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "N",
+   "table_name": "CATEGORIES"
+  },
+  {
+   "char_length": 100,
+   "char_used": "B",
+   "column_id": 2,
+   "column_name": "CATEGORY_NAME",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "N",
+   "table_name": "CATEGORIES"
+  },
+  {
+   "char_length": 255,
+   "char_used": "B",
+   "column_id": 3,
+   "column_name": "DESCRIPTIONS",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "CATEGORIES"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 1,
+   "column_name": "CUSTOMER_ID",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "N",
+   "table_name": "CUSTOMERS"
+  },
+  {
+   "char_length": 100,
+   "char_used": "B",
+   "column_id": 2,
+   "column_name": "NAME",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "N",
+   "table_name": "CUSTOMERS"
+  },
+  {
+   "char_length": 15,
+   "char_used": "B",
+   "column_id": 3,
+   "column_name": "PHONE",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "CUSTOMERS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 4,
+   "column_name": "REGISTER_DATA",
+   "data_default": "SYSDATE",
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "DATE",
+   "nullable": "Y",
+   "table_name": "CUSTOMERS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 1,
+   "column_name": "EMPLOYEE_ID",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "N",
+   "table_name": "EMPLOYEES"
+  },
+  {
+   "char_length": 100,
+   "char_used": "B",
+   "column_id": 2,
+   "column_name": "NAME",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "N",
+   "table_name": "EMPLOYEES"
+  },
+  {
+   "char_length": 15,
+   "char_used": "B",
+   "column_id": 3,
+   "column_name": "PHONE",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "EMPLOYEES"
+  },
+  {
+   "char_length": 60,
+   "char_used": "B",
+   "column_id": 4,
+   "column_name": "ROLE",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "EMPLOYEES"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 5,
+   "column_name": "SALARY",
+   "data_default": null,
+   "data_precision": 10,
+   "data_scale": 2,
+   "data_type": "NUMBER",
+   "nullable": "Y",
+   "table_name": "EMPLOYEES"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 1,
+   "column_name": "ORDER_ID",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "N",
+   "table_name": "ORDERS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 2,
+   "column_name": "ORDER_DATA",
+   "data_default": "SYSDATE",
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "DATE",
+   "nullable": "Y",
+   "table_name": "ORDERS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 3,
+   "column_name": "CUSTOMER_ID",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "Y",
+   "table_name": "ORDERS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 4,
+   "column_name": "EMPLOYEE_ID",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "Y",
+   "table_name": "ORDERS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 5,
+   "column_name": "TOTAL_AMOUNT",
+   "data_default": null,
+   "data_precision": 10,
+   "data_scale": 2,
+   "data_type": "NUMBER",
+   "nullable": "Y",
+   "table_name": "ORDERS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 6,
+   "column_name": "TABLE_NUMBER",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "Y",
+   "table_name": "ORDERS"
+  },
+  {
+   "char_length": 50,
+   "char_used": "B",
+   "column_id": 7,
+   "column_name": "ORDER_TYPE",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "ORDERS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 8,
+   "column_name": "DISCOUNT",
+   "data_default": null,
+   "data_precision": 10,
+   "data_scale": 2,
+   "data_type": "NUMBER",
+   "nullable": "Y",
+   "table_name": "ORDERS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 9,
+   "column_name": "FINAL_AMOUNT",
+   "data_default": null,
+   "data_precision": 10,
+   "data_scale": 2,
+   "data_type": "NUMBER",
+   "nullable": "Y",
+   "table_name": "ORDERS"
+  },
+  {
+   "char_length": 50,
+   "char_used": "B",
+   "column_id": 10,
+   "column_name": "STATUES",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "ORDERS"
+  },
+  {
+   "char_length": 200,
+   "char_used": "B",
+   "column_id": 11,
+   "column_name": "CANCEL_REASON",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "ORDERS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 1,
+   "column_name": "ITEM_ID",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "N",
+   "table_name": "ORDER_ITEMS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 2,
+   "column_name": "ORDER_ID_FK",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "Y",
+   "table_name": "ORDER_ITEMS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 3,
+   "column_name": "PRODUCT_ID_FK",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "Y",
+   "table_name": "ORDER_ITEMS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 4,
+   "column_name": "QUANTITY",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "N",
+   "table_name": "ORDER_ITEMS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 5,
+   "column_name": "UNIT_PRICE",
+   "data_default": null,
+   "data_precision": 8,
+   "data_scale": 2,
+   "data_type": "NUMBER",
+   "nullable": "Y",
+   "table_name": "ORDER_ITEMS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 6,
+   "column_name": "TOTAL_PRICE",
+   "data_default": null,
+   "data_precision": 10,
+   "data_scale": 2,
+   "data_type": "NUMBER",
+   "nullable": "Y",
+   "table_name": "ORDER_ITEMS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 1,
+   "column_name": "PAYMENT_ID",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "N",
+   "table_name": "PAYMENTS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 2,
+   "column_name": "ORDER_ID_FK",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "Y",
+   "table_name": "PAYMENTS"
+  },
+  {
+   "char_length": 50,
+   "char_used": "B",
+   "column_id": 3,
+   "column_name": "PAYMENT_METHOD",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "PAYMENTS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 4,
+   "column_name": "AMOUNT_PAYED",
+   "data_default": null,
+   "data_precision": 10,
+   "data_scale": 2,
+   "data_type": "NUMBER",
+   "nullable": "Y",
+   "table_name": "PAYMENTS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 5,
+   "column_name": "PAYMENT_DATE",
+   "data_default": "SYSDATE",
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "DATE",
+   "nullable": "Y",
+   "table_name": "PAYMENTS"
+  },
+  {
+   "char_length": 40,
+   "char_used": "B",
+   "column_id": 1,
+   "column_name": "PARAM_NAME",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "N",
+   "table_name": "PRICING_CONFIG"
+  },
+  {
+   "char_length": 40,
+   "char_used": "B",
+   "column_id": 2,
+   "column_name": "PARAM_VALUE",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "N",
+   "table_name": "PRICING_CONFIG"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 1,
+   "column_name": "PRODUCT_ID",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "N",
+   "table_name": "PRODUCTS"
+  },
+  {
+   "char_length": 60,
+   "char_used": "B",
+   "column_id": 2,
+   "column_name": "NAME",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "N",
+   "table_name": "PRODUCTS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 3,
+   "column_name": "PRICE",
+   "data_default": null,
+   "data_precision": 8,
+   "data_scale": 2,
+   "data_type": "NUMBER",
+   "nullable": "N",
+   "table_name": "PRODUCTS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 4,
+   "column_name": "CATEGORY_ID_FK",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "Y",
+   "table_name": "PRODUCTS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 5,
+   "column_name": "COST",
+   "data_default": null,
+   "data_precision": 8,
+   "data_scale": 2,
+   "data_type": "NUMBER",
+   "nullable": "Y",
+   "table_name": "PRODUCTS"
+  },
+  {
+   "char_length": 20,
+   "char_used": "B",
+   "column_id": 6,
+   "column_name": "AVAILABLE",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "PRODUCTS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 7,
+   "column_name": "STOCK_QTY",
+   "data_default": "100 ",
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "N",
+   "table_name": "PRODUCTS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 8,
+   "column_name": "REORDER_LEVEL",
+   "data_default": "10",
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "Y",
+   "table_name": "PRODUCTS"
+  },
+  {
+   "char_length": 64,
+   "char_used": "B",
+   "column_id": 1,
+   "column_name": "REPORT_KEY",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "N",
+   "table_name": "REPORT_REGISTRY"
+  },
+  {
+   "char_length": 200,
+   "char_used": "B",
+   "column_id": 2,
+   "column_name": "TITLE",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "N",
+   "table_name": "REPORT_REGISTRY"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 3,
+   "column_name": "BASE_SQL",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "CLOB",
+   "nullable": "N",
+   "table_name": "REPORT_REGISTRY"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 4,
+   "column_name": "COLUMNS_JSON",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "CLOB",
+   "nullable": "N",
+   "table_name": "REPORT_REGISTRY"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 5,
+   "column_name": "SOURCE_PAGE",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "Y",
+   "table_name": "REPORT_REGISTRY"
+  }
+ ],
+ "columnas_restriccion": [
+  {
+   "column_name": "CATEGORY_ID_FK",
+   "constraint_name": "FK_CATEGORY"
+  },
+  {
+   "column_name": "CUSTOMER_ID",
+   "constraint_name": "FK_CUST"
+  },
+  {
+   "column_name": "EMPLOYEE_ID",
+   "constraint_name": "FK_EMP"
+  },
+  {
+   "column_name": "ORDER_ID_FK",
+   "constraint_name": "FK_ORDER_LINK"
+  },
+  {
+   "column_name": "ORDER_ID_FK",
+   "constraint_name": "FK_PAYMENT_ORDER"
+  },
+  {
+   "column_name": "PRODUCT_ID_FK",
+   "constraint_name": "FK_PROD_LINK"
+  },
+  {
+   "column_name": "CATEGORY_NAME",
+   "constraint_name": "SYS_C008923"
+  },
+  {
+   "column_name": "CATEGORY_ID",
+   "constraint_name": "SYS_C008924"
+  },
+  {
+   "column_name": "NAME",
+   "constraint_name": "SYS_C008925"
+  },
+  {
+   "column_name": "CUSTOMER_ID",
+   "constraint_name": "SYS_C008926"
+  },
+  {
+   "column_name": "NAME",
+   "constraint_name": "SYS_C008927"
+  },
+  {
+   "column_name": "EMPLOYEE_ID",
+   "constraint_name": "SYS_C008928"
+  },
+  {
+   "column_name": "NAME",
+   "constraint_name": "SYS_C008929"
+  },
+  {
+   "column_name": "PRICE",
+   "constraint_name": "SYS_C008930"
+  },
+  {
+   "column_name": "PRODUCT_ID",
+   "constraint_name": "SYS_C008931"
+  },
+  {
+   "column_name": "ORDER_ID",
+   "constraint_name": "SYS_C008933"
+  },
+  {
+   "column_name": "QUANTITY",
+   "constraint_name": "SYS_C008936"
+  },
+  {
+   "column_name": "ITEM_ID",
+   "constraint_name": "SYS_C008937"
+  },
+  {
+   "column_name": "PAYMENT_ID",
+   "constraint_name": "SYS_C008940"
+  },
+  {
+   "column_name": "STOCK_QTY",
+   "constraint_name": "SYS_C008942"
+  },
+  {
+   "column_name": "PARAM_VALUE",
+   "constraint_name": "SYS_C008943"
+  },
+  {
+   "column_name": "PARAM_NAME",
+   "constraint_name": "SYS_C008944"
+  },
+  {
+   "column_name": "TITLE",
+   "constraint_name": "SYS_C008952"
+  },
+  {
+   "column_name": "BASE_SQL",
+   "constraint_name": "SYS_C008953"
+  },
+  {
+   "column_name": "COLUMNS_JSON",
+   "constraint_name": "SYS_C008954"
+  },
+  {
+   "column_name": "REPORT_KEY",
+   "constraint_name": "SYS_C008955"
+  }
+ ],
+ "dependencias": [
+  {
+   "name": "PKG_ORDERS",
+   "referenced_link_name": null,
+   "referenced_name": "ORDERS",
+   "referenced_owner": "APP_DATA",
+   "referenced_type": "TABLE",
+   "type": "PACKAGE BODY"
+  },
+  {
+   "name": "PKG_ORDERS",
+   "referenced_link_name": null,
+   "referenced_name": "ORDER_ITEMS",
+   "referenced_owner": "APP_DATA",
+   "referenced_type": "TABLE",
+   "type": "PACKAGE BODY"
+  },
+  {
+   "name": "PKG_ORDERS",
+   "referenced_link_name": null,
+   "referenced_name": "PAYMENTS",
+   "referenced_owner": "APP_DATA",
+   "referenced_type": "TABLE",
+   "type": "PACKAGE BODY"
+  },
+  {
+   "name": "PKG_ORDERS",
+   "referenced_link_name": null,
+   "referenced_name": "PAY_SEQ",
+   "referenced_owner": "APP_DATA",
+   "referenced_type": "SEQUENCE",
+   "type": "PACKAGE BODY"
+  },
+  {
+   "name": "PKG_ORDERS",
+   "referenced_link_name": null,
+   "referenced_name": "PKG_ORDERS",
+   "referenced_owner": "APP_DATA",
+   "referenced_type": "PACKAGE",
+   "type": "PACKAGE BODY"
+  },
+  {
+   "name": "PKG_ORDERS",
+   "referenced_link_name": null,
+   "referenced_name": "PKG_PRICING",
+   "referenced_owner": "APP_DATA",
+   "referenced_type": "PACKAGE",
+   "type": "PACKAGE BODY"
+  },
+  {
+   "name": "PKG_ORDERS",
+   "referenced_link_name": null,
+   "referenced_name": "PRODUCTS",
+   "referenced_owner": "APP_DATA",
+   "referenced_type": "TABLE",
+   "type": "PACKAGE BODY"
+  },
+  {
+   "name": "PKG_PRICING",
+   "referenced_link_name": null,
+   "referenced_name": "CATEGORIES",
+   "referenced_owner": "APP_DATA",
+   "referenced_type": "TABLE",
+   "type": "PACKAGE BODY"
+  },
+  {
+   "name": "PKG_PRICING",
+   "referenced_link_name": null,
+   "referenced_name": "ORDER_ITEMS",
+   "referenced_owner": "APP_DATA",
+   "referenced_type": "TABLE",
+   "type": "PACKAGE BODY"
+  },
+  {
+   "name": "PKG_PRICING",
+   "referenced_link_name": null,
+   "referenced_name": "PKG_PRICING",
+   "referenced_owner": "APP_DATA",
+   "referenced_type": "PACKAGE",
+   "type": "PACKAGE BODY"
+  },
+  {
+   "name": "PKG_PRICING",
+   "referenced_link_name": null,
+   "referenced_name": "PRICING_CONFIG",
+   "referenced_owner": "APP_DATA",
+   "referenced_type": "TABLE",
+   "type": "PACKAGE BODY"
+  },
+  {
+   "name": "PKG_PRICING",
+   "referenced_link_name": null,
+   "referenced_name": "PRODUCTS",
+   "referenced_owner": "APP_DATA",
+   "referenced_type": "TABLE",
+   "type": "PACKAGE BODY"
+  },
+  {
+   "name": "TRG_ITEMS_STATUS_GUARD",
+   "referenced_link_name": null,
+   "referenced_name": "ORDERS",
+   "referenced_owner": "APP_DATA",
+   "referenced_type": "TABLE",
+   "type": "TRIGGER"
+  },
+  {
+   "name": "TRG_ITEMS_STATUS_GUARD",
+   "referenced_link_name": null,
+   "referenced_name": "ORDER_ITEMS",
+   "referenced_owner": "APP_DATA",
+   "referenced_type": "TABLE",
+   "type": "TRIGGER"
+  },
+  {
+   "name": "TRG_ITEMS_STOCK",
+   "referenced_link_name": null,
+   "referenced_name": "ORDER_ITEMS",
+   "referenced_owner": "APP_DATA",
+   "referenced_type": "TABLE",
+   "type": "TRIGGER"
+  },
+  {
+   "name": "TRG_ITEMS_STOCK",
+   "referenced_link_name": null,
+   "referenced_name": "PRODUCTS",
+   "referenced_owner": "APP_DATA",
+   "referenced_type": "TABLE",
+   "type": "TRIGGER"
+  }
+ ],
+ "esquema": "APP_DATA",
+ "formato": "legacy-extractor/bd",
+ "fuente": [
+  {
+   "name": "PKG_ORDERS",
+   "texto": "PACKAGE pkg_orders AS\n  FUNCTION can_transition(p_from VARCHAR2, p_to VARCHAR2) RETURN BOOLEAN;\n  -- validates the transition, applies side effects:\n  --   Confirmed -> recomputes and stores the order totals (pkg_pricing)\n  --   Cancelled -> requires p_reason, restocks every line\n  --   Paid      -> records a Payment row for the final amount\n  PROCEDURE set_status(p_order_id NUMBER, p_new_status VARCHAR2,\n                       p_reason VARCHAR2 DEFAULT NULL,\n                       p_pay_method VARCHAR2 DEFAULT 'Cash');\nEND pkg_orders;",
+   "type": "PACKAGE"
+  },
+  {
+   "name": "PKG_PRICING",
+   "texto": "PACKAGE pkg_pricing AS\n  FUNCTION cfg(p_name VARCHAR2) RETURN NUMBER;\n  -- TRUE when p_at falls inside the configured happy-hour window\n  FUNCTION is_happy_hour(p_at DATE DEFAULT SYSDATE) RETURN BOOLEAN;\n  -- effective unit price: base price, minus the happy-hour discount when the\n  -- product belongs to the configured category and p_at is in the window\n  FUNCTION line_unit_price(p_product_id NUMBER, p_at DATE DEFAULT SYSDATE) RETURN NUMBER;\n  -- legacy cash-drawer quirk: totals rounded to the nearest 0.05\n  FUNCTION round_cash(p_amount NUMBER) RETURN NUMBER;\n  -- full order economics; volume discount by TOTAL item count on the order\n  PROCEDURE order_totals(p_order_id  IN  NUMBER,\n                         p_subtotal  OUT NUMBER,\n                         p_discount  OUT NUMBER,\n                         p_gst       OUT NUMBER,\n                         p_qst       OUT NUMBER,\n                         p_total     OUT NUMBER);\nEND pkg_pricing;",
+   "type": "PACKAGE"
+  },
+  {
+   "name": "PKG_ORDERS",
+   "texto": "PACKAGE BODY pkg_orders AS\n\n  FUNCTION can_transition(p_from VARCHAR2, p_to VARCHAR2) RETURN BOOLEAN IS\n  BEGIN\n    RETURN (p_from = 'Open'      AND p_to IN ('Confirmed', 'Cancelled'))\n        OR (p_from = 'Confirmed' AND p_to IN ('Ready', 'Cancelled'))\n        OR (p_from = 'Ready'     AND p_to IN ('Paid', 'Cancelled'));\n  END;\n\n  PROCEDURE set_status(p_order_id NUMBER, p_new_status VARCHAR2,\n                       p_reason VARCHAR2 DEFAULT NULL,\n                       p_pay_method VARCHAR2 DEFAULT 'Cash') IS\n    v_cur   Orders.Statues%TYPE;\n    v_sub   NUMBER; v_disc NUMBER; v_gst NUMBER; v_qst NUMBER; v_tot NUMBER;\n  BEGIN\n    SELECT Statues INTO v_cur FROM Orders WHERE Order_ID = p_order_id FOR UPDATE;\n\n    IF NOT can_transition(v_cur, p_new_status) THEN\n      RAISE_APPLICATION_ERROR(-20002,\n        'Invalid status transition: \"' || v_cur || '\" -> \"' || p_new_status || '\"');\n    END IF;\n\n    IF p_new_status = 'Cancelled' AND (p_reason IS NULL OR TRIM(p_reason) IS NULL) THEN\n      RAISE_APPLICATION_ERROR(-20003, 'A cancellation reason is required');\n    END IF;\n\n    IF p_new_status = 'Confirmed' THEN\n      pkg_pricing.order_totals(p_order_id, v_sub, v_disc, v_gst, v_qst, v_tot);\n      UPDATE Orders\n         SET Total_Amount = v_sub, Discount = v_disc, Final_Amount = v_tot\n       WHERE Order_ID = p_order_id;\n    ELSIF p_new_status = 'Cancelled' THEN\n      -- put every line back into stock; lines are frozen after Open, so this\n      -- is the single restock point (see trg_items_status_guard)\n      FOR l IN (SELECT Product_id_fk, Quantity FROM Order_Items\n                 WHERE Order_id_fk = p_order_id) LOOP\n        UPDATE Products SET Stock_Qty = Stock_Qty + l.Quantity\n         WHERE Product_ID = l.Product_id_fk;\n      END LOOP;\n      UPDATE Orders SET Cancel_Reason = p_reason WHERE Order_ID = p_order_id;\n    ELSIF p_new_status = 'Paid' THEN\n      SELECT NVL(Final_Amount, 0) INTO v_tot FROM Orders WHERE Order_ID = p_order_id;\n      INSERT INTO Payments (Payment_ID, Order_id_fk, Payment_Method, Amount_Payed, Payment_Date)\n      VALUES (pay_seq.NEXTVAL, p_order_id, p_pay_method, v_tot, SYSDATE);\n    END IF;\n\n    UPDATE Orders SET Statues = p_new_status WHERE Order_ID = p_order_id;\n  EXCEPTION WHEN NO_DATA_FOUND THEN\n    RAISE_APPLICATION_ERROR(-20006, 'Unknown order id ' || p_order_id);\n  END;\n\nEND pkg_orders;",
+   "type": "PACKAGE BODY"
+  },
+  {
+   "name": "PKG_PRICING",
+   "texto": "PACKAGE BODY pkg_pricing AS\n\n  FUNCTION cfg(p_name VARCHAR2) RETURN NUMBER IS\n    v VARCHAR2(40);\n  BEGIN\n    SELECT Param_Value INTO v FROM Pricing_Config WHERE Param_Name = p_name;\n    RETURN TO_NUMBER(v);\n  END;\n\n  FUNCTION cfgs(p_name VARCHAR2) RETURN VARCHAR2 IS\n    v VARCHAR2(40);\n  BEGIN\n    SELECT Param_Value INTO v FROM Pricing_Config WHERE Param_Name = p_name;\n    RETURN v;\n  END;\n\n  FUNCTION is_happy_hour(p_at DATE DEFAULT SYSDATE) RETURN BOOLEAN IS\n    h NUMBER := TO_NUMBER(TO_CHAR(p_at, 'HH24'));\n  BEGIN\n    RETURN h >= cfg('HAPPY_HOUR_START') AND h < cfg('HAPPY_HOUR_END');\n  END;\n\n  FUNCTION line_unit_price(p_product_id NUMBER, p_at DATE DEFAULT SYSDATE) RETURN NUMBER IS\n    v_price Products.Price%TYPE;\n    v_cat   Categories.Category_Name%TYPE;\n  BEGIN\n    SELECT p.Price, c.Category_Name INTO v_price, v_cat\n      FROM Products p LEFT JOIN Categories c ON c.Category_ID = p.Category_ID_fk\n     WHERE p.Product_ID = p_product_id;\n    IF is_happy_hour(p_at) AND v_cat = cfgs('HAPPY_HOUR_CATEGORY') THEN\n      v_price := ROUND(v_price * (1 - cfg('HAPPY_HOUR_DISCOUNT')), 2);\n    END IF;\n    RETURN v_price;\n  EXCEPTION WHEN NO_DATA_FOUND THEN\n    RAISE_APPLICATION_ERROR(-20005, 'Unknown product id ' || p_product_id);\n  END;\n\n  FUNCTION round_cash(p_amount NUMBER) RETURN NUMBER IS\n    r NUMBER := cfg('CASH_ROUNDING');\n  BEGIN\n    RETURN ROUND(p_amount / r) * r;\n  END;\n\n  PROCEDURE order_totals(p_order_id  IN  NUMBER,\n                         p_subtotal  OUT NUMBER,\n                         p_discount  OUT NUMBER,\n                         p_gst       OUT NUMBER,\n                         p_qst       OUT NUMBER,\n                         p_total     OUT NUMBER) IS\n    v_qty NUMBER;\n    v_net NUMBER;\n  BEGIN\n    SELECT NVL(SUM(Total_Price), 0), NVL(SUM(Quantity), 0)\n      INTO p_subtotal, v_qty\n      FROM Order_Items WHERE Order_id_fk = p_order_id;\n\n    IF    v_qty >= cfg('VOLUME_TIER2_QTY') THEN p_discount := ROUND(p_subtotal * cfg('VOLUME_TIER2_PCT'), 2);\n    ELSIF v_qty >= cfg('VOLUME_TIER1_QTY') THEN p_discount := ROUND(p_subtotal * cfg('VOLUME_TIER1_PCT'), 2);\n    ELSE  p_discount := 0;\n    END IF;\n\n    v_net   := p_subtotal - p_discount;\n    p_gst   := ROUND(v_net * cfg('GST_RATE'), 2);\n    p_qst   := ROUND(v_net * cfg('QST_RATE'), 2);\n    p_total := round_cash(v_net + p_gst + p_qst);\n  END;\n\nEND pkg_pricing;",
+   "type": "PACKAGE BODY"
+  },
+  {
+   "name": "TRG_ITEMS_STATUS_GUARD",
+   "texto": "TRIGGER trg_items_status_guard\nBEFORE INSERT OR UPDATE OR DELETE ON Order_Items\nFOR EACH ROW\nDECLARE\n  v_status Orders.Statues%TYPE;\n  v_order  NUMBER := COALESCE(:new.Order_id_fk, :old.Order_id_fk);\nBEGIN\n  SELECT Statues INTO v_status FROM Orders WHERE Order_ID = v_order;\n  IF v_status <> 'Open' THEN\n    RAISE_APPLICATION_ERROR(-20004,\n      'Order lines can only be modified while the order is Open (current status: \"'\n      || v_status || '\")');\n  END IF;\nEXCEPTION WHEN NO_DATA_FOUND THEN NULL; -- master inserted in same tx\nEND;",
+   "type": "TRIGGER"
+  },
+  {
+   "name": "TRG_ITEMS_STOCK",
+   "texto": "TRIGGER trg_items_stock\nBEFORE INSERT OR UPDATE OF Quantity OR DELETE ON Order_Items\nFOR EACH ROW\nDECLARE\n  v_name  Products.Name%TYPE;\n  v_stock Products.Stock_Qty%TYPE;\n  v_delta NUMBER := NVL(:new.Quantity, 0) - NVL(:old.Quantity, 0); -- net stock take\nBEGIN\n  IF DELETING THEN\n    UPDATE Products SET Stock_Qty = Stock_Qty + :old.Quantity\n     WHERE Product_ID = :old.Product_id_fk;\n    RETURN;\n  END IF;\n  SELECT Name, Stock_Qty INTO v_name, v_stock\n    FROM Products WHERE Product_ID = :new.Product_id_fk FOR UPDATE;\n  IF v_delta > v_stock THEN\n    RAISE_APPLICATION_ERROR(-20001,\n      'Insufficient stock for product \"' || v_name || '\" (available: ' || v_stock\n      || ', requested: ' || v_delta || ')');\n  END IF;\n  UPDATE Products SET Stock_Qty = Stock_Qty - v_delta\n   WHERE Product_ID = :new.Product_id_fk;\nEND;",
+   "type": "TRIGGER"
+  }
+ ],
+ "objetos": [
+  {
+   "object_name": "PKG_ORDERS",
+   "object_type": "PACKAGE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "PKG_PRICING",
+   "object_type": "PACKAGE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "PKG_ORDERS",
+   "object_type": "PACKAGE BODY",
+   "status": "VALID"
+  },
+  {
+   "object_name": "PKG_PRICING",
+   "object_type": "PACKAGE BODY",
+   "status": "VALID"
+  },
+  {
+   "object_name": "CAT_SEQ",
+   "object_type": "SEQUENCE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "CUST_SEQ",
+   "object_type": "SEQUENCE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "EMP_SEQ",
+   "object_type": "SEQUENCE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "ITEM_SEQ",
+   "object_type": "SEQUENCE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "ORDER_SEQ",
+   "object_type": "SEQUENCE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "ORD_SEQ",
+   "object_type": "SEQUENCE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "PAY_SEQ",
+   "object_type": "SEQUENCE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "PROD_SEQ",
+   "object_type": "SEQUENCE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "CATEGORIES",
+   "object_type": "TABLE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "CUSTOMERS",
+   "object_type": "TABLE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "EMPLOYEES",
+   "object_type": "TABLE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "ORDERS",
+   "object_type": "TABLE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "ORDER_ITEMS",
+   "object_type": "TABLE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "PAYMENTS",
+   "object_type": "TABLE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "PRICING_CONFIG",
+   "object_type": "TABLE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "PRODUCTS",
+   "object_type": "TABLE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "REPORT_REGISTRY",
+   "object_type": "TABLE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "TRG_ITEMS_STATUS_GUARD",
+   "object_type": "TRIGGER",
+   "status": "VALID"
+  },
+  {
+   "object_name": "TRG_ITEMS_STOCK",
+   "object_type": "TRIGGER",
+   "status": "VALID"
+  }
+ ],
+ "referencias": [
+  {
+   "constraint_name": "FK_CATEGORY",
+   "r_column": "CATEGORY_ID",
+   "r_owner": "APP_DATA",
+   "r_table": "CATEGORIES"
+  },
+  {
+   "constraint_name": "FK_CUST",
+   "r_column": "CUSTOMER_ID",
+   "r_owner": "APP_DATA",
+   "r_table": "CUSTOMERS"
+  },
+  {
+   "constraint_name": "FK_EMP",
+   "r_column": "EMPLOYEE_ID",
+   "r_owner": "APP_DATA",
+   "r_table": "EMPLOYEES"
+  },
+  {
+   "constraint_name": "FK_ORDER_LINK",
+   "r_column": "ORDER_ID",
+   "r_owner": "APP_DATA",
+   "r_table": "ORDERS"
+  },
+  {
+   "constraint_name": "FK_PAYMENT_ORDER",
+   "r_column": "ORDER_ID",
+   "r_owner": "APP_DATA",
+   "r_table": "ORDERS"
+  },
+  {
+   "constraint_name": "FK_PROD_LINK",
+   "r_column": "PRODUCT_ID",
+   "r_owner": "APP_DATA",
+   "r_table": "PRODUCTS"
+  }
+ ],
+ "restricciones": [
+  {
+   "constraint_name": "SYS_C008923",
+   "constraint_type": "C",
+   "delete_rule": null,
+   "search_condition": "\"CATEGORY_NAME\" IS NOT NULL",
+   "status": "ENABLED",
+   "table_name": "CATEGORIES"
+  },
+  {
+   "constraint_name": "SYS_C008924",
+   "constraint_type": "P",
+   "delete_rule": null,
+   "search_condition": null,
+   "status": "ENABLED",
+   "table_name": "CATEGORIES"
+  },
+  {
+   "constraint_name": "SYS_C008925",
+   "constraint_type": "C",
+   "delete_rule": null,
+   "search_condition": "\"NAME\" IS NOT NULL",
+   "status": "ENABLED",
+   "table_name": "CUSTOMERS"
+  },
+  {
+   "constraint_name": "SYS_C008926",
+   "constraint_type": "P",
+   "delete_rule": null,
+   "search_condition": null,
+   "status": "ENABLED",
+   "table_name": "CUSTOMERS"
+  },
+  {
+   "constraint_name": "SYS_C008927",
+   "constraint_type": "C",
+   "delete_rule": null,
+   "search_condition": "\"NAME\" IS NOT NULL",
+   "status": "ENABLED",
+   "table_name": "EMPLOYEES"
+  },
+  {
+   "constraint_name": "SYS_C008928",
+   "constraint_type": "P",
+   "delete_rule": null,
+   "search_condition": null,
+   "status": "ENABLED",
+   "table_name": "EMPLOYEES"
+  },
+  {
+   "constraint_name": "FK_CUST",
+   "constraint_type": "R",
+   "delete_rule": "NO ACTION",
+   "search_condition": null,
+   "status": "ENABLED",
+   "table_name": "ORDERS"
+  },
+  {
+   "constraint_name": "FK_EMP",
+   "constraint_type": "R",
+   "delete_rule": "NO ACTION",
+   "search_condition": null,
+   "status": "ENABLED",
+   "table_name": "ORDERS"
+  },
+  {
+   "constraint_name": "SYS_C008933",
+   "constraint_type": "P",
+   "delete_rule": null,
+   "search_condition": null,
+   "status": "ENABLED",
+   "table_name": "ORDERS"
+  },
+  {
+   "constraint_name": "FK_ORDER_LINK",
+   "constraint_type": "R",
+   "delete_rule": "NO ACTION",
+   "search_condition": null,
+   "status": "ENABLED",
+   "table_name": "ORDER_ITEMS"
+  },
+  {
+   "constraint_name": "FK_PROD_LINK",
+   "constraint_type": "R",
+   "delete_rule": "NO ACTION",
+   "search_condition": null,
+   "status": "ENABLED",
+   "table_name": "ORDER_ITEMS"
+  },
+  {
+   "constraint_name": "SYS_C008936",
+   "constraint_type": "C",
+   "delete_rule": null,
+   "search_condition": "\"QUANTITY\" IS NOT NULL",
+   "status": "ENABLED",
+   "table_name": "ORDER_ITEMS"
+  },
+  {
+   "constraint_name": "SYS_C008937",
+   "constraint_type": "P",
+   "delete_rule": null,
+   "search_condition": null,
+   "status": "ENABLED",
+   "table_name": "ORDER_ITEMS"
+  },
+  {
+   "constraint_name": "FK_PAYMENT_ORDER",
+   "constraint_type": "R",
+   "delete_rule": "NO ACTION",
+   "search_condition": null,
+   "status": "ENABLED",
+   "table_name": "PAYMENTS"
+  },
+  {
+   "constraint_name": "SYS_C008940",
+   "constraint_type": "P",
+   "delete_rule": null,
+   "search_condition": null,
+   "status": "ENABLED",
+   "table_name": "PAYMENTS"
+  },
+  {
+   "constraint_name": "SYS_C008943",
+   "constraint_type": "C",
+   "delete_rule": null,
+   "search_condition": "\"PARAM_VALUE\" IS NOT NULL",
+   "status": "ENABLED",
+   "table_name": "PRICING_CONFIG"
+  },
+  {
+   "constraint_name": "SYS_C008944",
+   "constraint_type": "P",
+   "delete_rule": null,
+   "search_condition": null,
+   "status": "ENABLED",
+   "table_name": "PRICING_CONFIG"
+  },
+  {
+   "constraint_name": "FK_CATEGORY",
+   "constraint_type": "R",
+   "delete_rule": "NO ACTION",
+   "search_condition": null,
+   "status": "ENABLED",
+   "table_name": "PRODUCTS"
+  },
+  {
+   "constraint_name": "SYS_C008929",
+   "constraint_type": "C",
+   "delete_rule": null,
+   "search_condition": "\"NAME\" IS NOT NULL",
+   "status": "ENABLED",
+   "table_name": "PRODUCTS"
+  },
+  {
+   "constraint_name": "SYS_C008930",
+   "constraint_type": "C",
+   "delete_rule": null,
+   "search_condition": "\"PRICE\" IS NOT NULL",
+   "status": "ENABLED",
+   "table_name": "PRODUCTS"
+  },
+  {
+   "constraint_name": "SYS_C008931",
+   "constraint_type": "P",
+   "delete_rule": null,
+   "search_condition": null,
+   "status": "ENABLED",
+   "table_name": "PRODUCTS"
+  },
+  {
+   "constraint_name": "SYS_C008942",
+   "constraint_type": "C",
+   "delete_rule": null,
+   "search_condition": "\"STOCK_QTY\" IS NOT NULL",
+   "status": "ENABLED",
+   "table_name": "PRODUCTS"
+  },
+  {
+   "constraint_name": "SYS_C008952",
+   "constraint_type": "C",
+   "delete_rule": null,
+   "search_condition": "\"TITLE\" IS NOT NULL",
+   "status": "ENABLED",
+   "table_name": "REPORT_REGISTRY"
+  },
+  {
+   "constraint_name": "SYS_C008953",
+   "constraint_type": "C",
+   "delete_rule": null,
+   "search_condition": "\"BASE_SQL\" IS NOT NULL",
+   "status": "ENABLED",
+   "table_name": "REPORT_REGISTRY"
+  },
+  {
+   "constraint_name": "SYS_C008954",
+   "constraint_type": "C",
+   "delete_rule": null,
+   "search_condition": "\"COLUMNS_JSON\" IS NOT NULL",
+   "status": "ENABLED",
+   "table_name": "REPORT_REGISTRY"
+  },
+  {
+   "constraint_name": "SYS_C008955",
+   "constraint_type": "P",
+   "delete_rule": null,
+   "search_condition": null,
+   "status": "ENABLED",
+   "table_name": "REPORT_REGISTRY"
+  }
+ ],
+ "secuencias": [
+  {
+   "cache_size": 20,
+   "cycle_flag": "N",
+   "increment_by": 1,
+   "max_value": 9999999999999999999999999999,
+   "min_value": 1,
+   "order_flag": "N",
+   "sequence_name": "CAT_SEQ"
+  },
+  {
+   "cache_size": 20,
+   "cycle_flag": "N",
+   "increment_by": 1,
+   "max_value": 9999999999999999999999999999,
+   "min_value": 1,
+   "order_flag": "N",
+   "sequence_name": "CUST_SEQ"
+  },
+  {
+   "cache_size": 20,
+   "cycle_flag": "N",
+   "increment_by": 1,
+   "max_value": 9999999999999999999999999999,
+   "min_value": 1,
+   "order_flag": "N",
+   "sequence_name": "EMP_SEQ"
+  },
+  {
+   "cache_size": 20,
+   "cycle_flag": "N",
+   "increment_by": 1,
+   "max_value": 9999999999999999999999999999,
+   "min_value": 1,
+   "order_flag": "N",
+   "sequence_name": "ITEM_SEQ"
+  },
+  {
+   "cache_size": 20,
+   "cycle_flag": "N",
+   "increment_by": 1,
+   "max_value": 9999999999999999999999999999,
+   "min_value": 1,
+   "order_flag": "N",
+   "sequence_name": "ORDER_SEQ"
+  },
+  {
+   "cache_size": 20,
+   "cycle_flag": "N",
+   "increment_by": 1,
+   "max_value": 9999999999999999999999999999,
+   "min_value": 1,
+   "order_flag": "N",
+   "sequence_name": "ORD_SEQ"
+  },
+  {
+   "cache_size": 20,
+   "cycle_flag": "N",
+   "increment_by": 1,
+   "max_value": 9999999999999999999999999999,
+   "min_value": 1,
+   "order_flag": "N",
+   "sequence_name": "PAY_SEQ"
+  },
+  {
+   "cache_size": 20,
+   "cycle_flag": "N",
+   "increment_by": 1,
+   "max_value": 9999999999999999999999999999,
+   "min_value": 1,
+   "order_flag": "N",
+   "sequence_name": "PROD_SEQ"
+  }
+ ],
+ "sinonimos": [],
+ "triggers": [
+  {
+   "base_object_type": "TABLE",
+   "status": "ENABLED",
+   "table_name": "ORDER_ITEMS",
+   "table_owner": "APP_DATA",
+   "trigger_name": "TRG_ITEMS_STATUS_GUARD",
+   "trigger_type": "BEFORE EACH ROW",
+   "triggering_event": "INSERT OR UPDATE OR DELETE",
+   "when_clause": null
+  },
+  {
+   "base_object_type": "TABLE",
+   "status": "ENABLED",
+   "table_name": "ORDER_ITEMS",
+   "table_owner": "APP_DATA",
+   "trigger_name": "TRG_ITEMS_STOCK",
+   "trigger_type": "BEFORE EACH ROW",
+   "triggering_event": "INSERT OR UPDATE OR DELETE",
+   "when_clause": null
+  }
+ ],
+ "version_bd": "23.26.4.0.0",
+ "version_formato": 1,
+ "vistas": [],
+ "vistas_diccionario": "DBA"
+}

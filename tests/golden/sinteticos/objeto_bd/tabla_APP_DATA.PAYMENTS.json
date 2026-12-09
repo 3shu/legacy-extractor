@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "PAYMENTS",
+    "origen": {
+      "fuente": "bd",
+      "archivo": "APP_DATA.lxbd.json",
+      "sha256": "b2b2bf88f99142ee834918cb1ace342a28103b03082205fb37e8c55f286440a3",
+      "linea": null
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "objeto_bd:tabla:APP_DATA.PAYMENTS",
+    "fuentes_usadas": [
+      "bd"
+    ],
+    "version_herramienta_oracle": "23.26.4.0.0",
+    "riesgos": [],
+    "tipo": "objeto_bd",
+    "esquema": "APP_DATA",
+    "tipo_objeto": "tabla",
+    "estado": "VALID",
+    "codigo": null,
+    "columnas": [
+      {
+        "nombre": "PAYMENT_ID",
+        "tipo_dato": "NUMBER",
+        "longitud": null,
+        "precision": null,
+        "escala": null,
+        "nulo": false,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "ORDER_ID_FK",
+        "tipo_dato": "NUMBER",
+        "longitud": null,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "PAYMENT_METHOD",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 50,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "AMOUNT_PAYED",
+        "tipo_dato": "NUMBER",
+        "longitud": null,
+        "precision": 10,
+        "escala": 2,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "PAYMENT_DATE",
+        "tipo_dato": "DATE",
+        "longitud": null,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": "SYSDATE"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "FK_PAYMENT_ORDER",
+        "tipo": "fk",
+        "columnas": [
+          "ORDER_ID_FK"
+        ],
+        "tabla_referenciada": "ORDERS",
+        "columnas_referenciadas": [
+          "ORDER_ID"
+        ],
+        "condicion": null,
+        "regla_borrado": "NO ACTION"
+      },
+      {
+        "nombre": "SYS_C008940",
+        "tipo": "pk",
+        "columnas": [
+          "PAYMENT_ID"
+        ],
+        "tabla_referenciada": null,
+        "columnas_referenciadas": [],
+        "condicion": null,
+        "regla_borrado": null
+      }
+    ],
+    "tabla_trigger": null,
+    "propiedades": {},
+    "dependencias": []
+  }
+}

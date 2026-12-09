@@ -1,0 +1,558 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "MAIN_MENU",
+    "origen": {
+      "fuente": "xml_oficial",
+      "archivo": "MAIN_MENU_fmb.xml",
+      "sha256": "e94ca9a0e72b65ebfe626fd95b0d9bc4cf1e3f4ad14ce2abe6991e43c34e1c5f",
+      "linea": 3
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "formulario:MAIN_MENU",
+    "fuentes_usadas": [
+      "xml_oficial"
+    ],
+    "version_herramienta_oracle": "12.2.1.4.0",
+    "riesgos": [],
+    "tipo": "formulario",
+    "titulo": "MODULE2",
+    "modulo_menu": "DEFAULT&SMARTBAR",
+    "parametros": [],
+    "librerias_adjuntas": [],
+    "grupos_objetos": [],
+    "propiedades": {
+      "ConsoleWindow": "WINDOW1",
+      "version_modulo": "122010400"
+    },
+    "ventanas": [
+      {
+        "nombre": "WINDOW1",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "MAIN_MENU_fmb.xml",
+          "sha256": "e94ca9a0e72b65ebfe626fd95b0d9bc4cf1e3f4ad14ce2abe6991e43c34e1c5f",
+          "linea": 33
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "titulo": null,
+        "tipo": "document",
+        "modal": false
+      }
+    ],
+    "canvas": [
+      {
+        "nombre": "MAIN_CANVAS",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "MAIN_MENU_fmb.xml",
+          "sha256": "e94ca9a0e72b65ebfe626fd95b0d9bc4cf1e3f4ad14ce2abe6991e43c34e1c5f",
+          "linea": 25
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "contenido",
+        "ventana": "WINDOW1",
+        "pestanas": [],
+        "items": [
+          "BLOCK7.PUSH_BUTTON11",
+          "BLOCK7.ITEM12",
+          "BLOCK7.ITEM13",
+          "BLOCK7.ITEM14",
+          "BLOCK7.ITEM16",
+          "BLOCK7.PUSH_BUTTON17"
+        ]
+      }
+    ],
+    "bloques": [
+      {
+        "nombre": "BLOCK7",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "MAIN_MENU_fmb.xml",
+          "sha256": "e94ca9a0e72b65ebfe626fd95b0d9bc4cf1e3f4ad14ce2abe6991e43c34e1c5f",
+          "linea": 5
+        },
+        "confianza": "alta",
+        "no_extraido": [
+          {
+            "campo": "fuente_datos.nombre",
+            "razon": "bloque de base de datos sin QueryDataSourceName (SUPUESTO: Forms usaría el nombre del bloque)"
+          }
+        ],
+        "discrepancias": [],
+        "es_control": false,
+        "fuente_datos": {
+          "tipo": "tabla",
+          "nombre": null,
+          "texto": null
+        },
+        "dml_target": null,
+        "where_defecto": null,
+        "order_by_defecto": null,
+        "permite_consulta": true,
+        "permite_insercion": true,
+        "permite_actualizacion": true,
+        "permite_borrado": true,
+        "registros_visibles": 1,
+        "columnas_fuente": [],
+        "modo_bloqueo": "Automatic",
+        "propiedades": {},
+        "items": [
+          {
+            "nombre": "PUSH_BUTTON11",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "MAIN_MENU_fmb.xml",
+              "sha256": "e94ca9a0e72b65ebfe626fd95b0d9bc4cf1e3f4ad14ce2abe6991e43c34e1c5f",
+              "linea": 6
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "MAIN_CANVAS",
+            "pestana": null,
+            "etiqueta": "شاشة العملاء",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "MAIN_MENU_fmb.xml",
+                  "sha256": "e94ca9a0e72b65ebfe626fd95b0d9bc4cf1e3f4ad14ce2abe6991e43c34e1c5f",
+                  "linea": 7
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "BLOCK7.PUSH_BUTTON11",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "CALL_FORM('D:\\dp_project\\customers_form.fmx');",
+                  "lineas": 1,
+                  "linea_inicio_archivo": 7,
+                  "hallazgos": [
+                    {
+                      "categoria": "navegacion",
+                      "simbolo": "CALL_FORM",
+                      "acceso": null,
+                      "argumentos": [
+                        "D:\\dp_project\\customers_form.fmx"
+                      ],
+                      "propiedad": null,
+                      "valor": "CUSTOMERS_FORM",
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": "medio"
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "ITEM12",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "MAIN_MENU_fmb.xml",
+              "sha256": "e94ca9a0e72b65ebfe626fd95b0d9bc4cf1e3f4ad14ce2abe6991e43c34e1c5f",
+              "linea": 9
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "MAIN_CANVAS",
+            "pestana": null,
+            "etiqueta": "الاصناف",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "MAIN_MENU_fmb.xml",
+                  "sha256": "e94ca9a0e72b65ebfe626fd95b0d9bc4cf1e3f4ad14ce2abe6991e43c34e1c5f",
+                  "linea": 10
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "BLOCK7.ITEM12",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "CALL_FORM('D:\\dp_project\\categories_form.fmx');",
+                  "lineas": 1,
+                  "linea_inicio_archivo": 10,
+                  "hallazgos": [
+                    {
+                      "categoria": "navegacion",
+                      "simbolo": "CALL_FORM",
+                      "acceso": null,
+                      "argumentos": [
+                        "D:\\dp_project\\categories_form.fmx"
+                      ],
+                      "propiedad": null,
+                      "valor": "CATEGORIES_FORM",
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": "medio"
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "ITEM13",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "MAIN_MENU_fmb.xml",
+              "sha256": "e94ca9a0e72b65ebfe626fd95b0d9bc4cf1e3f4ad14ce2abe6991e43c34e1c5f",
+              "linea": 12
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "MAIN_CANVAS",
+            "pestana": null,
+            "etiqueta": "شاشة الموظفين",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "MAIN_MENU_fmb.xml",
+                  "sha256": "e94ca9a0e72b65ebfe626fd95b0d9bc4cf1e3f4ad14ce2abe6991e43c34e1c5f",
+                  "linea": 13
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "BLOCK7.ITEM13",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "CALL_FORM('D:\\dp_project\\employees_form.fmx');",
+                  "lineas": 1,
+                  "linea_inicio_archivo": 13,
+                  "hallazgos": [
+                    {
+                      "categoria": "navegacion",
+                      "simbolo": "CALL_FORM",
+                      "acceso": null,
+                      "argumentos": [
+                        "D:\\dp_project\\employees_form.fmx"
+                      ],
+                      "propiedad": null,
+                      "valor": "EMPLOYEES_FORM",
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": "medio"
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "ITEM14",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "MAIN_MENU_fmb.xml",
+              "sha256": "e94ca9a0e72b65ebfe626fd95b0d9bc4cf1e3f4ad14ce2abe6991e43c34e1c5f",
+              "linea": 15
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "MAIN_CANVAS",
+            "pestana": null,
+            "etiqueta": "المنتجات",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "MAIN_MENU_fmb.xml",
+                  "sha256": "e94ca9a0e72b65ebfe626fd95b0d9bc4cf1e3f4ad14ce2abe6991e43c34e1c5f",
+                  "linea": 16
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "BLOCK7.ITEM14",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "CALL_FORM('D:\\dp_project\\product_form.fmx');",
+                  "lineas": 1,
+                  "linea_inicio_archivo": 16,
+                  "hallazgos": [
+                    {
+                      "categoria": "navegacion",
+                      "simbolo": "CALL_FORM",
+                      "acceso": null,
+                      "argumentos": [
+                        "D:\\dp_project\\product_form.fmx"
+                      ],
+                      "propiedad": null,
+                      "valor": "PRODUCT_FORM",
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": "medio"
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "ITEM16",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "MAIN_MENU_fmb.xml",
+              "sha256": "e94ca9a0e72b65ebfe626fd95b0d9bc4cf1e3f4ad14ce2abe6991e43c34e1c5f",
+              "linea": 18
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "MAIN_CANVAS",
+            "pestana": null,
+            "etiqueta": "خروج",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "MAIN_MENU_fmb.xml",
+                  "sha256": "e94ca9a0e72b65ebfe626fd95b0d9bc4cf1e3f4ad14ce2abe6991e43c34e1c5f",
+                  "linea": 19
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "BLOCK7.ITEM16",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "EXIT_FORM(ASK_COMMIT);",
+                  "lineas": 1,
+                  "linea_inicio_archivo": 19,
+                  "hallazgos": [
+                    {
+                      "categoria": "navegacion",
+                      "simbolo": "EXIT_FORM",
+                      "acceso": null,
+                      "argumentos": [
+                        null
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "PUSH_BUTTON17",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "MAIN_MENU_fmb.xml",
+              "sha256": "e94ca9a0e72b65ebfe626fd95b0d9bc4cf1e3f4ad14ce2abe6991e43c34e1c5f",
+              "linea": 21
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "MAIN_CANVAS",
+            "pestana": null,
+            "etiqueta": "الاوردرات",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "MAIN_MENU_fmb.xml",
+                  "sha256": "e94ca9a0e72b65ebfe626fd95b0d9bc4cf1e3f4ad14ce2abe6991e43c34e1c5f",
+                  "linea": 22
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "BLOCK7.PUSH_BUTTON17",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "\nCALL_FORM('D:\\dp_project\\ORDERS.fmx');",
+                  "lineas": 2,
+                  "linea_inicio_archivo": 22,
+                  "hallazgos": [
+                    {
+                      "categoria": "navegacion",
+                      "simbolo": "CALL_FORM",
+                      "acceso": null,
+                      "argumentos": [
+                        "D:\\dp_project\\ORDERS.fmx"
+                      ],
+                      "propiedad": null,
+                      "valor": "ORDERS",
+                      "linea": 2,
+                      "columna": 1,
+                      "riesgo": "medio"
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          }
+        ],
+        "triggers": []
+      }
+    ],
+    "relaciones": [],
+    "lovs": [],
+    "grupos_registros": [],
+    "triggers": [
+      {
+        "nombre": "WHEN-NEW-FORM-INSTANCE",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "MAIN_MENU_fmb.xml",
+          "sha256": "e94ca9a0e72b65ebfe626fd95b0d9bc4cf1e3f4ad14ce2abe6991e43c34e1c5f",
+          "linea": 32
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "nivel": "formulario",
+        "ambito": "MAIN_MENU",
+        "ejecucion": "override",
+        "codigo": {
+          "texto": "EXECUTE_QUERY;",
+          "lineas": 1,
+          "linea_inicio_archivo": 32,
+          "hallazgos": [
+            {
+              "categoria": "consulta",
+              "simbolo": "EXECUTE_QUERY",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 1,
+              "columna": 1,
+              "riesgo": null
+            }
+          ]
+        },
+        "hereda_de": null
+      }
+    ],
+    "unidades_programa": [],
+    "alertas": [],
+    "atributos_visuales": [],
+    "timers": [],
+    "objetos_reporte": []
+  }
+}

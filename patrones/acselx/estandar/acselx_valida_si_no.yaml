@@ -1,0 +1,27 @@
+id: acselx_valida_si_no
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: Unidad de Acsel/x que valida que un ítem sea S o N con la rutina de mensajes
+aplica_a:
+  unidades:
+  - procedimiento
+firma:
+- 'PROCEDURE {i1} IS
+
+  BEGIN
+
+  IF NVL ( {b1:bind} , {s1:cadena} ) NOT IN ( {s2:cadena} , {s3:cadena} ) THEN
+
+  MESSAGE ( {i2} . {i3} ( {s4:cadena} , {n1:numero} , {s5:cadena} , {s6:cadena} , {s7:cadena} ) ) ;
+
+  RAISE FORM_TRIGGER_FAILURE ;
+
+  END IF ;
+
+  END ;
+
+  '
+destinos:
+  react: Validación de dominio S/N en el DTO
+  apex: Validación de dominio S/N

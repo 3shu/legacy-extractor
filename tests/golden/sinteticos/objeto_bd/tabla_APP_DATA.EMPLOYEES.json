@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "EMPLOYEES",
+    "origen": {
+      "fuente": "bd",
+      "archivo": "APP_DATA.lxbd.json",
+      "sha256": "b2b2bf88f99142ee834918cb1ace342a28103b03082205fb37e8c55f286440a3",
+      "linea": null
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "objeto_bd:tabla:APP_DATA.EMPLOYEES",
+    "fuentes_usadas": [
+      "bd"
+    ],
+    "version_herramienta_oracle": "23.26.4.0.0",
+    "riesgos": [],
+    "tipo": "objeto_bd",
+    "esquema": "APP_DATA",
+    "tipo_objeto": "tabla",
+    "estado": "VALID",
+    "codigo": null,
+    "columnas": [
+      {
+        "nombre": "EMPLOYEE_ID",
+        "tipo_dato": "NUMBER",
+        "longitud": null,
+        "precision": null,
+        "escala": null,
+        "nulo": false,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "NAME",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 100,
+        "precision": null,
+        "escala": null,
+        "nulo": false,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "PHONE",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 15,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "ROLE",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 60,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "SALARY",
+        "tipo_dato": "NUMBER",
+        "longitud": null,
+        "precision": 10,
+        "escala": 2,
+        "nulo": true,
+        "valor_defecto": null
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "SYS_C008928",
+        "tipo": "pk",
+        "columnas": [
+          "EMPLOYEE_ID"
+        ],
+        "tabla_referenciada": null,
+        "columnas_referenciadas": [],
+        "condicion": null,
+        "regla_borrado": null
+      }
+    ],
+    "tabla_trigger": null,
+    "propiedades": {},
+    "dependencias": []
+  }
+}

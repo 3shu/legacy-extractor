@@ -1,0 +1,338 @@
+id: relacion_limpiar_todos
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: Unidad CLEAR_ALL_MASTER_DETAILS generada por Forms (dos variantes de versión)
+aplica_a:
+  unidades:
+  - procedimiento
+firma:
+- 'PROCEDURE {i1} IS
+
+  {i2} VARCHAR2 ( {n1:numero} ) ;
+
+  {i3} VARCHAR2 ( {n2:numero} ) ;
+
+  {i4} VARCHAR2 ( {n3:numero} ) ;
+
+  {i5} VARCHAR2 ( {n4:numero} ) ;
+
+  {i6} VARCHAR2 ( {n5:numero} ) ;
+
+  {i7} VARCHAR2 ( {n6:numero} ) ;
+
+  {i8} VARCHAR2 ( {n7:numero} ) ;
+
+  {i9} VARCHAR2 ( {n8:numero} ) ;
+
+  FUNCTION {i10} ( {i11} VARCHAR2 ) RETURN VARCHAR2 IS
+
+  {i12} VARCHAR2 ( {n9:numero} ) ;
+
+  {i13} VARCHAR2 ( {n10:numero} ) ;
+
+  {i14} VARCHAR2 ( {n11:numero} ) ;
+
+  BEGIN
+
+  {i15} := {i16} ;
+
+  {i17} := {i18} ( {i19} , {i20} ) ;
+
+  WHILE {i21} IS
+
+  NOT NULL LOOP
+
+  {i22} := {i23} ( {i24} , {i25} ) ;
+
+  IF ( {i26} ( {i27} , {i28} ) = {s1:cadena} ) THEN
+
+  RETURN {i29} ;
+
+  ELSE
+
+  {i30} := {i31} ( {i32} ) ;
+
+  IF {i33} IS
+
+  NOT NULL THEN
+
+  RETURN {i34} ;
+
+  ELSE
+
+  {i35} := {i36} ( {i37} , {i38} ) ;
+
+  END IF ;
+
+  END IF ;
+
+  END LOOP
+
+  ;
+
+  RETURN NULL ;
+
+  END {i39} ;
+
+  BEGIN
+
+  {i40} := {b1:bind} ;
+
+  {i41} := {b2:bind} ;
+
+  {i42} := {b3:bind} ;
+
+  {i43} := {b4:bind} ;
+
+  {i44} := {b5:bind} ;
+
+  IF {i45} NOT IN ( {s2:cadena} , {s3:cadena} ) THEN
+
+  IF {i46} = {i47} THEN
+
+  IF {i48} = {s4:cadena} THEN
+
+  {i49} := {i50} ( {i51} ) ;
+
+  IF {i52} IS
+
+  NOT NULL THEN
+
+  GO_BLOCK ( {i53} ) ;
+
+  {i54} ;
+
+  CLEAR_BLOCK ( {i55} ) ;
+
+  IF NOT ( {b6:bind} = {s5:cadena} OR {b7:bind} = {s6:cadena} ) THEN
+
+  RAISE FORM_TRIGGER_FAILURE ;
+
+  END IF ;
+
+  END IF ;
+
+  END IF ;
+
+  END IF ;
+
+  END IF ;
+
+  {i56} := {i57} ( {i58} , {i59} ) ;
+
+  WHILE {i60} IS
+
+  NOT NULL LOOP
+
+  {i61} := {i62} ( {i63} , {i64} ) ;
+
+  IF {i65} ( {i66} , {i67} ) <> {s7:cadena} THEN
+
+  GO_BLOCK ( {i68} ) ;
+
+  {i69} ;
+
+  CLEAR_BLOCK ( {i70} ) ;
+
+  IF {b8:bind} <> {s8:cadena} THEN
+
+  RAISE FORM_TRIGGER_FAILURE ;
+
+  END IF ;
+
+  END IF ;
+
+  {i71} := {i72} ( {i73} , {i74} ) ;
+
+  END LOOP
+
+  ;
+
+  IF {b9:bind} <> {i75} THEN
+
+  GO_ITEM ( {i76} ) ;
+
+  {i77} ;
+
+  END IF ;
+
+  EXCEPTION WHEN FORM_TRIGGER_FAILURE THEN
+
+  IF {b10:bind} <> {i78} THEN
+
+  GO_ITEM ( {i79} ) ;
+
+  END IF ;
+
+  RAISE ;
+
+  END {i80} ;
+
+  '
+- 'PROCEDURE {i1} IS
+
+  {i2} VARCHAR2 ( {n1:numero} ) ;
+
+  {i3} VARCHAR2 ( {n2:numero} ) ;
+
+  {i4} VARCHAR2 ( {n3:numero} ) ;
+
+  {i5} VARCHAR2 ( {n4:numero} ) ;
+
+  {i6} VARCHAR2 ( {n5:numero} ) ;
+
+  {i7} VARCHAR2 ( {n6:numero} ) ;
+
+  {i8} VARCHAR2 ( {n7:numero} ) ;
+
+  {i9} VARCHAR2 ( {n8:numero} ) ;
+
+  FUNCTION {i10} ( {i11} VARCHAR2 ) RETURN VARCHAR2 IS
+
+  {i12} VARCHAR2 ( {n9:numero} ) ;
+
+  {i13} VARCHAR2 ( {n10:numero} ) ;
+
+  {i14} VARCHAR2 ( {n11:numero} ) ;
+
+  BEGIN
+
+  {i15} := {i16} ;
+
+  {i17} := {i18} ( {i19} , {i20} ) ;
+
+  WHILE {i21} IS
+
+  NOT NULL LOOP
+
+  {i22} := {i23} ( {i24} , {i25} ) ;
+
+  IF ( {i26} ( {i27} , {i28} ) IN ( {s1:cadena} , {s2:cadena} ) ) THEN
+
+  RETURN {i29} ;
+
+  ELSE
+
+  {i30} := {i31} ( {i32} ) ;
+
+  IF {i33} IS
+
+  NOT NULL THEN
+
+  RETURN {i34} ;
+
+  ELSE
+
+  {i35} := {i36} ( {i37} , {i38} ) ;
+
+  END IF ;
+
+  END IF ;
+
+  END LOOP
+
+  ;
+
+  RETURN NULL ;
+
+  END {i39} ;
+
+  BEGIN
+
+  {i40} := {b1:bind} ;
+
+  {i41} := {b2:bind} ;
+
+  {i42} := {b3:bind} ;
+
+  {i43} := {b4:bind} ;
+
+  {i44} := {b5:bind} ;
+
+  IF {i45} NOT IN ( {s3:cadena} , {s4:cadena} ) THEN
+
+  IF {i46} = {i47} THEN
+
+  IF {i48} = {s5:cadena} THEN
+
+  {i49} := {i50} ( {i51} ) ;
+
+  IF {i52} IS
+
+  NOT NULL THEN
+
+  GO_BLOCK ( {i53} ) ;
+
+  {i54} ;
+
+  CLEAR_BLOCK ( {i55} ) ;
+
+  IF NOT ( {b6:bind} = {s6:cadena} OR {b7:bind} = {s7:cadena} ) THEN
+
+  RAISE FORM_TRIGGER_FAILURE ;
+
+  END IF ;
+
+  END IF ;
+
+  END IF ;
+
+  END IF ;
+
+  END IF ;
+
+  {i56} := {i57} ( {i58} , {i59} ) ;
+
+  WHILE {i60} IS
+
+  NOT NULL LOOP
+
+  {i61} := {i62} ( {i63} , {i64} ) ;
+
+  IF {i65} ( {i66} , {i67} ) <> {s8:cadena} THEN
+
+  GO_BLOCK ( {i68} ) ;
+
+  {i69} ;
+
+  CLEAR_BLOCK ( {i70} ) ;
+
+  IF {b8:bind} <> {s9:cadena} THEN
+
+  RAISE FORM_TRIGGER_FAILURE ;
+
+  END IF ;
+
+  END IF ;
+
+  {i71} := {i72} ( {i73} , {i74} ) ;
+
+  END LOOP
+
+  ;
+
+  IF {b9:bind} <> {i75} THEN
+
+  GO_ITEM ( {i76} ) ;
+
+  {i77} ;
+
+  END IF ;
+
+  EXCEPTION WHEN FORM_TRIGGER_FAILURE THEN
+
+  IF {b10:bind} <> {i78} THEN
+
+  GO_ITEM ( {i79} ) ;
+
+  END IF ;
+
+  RAISE ;
+
+  END {i80} ;
+
+  '
+destinos:
+  react: Parte del maestro-detalle estándar
+  apex: Parte del maestro-detalle estándar

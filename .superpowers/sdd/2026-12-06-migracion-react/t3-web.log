@@ -1,0 +1,44 @@
+
+added 330 packages in 5s
+npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn allow-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+
+> lx-referencia-web@0.1.0 build
+> tsc -b && vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 2546 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                             1.14 kB │ gzip:   0.55 kB
+dist/assets/index-CDvDnvgd.css             72.34 kB │ gzip:  12.65 kB
+dist/assets/nueva-Uv2bdcMz.js               0.16 kB │ gzip:   0.15 kB
+dist/assets/chevron-right-C42bE1Pi.js       0.16 kB │ gzip:   0.16 kB
+dist/assets/_orderId-BJuHSXAQ.js            0.23 kB │ gzip:   0.18 kB
+dist/assets/file-plus-corner-BZ3Pugi-.js    0.41 kB │ gzip:   0.28 kB
+dist/assets/route-B_UEVmyz.js               8.99 kB │ gzip:   3.33 kB
+dist/assets/order-detail-BshgQKiU.js       21.28 kB │ gzip:   6.57 kB
+dist/assets/common-Rv-Ivb_f.js             40.14 kB │ gzip:  13.64 kB
+dist/assets/dist-01pIkT8Y.js               49.81 kB │ gzip:  14.67 kB
+dist/assets/ordenes-CEioMDVV.js            95.75 kB │ gzip:  27.42 kB
+dist/assets/button-C6wX7ODd.js            106.95 kB │ gzip:  36.74 kB
+dist/assets/dropdown-menu-CnVmu4Sr.js     119.54 kB │ gzip:  38.34 kB
+dist/assets/index-CbVGppB2.js             327.96 kB │ gzip: 100.46 kB
+
+✓ built in 156ms
+
+> lx-referencia-web@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /Users/3shumac/Documents/apps/oracle/legacy-extractor/react/referencia/web
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  16:01:03
+   Duration  79ms (transform 16ms, setup 0ms, import 21ms, tests 1ms, environment 0ms)
+

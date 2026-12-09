@@ -1,0 +1,271 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "SINT_LIB",
+    "origen": {
+      "fuente": "pld",
+      "archivo": "SINT_LIB.pld",
+      "sha256": "11318aef36aba6698a4676bb70bec8cb1322f6bf8b9763dd39946aa6383062b9",
+      "linea": 1
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "libreria:SINT_LIB",
+    "fuentes_usadas": [
+      "pld"
+    ],
+    "version_herramienta_oracle": null,
+    "riesgos": [
+      {
+        "tipo": "alto_riesgo",
+        "nivel": "alto",
+        "descripcion": "Funciones sin equivalente directo en una aplicación web (archivos, host, OLE, timers...)",
+        "evidencias": [
+          "ABRIR (línea 7): HOST"
+        ]
+      },
+      {
+        "tipo": "estado_paquete",
+        "nivel": "alto",
+        "descripcion": "Variables de paquete: guardan estado por sesión; con un pool de conexiones ese estado se comparte o se pierde entre peticiones",
+        "evidencias": [
+          "PKG_ESTADO (línea 3): G_USUARIO",
+          "PKG_ESTADO (línea 3): V_TEXTO",
+          "PKG_ESTADO (línea 4): V_Q"
+        ]
+      },
+      {
+        "tipo": "sesion",
+        "nivel": "alto",
+        "descripcion": "Depende de la sesión de BD (USER, SYS_CONTEXT, LOGON...): con un pool de conexiones la sesión es la del pool; pasar el usuario autenticado de forma explícita",
+        "evidencias": [
+          "PKG_ESTADO (línea 40): USER"
+        ]
+      }
+    ],
+    "tipo": "libreria",
+    "unidades_programa": [
+      {
+        "nombre": "ABRIR",
+        "origen": {
+          "fuente": "pld",
+          "archivo": "SINT_LIB.pld",
+          "sha256": "11318aef36aba6698a4676bb70bec8cb1322f6bf8b9763dd39946aa6383062b9",
+          "linea": 4
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "procedimiento",
+        "codigo": {
+          "texto": "PROCEDURE abrir(p_form VARCHAR2) IS\nBEGIN\n  -- SINTÉTICO\n  :GLOBAL.origen := :SYSTEM.CURRENT_FORM;\n  call_form(p_form);\n  pkg_util.doble(1);\n  host('ls');\nEND;",
+          "lineas": 8,
+          "linea_inicio_archivo": 4,
+          "hallazgos": [
+            {
+              "categoria": "variable_global",
+              "simbolo": ":GLOBAL.ORIGEN",
+              "acceso": "escritura",
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 4,
+              "columna": 3,
+              "riesgo": null
+            },
+            {
+              "categoria": "variable_system",
+              "simbolo": ":SYSTEM.CURRENT_FORM",
+              "acceso": "lectura",
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 4,
+              "columna": 21,
+              "riesgo": null
+            },
+            {
+              "categoria": "navegacion",
+              "simbolo": "CALL_FORM",
+              "acceso": null,
+              "argumentos": [
+                null
+              ],
+              "propiedad": null,
+              "valor": null,
+              "linea": 5,
+              "columna": 3,
+              "riesgo": "medio"
+            },
+            {
+              "categoria": "llamada",
+              "simbolo": "PKG_UTIL.DOBLE",
+              "acceso": null,
+              "argumentos": [
+                "1"
+              ],
+              "propiedad": null,
+              "valor": null,
+              "linea": 6,
+              "columna": 3,
+              "riesgo": null
+            },
+            {
+              "categoria": "alto_riesgo",
+              "simbolo": "HOST",
+              "acceso": null,
+              "argumentos": [
+                "ls"
+              ],
+              "propiedad": null,
+              "valor": null,
+              "linea": 7,
+              "columna": 3,
+              "riesgo": "alto"
+            }
+          ]
+        },
+        "hereda_de": null
+      },
+      {
+        "nombre": "PKG_ESTADO",
+        "origen": {
+          "fuente": "pld",
+          "archivo": "SINT_LIB.pld",
+          "sha256": "11318aef36aba6698a4676bb70bec8cb1322f6bf8b9763dd39946aa6383062b9",
+          "linea": 14
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "paquete_especificacion",
+        "codigo": {
+          "texto": "PACKAGE pkg_estado IS\n  -- SINTÉTICO\n  g_usuario VARCHAR2(30);\n  FUNCTION nivel(p NUMBER) RETURN VARCHAR2;\n  PROCEDURE reiniciar;\nEND pkg_estado;",
+          "lineas": 6,
+          "linea_inicio_archivo": 14,
+          "hallazgos": [
+            {
+              "categoria": "estado_paquete",
+              "simbolo": "G_USUARIO",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 3,
+              "columna": 3,
+              "riesgo": "alto"
+            }
+          ]
+        },
+        "hereda_de": null
+      },
+      {
+        "nombre": "PKG_ESTADO",
+        "origen": {
+          "fuente": "pld",
+          "archivo": "SINT_LIB.pld",
+          "sha256": "11318aef36aba6698a4676bb70bec8cb1322f6bf8b9763dd39946aa6383062b9",
+          "linea": 22
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "paquete_cuerpo",
+        "codigo": {
+          "texto": "PACKAGE BODY pkg_estado IS\n  -- SINTÉTICO\n  v_texto VARCHAR2(100) := 'END; PROCEDURE falso IS BEGIN NULL; END;';\n  v_q VARCHAR2(100) := q'[END; BEGIN]';\n\n  FUNCTION interna(x NUMBER) RETURN NUMBER;\n\n\nFUNCTION interna(x NUMBER) RETURN NUMBER IS\nBEGIN\n  RETURN CASE WHEN x > 0 THEN x ELSE -x END;\nEND interna;\n  FUNCTION nivel(p NUMBER) RETURN VARCHAR2 IS\n    v NUMBER;\n  BEGIN\n    v := interna(p);\n    CASE\n      WHEN v > 10 THEN RETURN 'ALTO';\n      ELSE NULL;\n    END CASE;\n    IF v > 5 THEN\n      RETURN 'MEDIO';\n    END IF;\n    FOR i IN 1..3 LOOP\n      v := v + i;\n    END LOOP;\n    BEGIN\n      SELECT nombre INTO g_usuario FROM usuarios WHERE id = p;\n    EXCEPTION\n      WHEN OTHERS THEN NULL; /* END; en comentario */\n    END;\n    RETURN 'BAJO';\n  END nivel;\n  PROCEDURE reiniciar IS\n  BEGIN\n    g_usuario := NULL;\n    COMMIT;\n  END;\nBEGIN\n  g_usuario := USER;\nEND pkg_estado;",
+          "lineas": 41,
+          "linea_inicio_archivo": 22,
+          "hallazgos": [
+            {
+              "categoria": "estado_paquete",
+              "simbolo": "V_TEXTO",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 3,
+              "columna": 3,
+              "riesgo": "alto"
+            },
+            {
+              "categoria": "estado_paquete",
+              "simbolo": "V_Q",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 4,
+              "columna": 3,
+              "riesgo": "alto"
+            },
+            {
+              "categoria": "llamada",
+              "simbolo": "INTERNA",
+              "acceso": null,
+              "argumentos": [
+                null
+              ],
+              "propiedad": null,
+              "valor": null,
+              "linea": 16,
+              "columna": 10,
+              "riesgo": null
+            },
+            {
+              "categoria": "consulta",
+              "simbolo": "SELECT",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": "USUARIOS",
+              "linea": 28,
+              "columna": 7,
+              "riesgo": null
+            },
+            {
+              "categoria": "control_errores",
+              "simbolo": "WHEN OTHERS",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 30,
+              "columna": 7,
+              "riesgo": null
+            },
+            {
+              "categoria": "transaccion",
+              "simbolo": "COMMIT",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 37,
+              "columna": 5,
+              "riesgo": null
+            },
+            {
+              "categoria": "sesion_bd",
+              "simbolo": "USER",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 40,
+              "columna": 16,
+              "riesgo": "alto"
+            }
+          ]
+        },
+        "hereda_de": null
+      }
+    ],
+    "librerias_adjuntas": [
+      "LIBA"
+    ],
+    "adjuntada_por": [
+      "libreria:SINT_LIB2"
+    ]
+  }
+}

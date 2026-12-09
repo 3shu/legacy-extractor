@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "SINT_LIB2",
+    "origen": {
+      "fuente": "pld",
+      "archivo": "SINT_LIB2.pld",
+      "sha256": "924245b89d988850a0c8d56d62466768510b6f4518e6801a64cda6966646b0b2",
+      "linea": 1
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "libreria:SINT_LIB2",
+    "fuentes_usadas": [
+      "pld"
+    ],
+    "version_herramienta_oracle": null,
+    "riesgos": [],
+    "tipo": "libreria",
+    "unidades_programa": [
+      {
+        "nombre": "SUMA",
+        "origen": {
+          "fuente": "pld",
+          "archivo": "SINT_LIB2.pld",
+          "sha256": "924245b89d988850a0c8d56d62466768510b6f4518e6801a64cda6966646b0b2",
+          "linea": 5
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "funcion",
+        "codigo": {
+          "texto": "FUNCTION suma(a NUMBER, b NUMBER) RETURN NUMBER IS\nBEGIN\n  -- SINTÉTICO: dos librerías adjuntas (una con ruta) y una función suelta\n  RETURN a + b;\nEND;",
+          "lineas": 5,
+          "linea_inicio_archivo": 5,
+          "hallazgos": []
+        },
+        "hereda_de": null
+      }
+    ],
+    "librerias_adjuntas": [
+      "SINT_LIB",
+      "LIBA"
+    ],
+    "adjuntada_por": []
+  }
+}

@@ -1,0 +1,13 @@
+{% macro rango(e) %}{{ e.minimo }} – {{ e.esperado }} – {{ e.maximo }}{% endmacro %}
+# Resumen por módulo
+
+Esfuerzo en horas: mínimo – esperado – máximo. El detalle de cada módulo está en `informes/<MÓDULO>/`.
+
+> {{ c.aviso_estimacion }}
+
+| Módulo | Artefactos | Puntos | Líneas PL/SQL | Riesgos alto/medio | Preguntas | Horas | Días-persona |
+|---|---:|---:|---:|---|---:|---|---|
+{% for m in c.modulos %}
+| {{ m.modulo }} | {{ m.artefactos }} | {{ m.puntos }} | {{ m.lineas_codigo }} | {{ m.riesgos.alto }}/{{ m.riesgos.medio }} | {{ m.preguntas_abiertas }} | {{ rango(m.estimacion.total_horas) }} | {{ rango(m.estimacion.total_dias_persona) }} |
+{% endfor %}
+| **Total** |  |  |  |  |  | **{{ rango(c.total.total_horas) }}** | **{{ rango(c.total.total_dias_persona) }}** |

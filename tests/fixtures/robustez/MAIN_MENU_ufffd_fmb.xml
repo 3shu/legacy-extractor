@@ -1,0 +1,35 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Module version="122010400" xmlns="http://xmlns.oracle.com/Forms">
+   <FormModule Name="MAIN_MENU" DirtyInfo="true" Title="MODULE2" ConsoleWindow="WINDOW1" MenuModule="DEFAULT&amp;SMARTBAR">
+      <Coordinate CharacterCellWidth="9" RealUnit="Point" DefaultFontScaling="true" CharacterCellHeight="16" CoordinateSystem="Real"/>
+      <Block Name="BLOCK7" DirtyInfo="true" ScrollbarWidth="18" ScrollbarLength="158">
+         <Item Name="PUSH_BUTTON11" Width="172" ItemType="Push Button" BackColor="white" XPosition="37" FontName="ae_AlMateen" YPosition="94" FontSize="1200" FontStyle="Plain" DirtyInfo="true" FontWeight="Bold" Label="���� �������" FontSpacing="Normal" ForegroundColor="black" CanvasName="MAIN_CANVAS" Height="19">
+            <Trigger Name="WHEN-BUTTON-PRESSED" DirtyInfo="true" TriggerText="CALL_FORM('D:\dp_project\customers_form.fmx');"/>
+         </Item>
+         <Item Name="ITEM12" Width="172" ItemType="Push Button" BackColor="white" XPosition="31" FontName="ae_AlMateen" YPosition="207" FontSize="1200" FontStyle="Plain" DirtyInfo="true" FontWeight="Bold" Label="�������" FontSpacing="Normal" ForegroundColor="black" CanvasName="MAIN_CANVAS" Height="19">
+            <Trigger Name="WHEN-BUTTON-PRESSED" DirtyInfo="true" TriggerText="CALL_FORM('D:\dp_project\categories_form.fmx');"/>
+         </Item>
+         <Item Name="ITEM13" Width="172" ItemType="Push Button" BackColor="white" XPosition="34" FontName="ae_AlMateen" YPosition="147" FontSize="1200" FontStyle="Plain" DirtyInfo="true" FontWeight="Bold" Label="���� ��������" FontSpacing="Normal" ForegroundColor="black" CanvasName="MAIN_CANVAS" Height="19">
+            <Trigger Name="WHEN-BUTTON-PRESSED" DirtyInfo="true" TriggerText="CALL_FORM('D:\dp_project\employees_form.fmx');"/>
+         </Item>
+         <Item Name="ITEM14" Width="172" ItemType="Push Button" BackColor="white" XPosition="481" FontName="ae_AlMateen" YPosition="133" FontSize="1200" FontStyle="Plain" DirtyInfo="true" FontWeight="Bold" Label="��������" FontSpacing="Normal" ForegroundColor="black" CanvasName="MAIN_CANVAS" Height="19">
+            <Trigger Name="WHEN-BUTTON-PRESSED" DirtyInfo="true" TriggerText="CALL_FORM('D:\dp_project\product_form.fmx');"/>
+         </Item>
+         <Item Name="ITEM16" Width="172" ItemType="Push Button" BackColor="white" XPosition="485" FontName="ae_AlMateen" YPosition="234" FontSize="1200" FontStyle="Plain" DirtyInfo="true" FontWeight="Bold" Label="����" FontSpacing="Normal" ForegroundColor="black" CanvasName="MAIN_CANVAS" Height="19">
+            <Trigger Name="WHEN-BUTTON-PRESSED" DirtyInfo="true" TriggerText="EXIT_FORM(ASK_COMMIT);"/>
+         </Item>
+         <Item Name="PUSH_BUTTON17" Width="206" ItemType="Push Button" BackColor="white" XPosition="241" FontName="ae_AlMateen" YPosition="169" FontSize="1200" FontStyle="Plain" DirtyInfo="true" FontWeight="Bold" Label="���������" FontSpacing="Normal" ForegroundColor="black" CanvasName="MAIN_CANVAS" Height="37">
+            <Trigger Name="WHEN-BUTTON-PRESSED" DirtyInfo="true" TriggerText="&amp;#10;CALL_FORM('D:\dp_project\ORDERS.fmx');"/>
+         </Item>
+      </Block>
+      <Canvas Name="MAIN_CANVAS" DirtyInfo="true" Width="720" WindowName="WINDOW1" Height="378" ViewportHeight="378" ViewportWidth="720">
+         <Graphics Name="TEXT4" Width="268" EdgeBackColor="white" FillPattern="none" EdgePattern="none" XPosition="260" YPosition="35" Bevel="None" HorizontalJustification="Start" GraphicsFontWeight="Bold" GraphicsFontSpacing="Normal" GraphicsType="Text" ScrollbarWidth="18" Height="34" GraphicsFontName="ae_AlMateen" GraphicsFontSize="2400" GraphicsFontStyle="3" GraphicsText="CAfE SYSTEM CAFE" DirtyInfo="true" GraphicsFontColor="black" GraphicsFontColorCode="0" HorizontalMargin="9" VerticalMargin="16" HorizontalObjectOffset="18" StartPromptOffset="9">
+            <CompoundText Name="CMPTXT5">
+               <TextSegment Name="TEXTSTR6" FontName="ae_AlMateen" FontSize="2400" FontStyle="Underline" DirtyInfo="true" FontWeight="Bold" FontSpacing="Normal" ForegroundColor="black" Text="CAfE SYSTEM CAFE"/>
+            </CompoundText>
+         </Graphics>
+      </Canvas>
+      <Trigger Name="WHEN-NEW-FORM-INSTANCE" DirtyInfo="true" TriggerText="EXECUTE_QUERY;"/>
+      <Window Name="WINDOW1" Width="720" Height="378"/>
+   </FormModule>
+</Module>

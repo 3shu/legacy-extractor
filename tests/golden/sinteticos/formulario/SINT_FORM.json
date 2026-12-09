@@ -1,0 +1,869 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "SINT_FORM",
+    "origen": {
+      "fuente": "xml_oficial",
+      "archivo": "SINT_FORM_fmb.xml",
+      "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+      "linea": 3
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "formulario:SINT_FORM",
+    "fuentes_usadas": [
+      "xml_oficial"
+    ],
+    "version_herramienta_oracle": "12.2.1.4.0",
+    "riesgos": [
+      {
+        "tipo": "transaccion_multibloque",
+        "nivel": "medio",
+        "descripcion": "El COMMIT de Forms guarda todos los bloques en una sola transacción: la aplicación nueva debe guardar estos bloques juntos en una sola transacción, no por separado",
+        "evidencias": [
+          "bloque SINIESTROS",
+          "bloque PAGOS"
+        ]
+      },
+      {
+        "tipo": "alto_riesgo",
+        "nivel": "alto",
+        "descripcion": "Funciones sin equivalente directo en una aplicación web (archivos, host, OLE, timers...)",
+        "evidencias": [
+          "WHEN-NEW-FORM-INSTANCE (línea 6): CREATE_TIMER"
+        ]
+      },
+      {
+        "tipo": "sql_dinamico",
+        "nivel": "medio",
+        "descripcion": "SQL dinámico: dependencias ocultas y riesgo de inyección",
+        "evidencias": [
+          "WHEN-NEW-FORM-INSTANCE (línea 7): EXECUTE IMMEDIATE"
+        ]
+      },
+      {
+        "tipo": "estado_paquete",
+        "nivel": "alto",
+        "descripcion": "Variables de paquete: guardan estado por sesión; con un pool de conexiones ese estado se comparte o se pierde entre peticiones",
+        "evidencias": [
+          "PKG_UTIL (línea 2): G_CONTADOR"
+        ]
+      }
+    ],
+    "tipo": "formulario",
+    "titulo": "Siniestros",
+    "modulo_menu": "SINT_MENU",
+    "parametros": [
+      {
+        "nombre": "P_SINIESTRO",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SINT_FORM_fmb.xml",
+          "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+          "linea": 28
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo_dato": "Number",
+        "longitud": null,
+        "valor_inicial": "0"
+      },
+      {
+        "nombre": "P_MODO",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SINT_FORM_fmb.xml",
+          "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+          "linea": 29
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo_dato": "Char",
+        "longitud": null,
+        "valor_inicial": null
+      }
+    ],
+    "librerias_adjuntas": [
+      "LIBPRUEBA"
+    ],
+    "grupos_objetos": [
+      "OG_COMUN"
+    ],
+    "propiedades": {
+      "version_modulo": "122010400"
+    },
+    "ventanas": [
+      {
+        "nombre": "WIN_PRINCIPAL",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SINT_FORM_fmb.xml",
+          "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+          "linea": 43
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "titulo": "Siniestros",
+        "tipo": "document",
+        "modal": false
+      },
+      {
+        "nombre": "WIN_DIALOGO",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SINT_FORM_fmb.xml",
+          "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+          "linea": 44
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "titulo": "Detalle",
+        "tipo": "dialog",
+        "modal": true
+      }
+    ],
+    "canvas": [
+      {
+        "nombre": "CV_TABS",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SINT_FORM_fmb.xml",
+          "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+          "linea": 23
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "pestanas",
+        "ventana": "WIN_PRINCIPAL",
+        "pestanas": [
+          "TP_GENERAL",
+          "TP_DETALLE"
+        ],
+        "items": [
+          "SINIESTROS.ID",
+          "SINIESTROS.ESTADO",
+          "SINIESTROS.URGENTE",
+          "SINIESTROS.TOTAL",
+          "SINIESTROS.CONTEO"
+        ]
+      },
+      {
+        "nombre": "CV_APILADO",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SINT_FORM_fmb.xml",
+          "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+          "linea": 27
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "apilado",
+        "ventana": "WIN_DIALOGO",
+        "pestanas": [],
+        "items": [
+          "SINIESTROS.FECHA",
+          "PAGOS.MONTO"
+        ]
+      }
+    ],
+    "bloques": [
+      {
+        "nombre": "SINIESTROS",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SINT_FORM_fmb.xml",
+          "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+          "linea": 8
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "es_control": false,
+        "fuente_datos": {
+          "tipo": "from_query",
+          "nombre": null,
+          "texto": "SELECT s.id, s.estado FROM siniestros s WHERE s.ramo = 'AUTOS'"
+        },
+        "dml_target": null,
+        "where_defecto": "estado <> 'X'",
+        "order_by_defecto": "id DESC",
+        "permite_consulta": true,
+        "permite_insercion": false,
+        "permite_actualizacion": true,
+        "permite_borrado": true,
+        "registros_visibles": 10,
+        "columnas_fuente": [],
+        "modo_bloqueo": "Delayed",
+        "propiedades": {},
+        "items": [
+          {
+            "nombre": "ID",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "SINT_FORM_fmb.xml",
+              "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+              "linea": 9
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "ID",
+            "es_base_datos": true,
+            "tipo_dato": "Number",
+            "longitud": 30,
+            "obligatorio": true,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CV_TABS",
+            "pestana": "TP_GENERAL",
+            "etiqueta": "Id",
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "ESTADO",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "SINT_FORM_fmb.xml",
+              "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+              "linea": 10
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "radio",
+            "columna": "ESTADO",
+            "es_base_datos": true,
+            "tipo_dato": "Char",
+            "longitud": 30,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [
+              {
+                "etiqueta": "Abierto",
+                "valor": "A"
+              },
+              {
+                "etiqueta": "Cerrado",
+                "valor": "C"
+              }
+            ],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CV_TABS",
+            "pestana": "TP_GENERAL",
+            "etiqueta": null,
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "URGENTE",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "SINT_FORM_fmb.xml",
+              "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+              "linea": 14
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "checkbox",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": "Char",
+            "longitud": 30,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CV_TABS",
+            "pestana": "TP_DETALLE",
+            "etiqueta": "Urgente",
+            "propiedades": {
+              "CheckedValue": "S",
+              "UncheckedValue": "N"
+            },
+            "triggers": []
+          },
+          {
+            "nombre": "TOTAL",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "SINT_FORM_fmb.xml",
+              "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+              "linea": 15
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "display",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": "Number",
+            "longitud": 30,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": {
+              "modo": "formula",
+              "expresion": "NVL(:SINIESTROS.ID,0) * 2",
+              "funcion_resumen": null,
+              "bloque_resumido": null,
+              "item_resumido": null
+            },
+            "canvas": "CV_TABS",
+            "pestana": "TP_DETALLE",
+            "etiqueta": null,
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "CONTEO",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "SINT_FORM_fmb.xml",
+              "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+              "linea": 16
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "display",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": "Number",
+            "longitud": 30,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": {
+              "modo": "resumen",
+              "expresion": null,
+              "funcion_resumen": "Count",
+              "bloque_resumido": "SINIESTROS",
+              "item_resumido": "ID"
+            },
+            "canvas": "CV_TABS",
+            "pestana": "TP_DETALLE",
+            "etiqueta": null,
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "FECHA",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "SINT_FORM_fmb.xml",
+              "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+              "linea": 17
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": "Date",
+            "longitud": 30,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": "DD/MM/YYYY",
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CV_APILADO",
+            "pestana": null,
+            "etiqueta": null,
+            "propiedades": {},
+            "triggers": []
+          }
+        ],
+        "triggers": [
+          {
+            "nombre": "POST-QUERY",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "SINT_FORM_fmb.xml",
+              "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+              "linea": 18
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "nivel": "bloque",
+            "ambito": "SINIESTROS",
+            "ejecucion": "after",
+            "codigo": {
+              "texto": "SELECT COUNT(*) INTO :SINIESTROS.CONTEO FROM pagos WHERE siniestro_id = :SINIESTROS.ID;",
+              "lineas": 1,
+              "linea_inicio_archivo": 18,
+              "hallazgos": [
+                {
+                  "categoria": "consulta",
+                  "simbolo": "SELECT",
+                  "acceso": null,
+                  "argumentos": [],
+                  "propiedad": null,
+                  "valor": "PAGOS",
+                  "linea": 1,
+                  "columna": 1,
+                  "riesgo": null
+                },
+                {
+                  "categoria": "referencia_item",
+                  "simbolo": ":SINIESTROS.CONTEO",
+                  "acceso": "escritura",
+                  "argumentos": [],
+                  "propiedad": null,
+                  "valor": null,
+                  "linea": 1,
+                  "columna": 22,
+                  "riesgo": null
+                },
+                {
+                  "categoria": "referencia_item",
+                  "simbolo": ":SINIESTROS.ID",
+                  "acceso": "lectura",
+                  "argumentos": [],
+                  "propiedad": null,
+                  "valor": null,
+                  "linea": 1,
+                  "columna": 73,
+                  "riesgo": null
+                }
+              ]
+            },
+            "hereda_de": null
+          }
+        ]
+      },
+      {
+        "nombre": "PAGOS",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SINT_FORM_fmb.xml",
+          "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+          "linea": 20
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "es_control": false,
+        "fuente_datos": {
+          "tipo": "procedimiento",
+          "nombre": "PKG_PAGOS.CONSULTA",
+          "texto": null
+        },
+        "dml_target": "PAGOS",
+        "where_defecto": null,
+        "order_by_defecto": null,
+        "permite_consulta": true,
+        "permite_insercion": true,
+        "permite_actualizacion": true,
+        "permite_borrado": true,
+        "registros_visibles": 1,
+        "columnas_fuente": [],
+        "modo_bloqueo": "Automatic",
+        "propiedades": {},
+        "items": [
+          {
+            "nombre": "MONTO",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "SINT_FORM_fmb.xml",
+              "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+              "linea": 21
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "MONTO",
+            "es_base_datos": true,
+            "tipo_dato": "Number",
+            "longitud": 30,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CV_APILADO",
+            "pestana": null,
+            "etiqueta": null,
+            "propiedades": {},
+            "triggers": []
+          }
+        ],
+        "triggers": []
+      }
+    ],
+    "relaciones": [],
+    "lovs": [],
+    "grupos_registros": [
+      {
+        "nombre": "RG_RAMOS",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SINT_FORM_fmb.xml",
+          "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+          "linea": 33
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "estatico",
+        "consulta": null,
+        "columnas": [
+          {
+            "nombre": "CODIGO",
+            "tipo_dato": "Character",
+            "valores": [
+              "AUT",
+              "VID"
+            ]
+          }
+        ]
+      }
+    ],
+    "triggers": [
+      {
+        "nombre": "WHEN-NEW-FORM-INSTANCE",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SINT_FORM_fmb.xml",
+          "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+          "linea": 40
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "nivel": "formulario",
+        "ambito": "SINT_FORM",
+        "ejecucion": "override",
+        "codigo": {
+          "texto": "DECLARE\n  v_tab VARCHAR2(10) := CHR(9);\nBEGIN\n  :GLOBAL.ORIGEN := NAME_IN('PARAMETER.P_MODO');\n  SET_ITEM_PROPERTY('SINIESTROS.ID', ENABLED, PROPERTY_FALSE);\n  CREATE_TIMER('T_REFRESCO', 60000, REPEAT);\n  EXECUTE IMMEDIATE 'BEGIN pkg_x.ini; END;';\nEND;",
+          "lineas": 8,
+          "linea_inicio_archivo": 40,
+          "hallazgos": [
+            {
+              "categoria": "variable_global",
+              "simbolo": ":GLOBAL.ORIGEN",
+              "acceso": "escritura",
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 4,
+              "columna": 3,
+              "riesgo": null
+            },
+            {
+              "categoria": "variable_global",
+              "simbolo": "NAME_IN",
+              "acceso": null,
+              "argumentos": [
+                "PARAMETER.P_MODO"
+              ],
+              "propiedad": null,
+              "valor": null,
+              "linea": 4,
+              "columna": 21,
+              "riesgo": "medio"
+            },
+            {
+              "categoria": "parametro",
+              "simbolo": ":PARAMETER.P_MODO",
+              "acceso": "lectura",
+              "argumentos": [],
+              "propiedad": null,
+              "valor": "NAME_IN",
+              "linea": 4,
+              "columna": 21,
+              "riesgo": null
+            },
+            {
+              "categoria": "interfaz_dinamica",
+              "simbolo": "SET_ITEM_PROPERTY",
+              "acceso": null,
+              "argumentos": [
+                "SINIESTROS.ID",
+                null,
+                null
+              ],
+              "propiedad": "ENABLED",
+              "valor": "PROPERTY_FALSE",
+              "linea": 5,
+              "columna": 3,
+              "riesgo": null
+            },
+            {
+              "categoria": "alto_riesgo",
+              "simbolo": "CREATE_TIMER",
+              "acceso": null,
+              "argumentos": [
+                "T_REFRESCO",
+                "60000",
+                null
+              ],
+              "propiedad": null,
+              "valor": null,
+              "linea": 6,
+              "columna": 3,
+              "riesgo": "alto"
+            },
+            {
+              "categoria": "sql_dinamico",
+              "simbolo": "EXECUTE IMMEDIATE",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": "BEGIN pkg_x.ini; END;",
+              "linea": 7,
+              "columna": 3,
+              "riesgo": "medio"
+            }
+          ]
+        },
+        "hereda_de": null
+      },
+      {
+        "nombre": "ON-ERROR",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SINT_FORM_fmb.xml",
+          "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+          "linea": 41
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "nivel": "formulario",
+        "ambito": "SINT_FORM",
+        "ejecucion": "before",
+        "codigo": {
+          "texto": "IF ERROR_CODE = 40350 THEN\n  NULL;\nELSE\n  MESSAGE(ERROR_TEXT);\nEND IF;",
+          "lineas": 5,
+          "linea_inicio_archivo": 41,
+          "hallazgos": [
+            {
+              "categoria": "control_errores",
+              "simbolo": "ERROR_CODE",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 1,
+              "columna": 4,
+              "riesgo": null
+            },
+            {
+              "categoria": "mensaje",
+              "simbolo": "MESSAGE",
+              "acceso": null,
+              "argumentos": [
+                null
+              ],
+              "propiedad": null,
+              "valor": null,
+              "linea": 4,
+              "columna": 3,
+              "riesgo": null
+            },
+            {
+              "categoria": "control_errores",
+              "simbolo": "ERROR_TEXT",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 4,
+              "columna": 11,
+              "riesgo": null
+            }
+          ]
+        },
+        "hereda_de": null
+      }
+    ],
+    "unidades_programa": [
+      {
+        "nombre": "PKG_UTIL",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SINT_FORM_fmb.xml",
+          "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+          "linea": 30
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "paquete_especificacion",
+        "codigo": {
+          "texto": "PACKAGE pkg_util IS\n  g_contador NUMBER := 0;\n  FUNCTION formatea(p VARCHAR2) RETURN VARCHAR2;\nEND;",
+          "lineas": 4,
+          "linea_inicio_archivo": 30,
+          "hallazgos": [
+            {
+              "categoria": "estado_paquete",
+              "simbolo": "G_CONTADOR",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 2,
+              "columna": 3,
+              "riesgo": "alto"
+            }
+          ]
+        },
+        "hereda_de": null
+      },
+      {
+        "nombre": "PKG_UTIL",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SINT_FORM_fmb.xml",
+          "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+          "linea": 31
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "paquete_cuerpo",
+        "codigo": {
+          "texto": "PACKAGE BODY pkg_util IS\n  FUNCTION formatea(p VARCHAR2) RETURN VARCHAR2 IS\n  BEGIN\n    RETURN q'[it's & ok]' || p;\n  END;\nEND;",
+          "lineas": 6,
+          "linea_inicio_archivo": 31,
+          "hallazgos": []
+        },
+        "hereda_de": null
+      },
+      {
+        "nombre": "CALCULA",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SINT_FORM_fmb.xml",
+          "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+          "linea": 32
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "funcion",
+        "codigo": {
+          "texto": "FUNCTION Calcula RETURN NUMBER IS\nBEGIN\n  RETURN 1;\nEND;",
+          "lineas": 4,
+          "linea_inicio_archivo": 32,
+          "hallazgos": []
+        },
+        "hereda_de": null
+      }
+    ],
+    "alertas": [
+      {
+        "nombre": "AL_CONFIRMA",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SINT_FORM_fmb.xml",
+          "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+          "linea": 5
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "titulo": "Confirmar",
+        "mensaje": "¿Anular el siniestro?",
+        "estilo": "Caution",
+        "botones": [
+          "Sí",
+          "No"
+        ]
+      },
+      {
+        "nombre": "AL_DEFECTO",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SINT_FORM_fmb.xml",
+          "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+          "linea": 6
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "titulo": null,
+        "mensaje": null,
+        "estilo": "Stop",
+        "botones": [
+          "OK",
+          "Cancel"
+        ]
+      }
+    ],
+    "atributos_visuales": [
+      {
+        "nombre": "VA_ERROR",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SINT_FORM_fmb.xml",
+          "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+          "linea": 42
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "propiedades": {
+          "BackColor": "red"
+        }
+      }
+    ],
+    "timers": [],
+    "objetos_reporte": [
+      {
+        "nombre": "RP_SINIESTROS",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "SINT_FORM_fmb.xml",
+          "sha256": "bdb23975702d49b5c398bd35c9988d786e8116d00f97b2c26806397a82da309e",
+          "linea": 39
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "archivo": "SINIESTROS_RPT",
+        "bloque_datos": "SINIESTROS"
+      }
+    ]
+  }
+}

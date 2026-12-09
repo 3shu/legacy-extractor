@@ -1,0 +1,718 @@
+page 5 (
+    name: Ordenes
+    alias: ORDENES
+    title: Ordenes
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: [
+                #DEFAULT#
+                t-ButtonRegion--noPadding
+                t-ButtonRegion--noUI
+            ]
+        }
+    )
+
+    region order-items (
+        name: Order Items
+        type: interactiveGrid
+        source {
+            location: localDatabase
+            tableName: ORDER_ITEMS
+        }
+        layout {
+            sequence: 30
+            slot: body
+        }
+        appearance {
+            template: @/interactive-report
+            templateOptions: #DEFAULT#
+        }
+        masterDetail {
+            masterRegion: @orders
+        }
+        edit {
+            enabled: true
+            allowedOperations: [
+                add
+                update
+                delete
+            ]
+        }
+        pagination {
+            type: page
+        }
+        toolbar {
+            controls: [
+                searchCol
+                searchField
+                actionsMenu
+                resetButton
+            ]
+        }
+        download {
+            formats: [
+                csv
+                html
+                excel
+                pdf
+            ]
+        }
+        advanced {
+            savedReportMappingIdentifier: 4675736781198366
+        }
+
+        savedReport primary (
+            visibility: primary
+            view {
+                default: grid
+                rowsPerPage: 10
+            }
+            singleRowView {
+                displayedColumns: true
+            }
+
+            displayColumn (
+                column: @APEX$ROW_ACTION
+                layout {
+                    sequence: 0
+                }
+            )
+
+            displayColumn (
+                column: @ITEM_ID
+                layout {
+                    sequence: 1
+                }
+            )
+
+            displayColumn (
+                column: @ORDER_ID_FK
+                layout {
+                    sequence: 2
+                }
+            )
+
+            displayColumn (
+                column: @PRODUCT_ID_FK
+                layout {
+                    sequence: 3
+                }
+            )
+
+            displayColumn (
+                column: @QUANTITY
+                layout {
+                    sequence: 4
+                }
+            )
+
+            displayColumn (
+                column: @UNIT_PRICE
+                layout {
+                    sequence: 5
+                }
+            )
+
+            displayColumn (
+                column: @TOTAL_PRICE
+                layout {
+                    sequence: 6
+                }
+            )
+
+        )
+
+        column APEX$ROW_ACTION (
+            type: actionsMenu
+            layout {
+                sequence: 20
+            }
+        )
+
+        column APEX$ROW_SELECTOR (
+            type: rowSelector
+            layout {
+                sequence: 10
+            }
+        )
+
+        column ITEM_ID (
+            type: hidden
+            heading {
+                heading: Item ID
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                databaseColumn: ITEM_ID
+                dataType: number
+                primaryKey: true
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column ORDER_ID_FK (
+            type: hidden
+            heading {
+                heading: Order Id Fk
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                databaseColumn: ORDER_ID_FK
+                dataType: number
+            }
+            masterDetail {
+                masterColumn: @ORDER_ID
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column PRODUCT_ID_FK (
+            type: numberField
+            heading {
+                heading: Product Id Fk
+                alignment: end
+            }
+            layout {
+                sequence: 50
+                columnAlignment: end
+            }
+            source {
+                databaseColumn: PRODUCT_ID_FK
+                dataType: number
+            }
+            columnFilter {
+                lovType: none
+            }
+        )
+
+        column QUANTITY (
+            type: numberField
+            heading {
+                heading: Quantity
+                alignment: end
+            }
+            layout {
+                sequence: 60
+                columnAlignment: end
+            }
+            validation {
+                valueRequired: true
+            }
+            source {
+                databaseColumn: QUANTITY
+                dataType: number
+            }
+            columnFilter {
+                lovType: none
+            }
+        )
+
+        column TOTAL_PRICE (
+            type: numberField
+            heading {
+                heading: Total Price
+                alignment: end
+            }
+            layout {
+                sequence: 80
+                columnAlignment: end
+            }
+            source {
+                databaseColumn: TOTAL_PRICE
+                dataType: number
+            }
+            columnFilter {
+                lovType: none
+            }
+        )
+
+        column UNIT_PRICE (
+            type: numberField
+            heading {
+                heading: Unit Price
+                alignment: end
+            }
+            layout {
+                sequence: 70
+                columnAlignment: end
+            }
+            source {
+                databaseColumn: UNIT_PRICE
+                dataType: number
+            }
+            columnFilter {
+                lovType: none
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+    )
+
+    region orders (
+        name: Orders
+        type: interactiveGrid
+        source {
+            location: localDatabase
+            tableName: ORDERS
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @/interactive-report
+            templateOptions: #DEFAULT#
+        }
+        edit {
+            enabled: true
+            allowedOperations: [
+                add
+                update
+                delete
+            ]
+        }
+        pagination {
+            type: page
+        }
+        toolbar {
+            controls: [
+                searchCol
+                searchField
+                actionsMenu
+                resetButton
+            ]
+        }
+        download {
+            formats: [
+                csv
+                html
+                excel
+                pdf
+            ]
+        }
+        advanced {
+            savedReportMappingIdentifier: 4661488601198275
+        }
+
+        savedReport primary (
+            visibility: primary
+            view {
+                default: grid
+                rowsPerPage: 10
+            }
+            singleRowView {
+                displayedColumns: true
+            }
+
+            displayColumn (
+                column: @APEX$ROW_ACTION
+                layout {
+                    sequence: 0
+                }
+            )
+
+            displayColumn (
+                column: @ORDER_ID
+                layout {
+                    sequence: 1
+                }
+            )
+
+            displayColumn (
+                column: @ORDER_DATA
+                layout {
+                    sequence: 2
+                }
+            )
+
+            displayColumn (
+                column: @CUSTOMER_ID
+                layout {
+                    sequence: 3
+                }
+            )
+
+            displayColumn (
+                column: @EMPLOYEE_ID
+                layout {
+                    sequence: 4
+                }
+            )
+
+            displayColumn (
+                column: @TOTAL_AMOUNT
+                layout {
+                    sequence: 5
+                }
+            )
+
+            displayColumn (
+                column: @TABLE_NUMBER
+                layout {
+                    sequence: 6
+                }
+            )
+
+            displayColumn (
+                column: @ORDER_TYPE
+                layout {
+                    sequence: 7
+                }
+            )
+
+            displayColumn (
+                column: @DISCOUNT
+                layout {
+                    sequence: 8
+                }
+            )
+
+            displayColumn (
+                column: @FINAL_AMOUNT
+                layout {
+                    sequence: 9
+                }
+            )
+
+            displayColumn (
+                column: @STATUES
+                layout {
+                    sequence: 10
+                }
+            )
+
+            displayColumn (
+                column: @CANCEL_REASON
+                layout {
+                    sequence: 11
+                }
+            )
+
+        )
+
+        column APEX$ROW_ACTION (
+            type: actionsMenu
+            layout {
+                sequence: 20
+            }
+        )
+
+        column APEX$ROW_SELECTOR (
+            type: rowSelector
+            layout {
+                sequence: 10
+            }
+        )
+
+        column CANCEL_REASON (
+            type: textField
+            heading {
+                heading: Cancel Reason
+            }
+            layout {
+                sequence: 130
+            }
+            validation {
+                maxLength: 200
+            }
+            source {
+                databaseColumn: CANCEL_REASON
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+            }
+        )
+
+        column CUSTOMER_ID (
+            type: numberField
+            heading {
+                heading: Customer
+                alignment: end
+            }
+            layout {
+                sequence: 50
+                columnAlignment: end
+            }
+            source {
+                databaseColumn: CUSTOMER_ID
+                dataType: number
+            }
+            columnFilter {
+                lovType: none
+            }
+        )
+
+        column DISCOUNT (
+            type: numberField
+            heading {
+                heading: Discount
+                alignment: end
+            }
+            layout {
+                sequence: 100
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G999G999G999G990D0
+            }
+            source {
+                databaseColumn: DISCOUNT
+                dataType: number
+            }
+            columnFilter {
+                lovType: none
+            }
+        )
+
+        column EMPLOYEE_ID (
+            type: numberField
+            heading {
+                heading: Employee
+                alignment: end
+            }
+            layout {
+                sequence: 60
+                columnAlignment: end
+            }
+            source {
+                databaseColumn: EMPLOYEE_ID
+                dataType: number
+            }
+            columnFilter {
+                lovType: none
+            }
+        )
+
+        column FINAL_AMOUNT (
+            type: numberField
+            heading {
+                heading: Final Amount
+                alignment: end
+            }
+            layout {
+                sequence: 110
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G999G999G999G990D0
+            }
+            source {
+                databaseColumn: FINAL_AMOUNT
+                dataType: number
+            }
+            columnFilter {
+                lovType: none
+            }
+        )
+
+        column ORDER_DATA (
+            type: datePicker
+            heading {
+                heading: Order Data
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                databaseColumn: ORDER_DATA
+                dataType: date
+            }
+        )
+
+        column ORDER_ID (
+            type: hidden
+            heading {
+                heading: Order ID
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                databaseColumn: ORDER_ID
+                dataType: number
+                primaryKey: true
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column ORDER_TYPE (
+            type: textField
+            heading {
+                heading: Order Type
+            }
+            layout {
+                sequence: 90
+            }
+            validation {
+                maxLength: 50
+            }
+            source {
+                databaseColumn: ORDER_TYPE
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+            }
+        )
+
+        column STATUES (
+            type: textField
+            heading {
+                heading: Statues
+            }
+            layout {
+                sequence: 120
+            }
+            validation {
+                maxLength: 50
+            }
+            source {
+                databaseColumn: STATUES
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+            }
+        )
+
+        column TABLE_NUMBER (
+            type: numberField
+            heading {
+                heading: Table Number
+                alignment: end
+            }
+            layout {
+                sequence: 80
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G999G999G999G990
+            }
+            source {
+                databaseColumn: TABLE_NUMBER
+                dataType: number
+            }
+            columnFilter {
+                lovType: none
+            }
+        )
+
+        column TOTAL_AMOUNT (
+            type: numberField
+            heading {
+                heading: Total Amount
+                alignment: end
+            }
+            layout {
+                sequence: 70
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G999G999G999G990
+            }
+            source {
+                databaseColumn: TOTAL_AMOUNT
+                dataType: number
+            }
+            columnFilter {
+                lovType: none
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+    )
+
+    button save (
+        buttonName: SAVE
+        label: Save
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: edit
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    process order-items-save-interactive-grid-data (
+        name: ORDER_ITEMS - Save Interactive Grid Data
+        type: interactiveGridAutoRowProcessing
+        editableRegion: @order-items
+        execution {
+            sequence: 20
+        }
+        advanced {
+            executionMappingIdentifier: 4684404539198372
+        }
+        serverSideCondition {
+            whenButtonPressed: @save
+        }
+    )
+
+    process orders-save-interactive-grid-data (
+        name: ORDERS - Save Interactive Grid Data
+        type: interactiveGridAutoRowProcessing
+        editableRegion: @orders
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 4675272624198284
+        }
+        serverSideCondition {
+            whenButtonPressed: @save
+        }
+    )
+
+)
+

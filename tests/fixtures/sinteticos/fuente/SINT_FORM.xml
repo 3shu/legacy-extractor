@@ -1,0 +1,49 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<!-- SINTÉTICO: fuente escrita a mano; frmxml2f -> .fmb -> frmf2xml (Forms 12.2.1.4) produce ../SINT_FORM_fmb.xml -->
+<Module version="122010400" xmlns="http://xmlns.oracle.com/Forms">
+   <FormModule Name="SINT_FORM" Title="Siniestros" MenuModule="SINT_MENU">
+      <Alert Name="AL_CONFIRMA" Title="Confirmar" AlertMessage="¿Anular el siniestro?" AlertStyle="Caution" Button1Label="Sí" Button2Label="No"/>
+      <Alert Name="AL_DEFECTO"/>
+      <AttachedLibrary Name="LIBPRUEBA" LibraryLocation="LIBPRUEBA"/>
+      <Block Name="SINIESTROS" QueryDataSourceType="FROM clause query" QueryDataSourceName="SELECT s.id, s.estado FROM siniestros s WHERE s.ramo = 'AUTOS'" InsertAllowed="false" WhereClause="estado &lt;&gt; 'X'" OrderByClause="id DESC" LockMode="Delayed" RecordsDisplayCount="10">
+         <Item Name="ID" ItemType="Text Item" DataType="Number" ColumnName="ID" Required="true" CanvasName="CV_TABS" TabPageName="TP_GENERAL" Prompt="Id"/>
+         <Item Name="ESTADO" ItemType="Radio Group" ColumnName="ESTADO" CanvasName="CV_TABS" TabPageName="TP_GENERAL">
+            <RadioButton Name="RB_ABIERTO" Label="Abierto" RadioButtonValue="A"/>
+            <RadioButton Name="RB_CERRADO" Label="Cerrado" RadioButtonValue="C"/>
+         </Item>
+         <Item Name="URGENTE" ItemType="Check Box" DatabaseItem="false" CheckedValue="S" UncheckedValue="N" CanvasName="CV_TABS" TabPageName="TP_DETALLE" Label="Urgente"/>
+         <Item Name="TOTAL" ItemType="Display Item" DataType="Number" DatabaseItem="false" CalculateMode="Formula" Formula="NVL(:SINIESTROS.ID,0) * 2" CanvasName="CV_TABS" TabPageName="TP_DETALLE"/>
+         <Item Name="CONTEO" ItemType="Display Item" DataType="Number" DatabaseItem="false" CalculateMode="Summary" SummaryFunction="Count" SummaryBlockName="SINIESTROS" SummaryItemName="ID" CanvasName="CV_TABS" TabPageName="TP_DETALLE"/>
+         <Item Name="FECHA" ItemType="Text Item" DataType="Date" DatabaseItem="false" FormatMask="DD/MM/YYYY" CanvasName="CV_APILADO"/>
+         <Trigger Name="POST-QUERY" ExecuteHierarchy="After" TriggerText="SELECT COUNT(*) INTO :SINIESTROS.CONTEO FROM pagos WHERE siniestro_id = :SINIESTROS.ID;"/>
+      </Block>
+      <Block Name="PAGOS" QueryDataSourceType="Procedure" QueryDataSourceName="PKG_PAGOS.CONSULTA" DMLDataName="PAGOS">
+         <Item Name="MONTO" ItemType="Text Item" DataType="Number" ColumnName="MONTO" CanvasName="CV_APILADO"/>
+      </Block>
+      <Canvas Name="CV_TABS" CanvasType="Tab" WindowName="WIN_PRINCIPAL">
+         <TabPage Name="TP_GENERAL" Label="General"/>
+         <TabPage Name="TP_DETALLE" Label="Detalle"/>
+      </Canvas>
+      <Canvas Name="CV_APILADO" CanvasType="Stacked" WindowName="WIN_DIALOGO"/>
+      <ModuleParameter Name="P_SINIESTRO" ParameterDataType="Number" ParameterInitializeValue="0"/>
+      <ModuleParameter Name="P_MODO"/>
+      <ObjectGroup Name="OG_COMUN">
+         <ObjectGroupChild Name="PAGOS" Type="Block"/>
+      </ObjectGroup>
+      <ProgramUnit Name="PKG_UTIL" ProgramUnitType="Package Spec" ProgramUnitText="PACKAGE pkg_util IS&amp;#10;  g_contador NUMBER := 0;&amp;#10;  FUNCTION formatea(p VARCHAR2) RETURN VARCHAR2;&amp;#10;END;"/>
+      <ProgramUnit Name="PKG_UTIL" ProgramUnitType="Package Body" ProgramUnitText="PACKAGE BODY pkg_util IS&amp;#10;  FUNCTION formatea(p VARCHAR2) RETURN VARCHAR2 IS&amp;#10;  BEGIN&amp;#10;    RETURN q'[it's &amp; ok]' || p;&amp;#10;  END;&amp;#10;END;"/>
+      <ProgramUnit Name="CALCULA" ProgramUnitType="Function" ProgramUnitText="FUNCTION Calcula RETURN NUMBER IS&amp;#10;BEGIN&amp;#10;  RETURN 1;&amp;#10;END;"/>
+      <RecordGroup Name="RG_RAMOS" RecordGroupType="Static">
+         <RecordGroupColumn Name="CODIGO" ColumnDataType="Character" MaximumLength="10">
+            <RecordGroupColumnRow Index="1" Value="AUT"/>
+            <RecordGroupColumnRow Index="2" Value="VID"/>
+         </RecordGroupColumn>
+      </RecordGroup>
+      <Report Name="RP_SINIESTROS" Filename="SINIESTROS_RPT" DataSourceBlock="SINIESTROS"/>
+      <Trigger Name="WHEN-NEW-FORM-INSTANCE" TriggerText="DECLARE&amp;#10;  v_tab VARCHAR2(10) := CHR(9);&amp;#10;BEGIN&amp;#10;  :GLOBAL.ORIGEN := NAME_IN('PARAMETER.P_MODO');&amp;#10;  SET_ITEM_PROPERTY('SINIESTROS.ID', ENABLED, PROPERTY_FALSE);&amp;#10;  CREATE_TIMER('T_REFRESCO', 60000, REPEAT);&amp;#10;  EXECUTE IMMEDIATE 'BEGIN pkg_x.ini; END;';&amp;#10;END;"/>
+      <Trigger Name="ON-ERROR" ExecuteHierarchy="Before" TriggerText="IF ERROR_CODE = 40350 THEN&amp;#10;  NULL;&amp;#10;ELSE&amp;#10;  MESSAGE(ERROR_TEXT);&amp;#10;END IF;"/>
+      <VisualAttribute Name="VA_ERROR" BackColor="red"/>
+      <Window Name="WIN_PRINCIPAL" Title="Siniestros"/>
+      <Window Name="WIN_DIALOGO" Title="Detalle" WindowStyle="Dialog" Modal="true"/>
+   </FormModule>
+</Module>

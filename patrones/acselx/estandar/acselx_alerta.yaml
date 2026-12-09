@@ -1,0 +1,23 @@
+id: acselx_alerta
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: Función estándar de Acsel/x que muestra una alerta con el texto recibido y devuelve el botón pulsado
+aplica_a:
+  unidades:
+  - funcion
+firma:
+- 'FUNCTION {i1} ( {i2} VARCHAR2 ) RETURN NUMBER IS
+
+  BEGIN
+
+  SET_ALERT_PROPERTY ( {s1:cadena} , {i3} , {i4} ) ;
+
+  RETURN ( SHOW_ALERT ( {s2:cadena} ) ) ;
+
+  END ;
+
+  '
+destinos:
+  react: Diálogo de confirmación estándar
+  apex: Diálogo de confirmación (apex.message.confirm)

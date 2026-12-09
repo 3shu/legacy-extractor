@@ -1,0 +1,79 @@
+id: acselx_salir
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: 'KEY-EXIT de Acsel/x: limpia el registro nuevo, confirma con la rutina estándar o sale'
+aplica_a:
+  triggers:
+  - KEY-EXIT
+firma:
+- 'IF {b1:bind} = {s1:cadena} THEN
+
+  IF {b2:bind} IN ( {s2:cadena} , {s3:cadena} ) AND {b3:bind} LIKE {s4:cadena} THEN
+
+  CLEAR_RECORD ;
+
+  END IF ;
+
+  IF {b4:bind} = {s5:cadena} THEN
+
+  {i1} ( {s6:cadena} ) ;
+
+  ELSE
+
+  EXIT_FORM ( {i2} ) ;
+
+  END IF ;
+
+  ELSE
+
+  EXIT_FORM ( {i3} ) ;
+
+  END IF ;
+
+  '
+- 'IF {b1:bind} = {s1:cadena} THEN
+
+  IF {b2:bind} IN ( {s2:cadena} , {s3:cadena} ) AND {b3:bind} LIKE {s4:cadena} THEN
+
+  CLEAR_RECORD ;
+
+  END IF ;
+
+  IF {b4:bind} = {s5:cadena} THEN
+
+  {i1} ( {s6:cadena} ) ;
+
+  ELSE
+
+  EXIT_FORM ( {i2} ) ;
+
+  END IF ;
+
+  END IF ;
+
+  '
+- 'IF {b1:bind} = {s1:cadena} OR {b2:bind} = {s2:cadena} THEN
+
+  IF {b3:bind} IN ( {s3:cadena} , {s4:cadena} ) AND {b4:bind} LIKE {s5:cadena} THEN
+
+  CLEAR_RECORD ;
+
+  END IF ;
+
+  IF {b5:bind} = {s6:cadena} THEN
+
+  {i1} ( {s7:cadena} ) ;
+
+  ELSE
+
+  EXIT_FORM ( {i2} ) ;
+
+  END IF ;
+
+  END IF ;
+
+  '
+destinos:
+  react: Cerrar pantalla con confirmación de cambios pendientes
+  apex: Botón cerrar con aviso de cambios sin guardar

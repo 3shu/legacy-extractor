@@ -1,0 +1,30 @@
+# Complejidad de migración
+
+Índice **relativo** para comparar y ordenar artefactos y módulos de este sistema. **No son horas ni días.**
+Pesos y umbrales en `data/complejidad.yaml` del paquete (se ajustan sin tocar código).
+
+Fórmula: `puntos(artefacto) = Σ peso[medida] × valor[medida]`; `puntos(módulo) = Σ puntos de sus artefactos`.
+
+| Medida | Peso |
+|---|---:|
+{% for k, v in config.pesos.items() %}
+| {{ k }} | {{ v }} |
+{% endfor %}
+
+Niveles (puntos mínimos): {% for k, v in config.niveles.items() %}{{ k }} ≥ {{ v }}{{ "; " if not loop.last }}{% endfor %}.
+
+## Por módulo
+
+| Módulo | Artefactos | Puntos | Nivel |
+|---|---:|---:|---|
+{% for m in modulos %}
+| {{ m.nombre }} | {{ m.artefactos }} | {{ m.puntos }} | {{ m.nivel }} |
+{% endfor %}
+
+## Por artefacto
+
+| Artefacto | Tipo | Módulo | Puntos | Nivel | Medidas |
+|---|---|---|---:|---|---|
+{% for a in artefactos %}
+| [{{ a.nombre | celda }}]({{ a.doc | replace("docs/", "", 1) }}) | {{ a.tipo }} | {{ a.modulo }} | {{ a.complejidad.puntos }} | {{ a.complejidad.nivel }} | {% for k, v in a.complejidad.medidas.items() %}{{ k }}={{ v }}{{ ", " if not loop.last }}{% endfor %} |
+{% endfor %}

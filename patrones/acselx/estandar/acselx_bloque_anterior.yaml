@@ -1,0 +1,66 @@
+id: acselx_bloque_anterior
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: 'KEY-PRVBLK de Acsel/x: vuelve al bloque anterior o confirma, y reconsulta'
+aplica_a:
+  triggers:
+  - KEY-PRVBLK
+firma:
+- 'IF {b1:bind} = {s1:cadena} THEN
+
+  CLEAR_RECORD ;
+
+  END IF ;
+
+  IF {b2:bind} = {s2:cadena} THEN
+
+  PREVIOUS_BLOCK ;
+
+  ELSE
+
+  IF {b3:bind} = {s3:cadena} THEN
+
+  {i1} ( {s4:cadena} ) ;
+
+  ELSE
+
+  PREVIOUS_BLOCK ;
+
+  END IF ;
+
+  END IF ;
+
+  EXECUTE_QUERY ;
+
+  '
+- 'IF {b1:bind} = {s1:cadena} THEN
+
+  CLEAR_RECORD ;
+
+  END IF ;
+
+  IF {b2:bind} = {s2:cadena} THEN
+
+  PREVIOUS_BLOCK ;
+
+  ELSE
+
+  IF {b3:bind} = {s3:cadena} THEN
+
+  {i1} ( {s4:cadena} ) ;
+
+  ELSE
+
+  PREVIOUS_BLOCK ;
+
+  END IF ;
+
+  END IF ;
+
+  {i2} ;
+
+  '
+destinos:
+  react: Volver a la sección anterior (cerrar modal) y refrescar el listado
+  apex: Volver a la región anterior y refrescar

@@ -1,0 +1,39 @@
+.................F...................................................... [ 61%]
+..............................................                           [100%]
+=================================== FAILURES ===================================
+______________________ test_bd_viva_coincide_con_fixtures ______________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10c4863f0>
+
+    def test_bd_viva_coincide_con_fixtures(monkeypatch):
+        """Con la BD de docker/ levantada: la instantánea en vivo es idéntica byte a byte a los fixtures."""
+        oracledb = pytest.importorskip("oracledb")
+        monkeypatch.chdir(Path(__file__).parents[1])  # .env de la raíz del proyecto
+        try:
+            usuario, clave, dsn = credenciales()
+            con = oracledb.connect(user=usuario, password=clave, dsn=dsn)
+        except (RuntimeError, oracledb.Error) as e:
+            pytest.skip(f"BD de pruebas no disponible (docker/compose.yaml): {e}")
+        oracledb.defaults.fetch_decimals = True
+        with con:
+            for f in sorted(BD.glob("*.lxbd.json")):
+                datos = instantanea(con, f.name.split(".")[0])
+                # Los nombres SYS_Cnnn los genera Oracle al crear la BD: cambian cada vez que se recrea el contenedor.
+                sys_c = lambda t: re.sub(r"SYS_C\d+", "SYS_C#", t)  # noqa: E731
+>               assert sys_c(serializar(datos)) == sys_c(f.read_text(encoding="utf-8")), f.name
+E               AssertionError: APP_DATA.lxbd.json
+E               assert '{\n "columna...": "DBA"\n}\n' == '{\n "columna...": "DBA"\n}\n'
+E                 
+E                 Skipping 14342 identical leading characters in diff, use -v to show
+E                 -  "name": "PKG_ORDERS",
+E                 +  "name": "MOD_CATEGORIES_FORM_CATEGORIES_FORM_PKG",
+E                      "referenced_link_name": null,
+E                 -    "referenced_name": "ORDERS",
+E                 ?                          ^ -...
+E                 
+E                 ...Full output truncated, use '-vv' to show
+
+tests/test_bd.py:112: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_bd.py::test_bd_viva_coincide_con_fixtures - AssertionError:...
+1 failed, 117 passed in 10.35s

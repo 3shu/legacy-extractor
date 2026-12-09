@@ -1,0 +1,12 @@
+id: procedimiento_vacio
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: Procedimiento que no hace nada (BEGIN NULL; END)
+aplica_a:
+  unidades:
+  - procedimiento
+firma: PROCEDURE {nombre} [? ( {parametros*} ) ?] IS BEGIN NULL ; END [? {fin} ?] ;
+destinos:
+  react: No se genera nada (revisar quién lo llama)
+  apex: No se genera nada

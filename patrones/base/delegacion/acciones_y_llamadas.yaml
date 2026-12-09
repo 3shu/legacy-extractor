@@ -1,0 +1,13 @@
+id: acciones_y_llamadas
+version: 1
+estado: verificado
+categoria: delegacion
+descripcion: Secuencia de built-ins y llamadas a rutinas sin lógica propia (p. ej. GO_BLOCK y la rutina que consulta)
+aplica_a:
+  triggers:
+  - '*'
+firma: '[+ {accion:llamada} [? . {sub} ?] [? ( {args*} ) ?] ; +]'
+prioridad: 910
+destinos:
+  react: Acción estándar + llamada a la rutina migrada
+  apex: Acción dinámica + proceso

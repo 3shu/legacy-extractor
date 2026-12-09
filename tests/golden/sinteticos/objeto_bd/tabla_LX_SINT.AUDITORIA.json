@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "AUDITORIA",
+    "origen": {
+      "fuente": "bd",
+      "archivo": "LX_SINT.lxbd.json",
+      "sha256": "a00fe60625bca3ec12119a6d8730b9a92e6ed6e4d1161c73247f1863f39b6b84",
+      "linea": null
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "objeto_bd:tabla:LX_SINT.AUDITORIA",
+    "fuentes_usadas": [
+      "bd"
+    ],
+    "version_herramienta_oracle": "23.26.4.0.0",
+    "riesgos": [],
+    "tipo": "objeto_bd",
+    "esquema": "LX_SINT",
+    "tipo_objeto": "tabla",
+    "estado": "VALID",
+    "codigo": null,
+    "columnas": [
+      {
+        "nombre": "TABLA",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 30,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "OPERACION",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 1,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "CLAVE",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 40,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "USUARIO",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 128,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "TERMINAL",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 128,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "FECHA",
+        "tipo_dato": "DATE",
+        "longitud": null,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      }
+    ],
+    "restricciones": [],
+    "tabla_trigger": null,
+    "propiedades": {},
+    "dependencias": []
+  }
+}

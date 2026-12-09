@@ -1,0 +1,25 @@
+# Reglas de negocio — módulo {{ modulo }}
+
+{{ descripcion }}
+
+**Candidatas** extraídas de forma determinista (triggers de validación, DML, valores por defecto y consulta;
+código que rechaza con `FORM_TRIGGER_FAILURE`/`RAISE_APPLICATION_ERROR`; ítems obligatorios, valores iniciales
+y permitidos, cálculos, relaciones; restricciones, valores por defecto y triggers de BD). El código no se
+interpreta: cada regla debe confirmarse antes de migrarla.
+
+{% if not reglas %}
+No se encontraron reglas candidatas.
+{% endif %}
+{% for r in reglas %}
+## {{ loop.index }}. {{ r.tipo }} — {{ r.ubicacion }}
+
+- Artefacto: [{{ r.artefacto }}](../../{{ r.doc }})
+- {{ r.detalle }}
+{% if r.codigo %}
+
+```sql
+{{ r.codigo }}
+```
+{% endif %}
+
+{% endfor %}

@@ -1,0 +1,3847 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "legacy-extractor/canonical-1.2.0.schema.json",
+  "title": "Modelo canónico legacy-extractor",
+  "schema_version": "1.2.0",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/DocumentoArtefacto"
+    },
+    {
+      "$ref": "#/$defs/Indice"
+    }
+  ],
+  "$defs": {
+    "Alerta": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "titulo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Titulo"
+        },
+        "mensaje": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mensaje"
+        },
+        "estilo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Estilo"
+        },
+        "botones": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Botones",
+          "type": "array"
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza"
+      ],
+      "title": "Alerta",
+      "type": "object"
+    },
+    "AtributoVisual": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "propiedades": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Propiedades",
+          "type": "object"
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza"
+      ],
+      "title": "AtributoVisual",
+      "type": "object"
+    },
+    "BibliotecaObjetos": {
+      "additionalProperties": false,
+      "description": ".olb: se modela como contenedor de objetos reutilizables (subclases).",
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "id": {
+          "description": "Identificador estable: <tipo>:<NOMBRE>",
+          "title": "Id",
+          "type": "string"
+        },
+        "fuentes_usadas": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Fuente"
+          },
+          "title": "Fuentes Usadas",
+          "type": "array"
+        },
+        "version_herramienta_oracle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Versión de Forms/Reports detectada en el archivo, si existe",
+          "title": "Version Herramienta Oracle"
+        },
+        "tipo": {
+          "const": "biblioteca_objetos",
+          "default": "biblioteca_objetos",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "pestanas": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Pestanas",
+          "type": "array"
+        },
+        "objetos": {
+          "default": [],
+          "description": "TIPO:NOMBRE de cada objeto",
+          "items": {
+            "type": "string"
+          },
+          "title": "Objetos",
+          "type": "array"
+        },
+        "unidades_programa": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/UnidadPrograma"
+          },
+          "title": "Unidades Programa",
+          "type": "array"
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza",
+        "id"
+      ],
+      "title": "BibliotecaObjetos",
+      "type": "object"
+    },
+    "Bloque": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "es_control": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Es Control"
+        },
+        "fuente_datos": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FuenteDatos"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "dml_target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dml Target"
+        },
+        "where_defecto": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Where Defecto"
+        },
+        "order_by_defecto": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Order By Defecto"
+        },
+        "permite_consulta": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Permite Consulta"
+        },
+        "permite_insercion": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Permite Insercion"
+        },
+        "permite_actualizacion": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Permite Actualizacion"
+        },
+        "permite_borrado": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Permite Borrado"
+        },
+        "registros_visibles": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Registros Visibles"
+        },
+        "columnas_fuente": {
+          "default": [],
+          "description": "Columnas de la fuente de datos del bloque",
+          "items": {
+            "$ref": "#/$defs/ColumnaFuente"
+          },
+          "title": "Columnas Fuente",
+          "type": "array"
+        },
+        "modo_bloqueo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Modo Bloqueo"
+        },
+        "propiedades": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Propiedades",
+          "type": "object"
+        },
+        "items": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Item"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "triggers": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Triggers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza"
+      ],
+      "title": "Bloque",
+      "type": "object"
+    },
+    "Calculo": {
+      "additionalProperties": false,
+      "properties": {
+        "modo": {
+          "enum": [
+            "formula",
+            "resumen"
+          ],
+          "title": "Modo",
+          "type": "string"
+        },
+        "expresion": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expresion"
+        },
+        "funcion_resumen": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Funcion Resumen"
+        },
+        "bloque_resumido": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bloque Resumido"
+        },
+        "item_resumido": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Item Resumido"
+        }
+      },
+      "required": [
+        "modo"
+      ],
+      "title": "Calculo",
+      "type": "object"
+    },
+    "Canvas": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "tipo": {
+          "enum": [
+            "contenido",
+            "apilado",
+            "pestanas",
+            "barra_herramientas",
+            "desconocido"
+          ],
+          "title": "Tipo",
+          "type": "string"
+        },
+        "ventana": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ventana"
+        },
+        "pestanas": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Pestanas",
+          "type": "array"
+        },
+        "items": {
+          "default": [],
+          "description": "BLOQUE.ITEM que se muestran en el canvas",
+          "items": {
+            "type": "string"
+          },
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza",
+        "tipo"
+      ],
+      "title": "Canvas",
+      "type": "object"
+    },
+    "CategoriaHallazgo": {
+      "enum": [
+        "variable_global",
+        "variable_system",
+        "parametro",
+        "referencia_item",
+        "navegacion",
+        "lista_parametros",
+        "interfaz_dinamica",
+        "transaccion",
+        "consulta",
+        "sql_dinamico",
+        "grupo_registros",
+        "control_errores",
+        "mensaje",
+        "alto_riesgo",
+        "sesion_bd",
+        "seguridad",
+        "bloqueo",
+        "builtin",
+        "llamada",
+        "desconocido"
+      ],
+      "title": "CategoriaHallazgo",
+      "type": "string"
+    },
+    "Codigo": {
+      "additionalProperties": false,
+      "properties": {
+        "texto": {
+          "title": "Texto",
+          "type": "string"
+        },
+        "lineas": {
+          "title": "Lineas",
+          "type": "integer"
+        },
+        "linea_inicio_archivo": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Línea del archivo de origen donde empieza el código, si se conoce",
+          "title": "Linea Inicio Archivo"
+        },
+        "hallazgos": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Hallazgo"
+          },
+          "title": "Hallazgos",
+          "type": "array"
+        }
+      },
+      "required": [
+        "texto",
+        "lineas"
+      ],
+      "title": "Codigo",
+      "type": "object"
+    },
+    "ColumnaFuente": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "tipo_dato": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tipo Dato"
+        },
+        "obligatorio": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Obligatorio"
+        },
+        "longitud": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Longitud"
+        },
+        "precision": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Precision"
+        },
+        "escala": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Escala"
+        }
+      },
+      "required": [
+        "nombre"
+      ],
+      "title": "ColumnaFuente",
+      "type": "object"
+    },
+    "ColumnaGrupo": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "tipo_dato": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tipo Dato"
+        },
+        "valores": {
+          "default": [],
+          "description": "Filas de un grupo estático, en orden",
+          "items": {
+            "type": "string"
+          },
+          "title": "Valores",
+          "type": "array"
+        }
+      },
+      "required": [
+        "nombre"
+      ],
+      "title": "ColumnaGrupo",
+      "type": "object"
+    },
+    "ColumnaReporte": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "tipo": {
+          "enum": [
+            "base",
+            "formula",
+            "resumen",
+            "placeholder",
+            "desconocido"
+          ],
+          "title": "Tipo",
+          "type": "string"
+        },
+        "tipo_dato": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tipo Dato"
+        },
+        "expresion_origen": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Columna o expresión de la consulta",
+          "title": "Expresion Origen"
+        },
+        "funcion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Codigo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "PL/SQL de fórmula o placeholder"
+        },
+        "funcion_resumen": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Funcion Resumen"
+        },
+        "columna_resumida": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Columna Resumida"
+        },
+        "reinicio": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reinicio"
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza",
+        "tipo"
+      ],
+      "title": "ColumnaReporte",
+      "type": "object"
+    },
+    "ColumnaTabla": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "tipo_dato": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tipo Dato"
+        },
+        "longitud": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Longitud"
+        },
+        "precision": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Precision"
+        },
+        "escala": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Escala"
+        },
+        "nulo": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nulo"
+        },
+        "valor_defecto": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valor Defecto"
+        }
+      },
+      "required": [
+        "nombre"
+      ],
+      "title": "ColumnaTabla",
+      "type": "object"
+    },
+    "Confianza": {
+      "enum": [
+        "alta",
+        "media",
+        "baja"
+      ],
+      "title": "Confianza",
+      "type": "string"
+    },
+    "ConsultaReporte": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "sql": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sql"
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza"
+      ],
+      "title": "ConsultaReporte",
+      "type": "object"
+    },
+    "Dependencia": {
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {
+          "title": "Tipo",
+          "type": "string"
+        },
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "esquema": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Esquema"
+        }
+      },
+      "required": [
+        "tipo",
+        "nombre"
+      ],
+      "title": "Dependencia",
+      "type": "object"
+    },
+    "Discrepancia": {
+      "additionalProperties": false,
+      "properties": {
+        "campo": {
+          "title": "Campo",
+          "type": "string"
+        },
+        "fuente_elegida": {
+          "$ref": "#/$defs/Fuente"
+        },
+        "valor_elegido": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Valor Elegido"
+        },
+        "fuente_descartada": {
+          "$ref": "#/$defs/Fuente"
+        },
+        "valor_descartado": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Valor Descartado"
+        }
+      },
+      "required": [
+        "campo",
+        "fuente_elegida",
+        "valor_elegido",
+        "fuente_descartada",
+        "valor_descartado"
+      ],
+      "title": "Discrepancia",
+      "type": "object"
+    },
+    "DocumentoArtefacto": {
+      "additionalProperties": false,
+      "description": "Contenido de cada modelo/<tipo>/<NOMBRE>.json.",
+      "properties": {
+        "schema_version": {
+          "default": "1.2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "artefacto": {
+          "discriminator": {
+            "mapping": {
+              "biblioteca_objetos": "#/$defs/BibliotecaObjetos",
+              "formulario": "#/$defs/Formulario",
+              "libreria": "#/$defs/Libreria",
+              "menu": "#/$defs/Menu",
+              "objeto_bd": "#/$defs/ObjetoBD",
+              "reporte": "#/$defs/Reporte"
+            },
+            "propertyName": "tipo"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Formulario"
+            },
+            {
+              "$ref": "#/$defs/Menu"
+            },
+            {
+              "$ref": "#/$defs/Libreria"
+            },
+            {
+              "$ref": "#/$defs/Reporte"
+            },
+            {
+              "$ref": "#/$defs/BibliotecaObjetos"
+            },
+            {
+              "$ref": "#/$defs/ObjetoBD"
+            }
+          ],
+          "title": "Artefacto"
+        }
+      },
+      "required": [
+        "artefacto"
+      ],
+      "title": "DocumentoArtefacto",
+      "type": "object"
+    },
+    "ElementoLista": {
+      "additionalProperties": false,
+      "properties": {
+        "etiqueta": {
+          "title": "Etiqueta",
+          "type": "string"
+        },
+        "valor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valor"
+        }
+      },
+      "required": [
+        "etiqueta"
+      ],
+      "title": "ElementoLista",
+      "type": "object"
+    },
+    "EnlaceDatos": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "grupo_padre": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grupo Padre"
+        },
+        "columna_padre": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Columna Padre"
+        },
+        "consulta_hija": {
+          "title": "Consulta Hija",
+          "type": "string"
+        },
+        "columna_hija": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Columna Hija"
+        },
+        "condicion": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Condicion"
+        },
+        "clausula": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clausula"
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza",
+        "consulta_hija"
+      ],
+      "title": "EnlaceDatos",
+      "type": "object"
+    },
+    "EntradaIndice": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "tipo": {
+          "title": "Tipo",
+          "type": "string"
+        },
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "archivo_modelo": {
+          "title": "Archivo Modelo",
+          "type": "string"
+        },
+        "archivos_origen": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Archivos Origen",
+          "type": "array"
+        },
+        "fuentes_usadas": {
+          "items": {
+            "$ref": "#/$defs/Fuente"
+          },
+          "title": "Fuentes Usadas",
+          "type": "array"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        }
+      },
+      "required": [
+        "id",
+        "tipo",
+        "nombre",
+        "archivo_modelo",
+        "archivos_origen",
+        "fuentes_usadas",
+        "confianza"
+      ],
+      "title": "EntradaIndice",
+      "type": "object"
+    },
+    "Formulario": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "id": {
+          "description": "Identificador estable: <tipo>:<NOMBRE>",
+          "title": "Id",
+          "type": "string"
+        },
+        "fuentes_usadas": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Fuente"
+          },
+          "title": "Fuentes Usadas",
+          "type": "array"
+        },
+        "version_herramienta_oracle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Versión de Forms/Reports detectada en el archivo, si existe",
+          "title": "Version Herramienta Oracle"
+        },
+        "tipo": {
+          "const": "formulario",
+          "default": "formulario",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "titulo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Titulo"
+        },
+        "modulo_menu": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Menú asociado al formulario (propiedad MenuModule)",
+          "title": "Modulo Menu"
+        },
+        "parametros": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Parametro"
+          },
+          "title": "Parametros",
+          "type": "array"
+        },
+        "librerias_adjuntas": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Librerias Adjuntas",
+          "type": "array"
+        },
+        "grupos_objetos": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Grupos Objetos",
+          "type": "array"
+        },
+        "propiedades": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Propiedades",
+          "type": "object"
+        },
+        "ventanas": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Ventana"
+          },
+          "title": "Ventanas",
+          "type": "array"
+        },
+        "canvas": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Canvas"
+          },
+          "title": "Canvas",
+          "type": "array"
+        },
+        "bloques": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Bloque"
+          },
+          "title": "Bloques",
+          "type": "array"
+        },
+        "relaciones": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Relacion"
+          },
+          "title": "Relaciones",
+          "type": "array"
+        },
+        "lovs": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Lov"
+          },
+          "title": "Lovs",
+          "type": "array"
+        },
+        "grupos_registros": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/GrupoRegistros"
+          },
+          "title": "Grupos Registros",
+          "type": "array"
+        },
+        "triggers": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Triggers",
+          "type": "array"
+        },
+        "unidades_programa": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/UnidadPrograma"
+          },
+          "title": "Unidades Programa",
+          "type": "array"
+        },
+        "alertas": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Alerta"
+          },
+          "title": "Alertas",
+          "type": "array"
+        },
+        "atributos_visuales": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/AtributoVisual"
+          },
+          "title": "Atributos Visuales",
+          "type": "array"
+        },
+        "timers": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Timer"
+          },
+          "title": "Timers",
+          "type": "array"
+        },
+        "objetos_reporte": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ObjetoReporte"
+          },
+          "title": "Objetos Reporte",
+          "type": "array"
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza",
+        "id"
+      ],
+      "title": "Formulario",
+      "type": "object"
+    },
+    "Fuente": {
+      "enum": [
+        "xml_oficial",
+        "pld",
+        "xml_reportes",
+        "bd",
+        "binario"
+      ],
+      "title": "Fuente",
+      "type": "string"
+    },
+    "FuenteDatos": {
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {
+          "enum": [
+            "tabla",
+            "vista",
+            "procedimiento",
+            "from_query",
+            "ninguna",
+            "desconocido"
+          ],
+          "title": "Tipo",
+          "type": "string"
+        },
+        "nombre": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nombre"
+        },
+        "texto": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Consulta si es FROM clause query",
+          "title": "Texto"
+        }
+      },
+      "required": [
+        "tipo"
+      ],
+      "title": "FuenteDatos",
+      "type": "object"
+    },
+    "GrupoRegistros": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "tipo": {
+          "enum": [
+            "estatico",
+            "consulta",
+            "desconocido"
+          ],
+          "title": "Tipo",
+          "type": "string"
+        },
+        "consulta": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Consulta"
+        },
+        "columnas": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ColumnaGrupo"
+          },
+          "title": "Columnas",
+          "type": "array"
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza",
+        "tipo"
+      ],
+      "title": "GrupoRegistros",
+      "type": "object"
+    },
+    "GrupoReporte": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "consulta": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Consulta"
+        },
+        "grupo_padre": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grupo Padre"
+        },
+        "columnas": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ColumnaReporte"
+          },
+          "title": "Columnas",
+          "type": "array"
+        },
+        "filtro": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Codigo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza"
+      ],
+      "title": "GrupoReporte",
+      "type": "object"
+    },
+    "Hallazgo": {
+      "additionalProperties": false,
+      "description": "Comportamiento detectado por el analizador PL/SQL dentro de un bloque de código.",
+      "properties": {
+        "categoria": {
+          "$ref": "#/$defs/CategoriaHallazgo"
+        },
+        "simbolo": {
+          "description": "Built-in o referencia, p. ej. CALL_FORM o :GLOBAL.X",
+          "title": "Simbolo",
+          "type": "string"
+        },
+        "acceso": {
+          "anyOf": [
+            {
+              "enum": [
+                "lectura",
+                "escritura"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Acceso"
+        },
+        "argumentos": {
+          "default": [],
+          "description": "Argumentos literales; None si el argumento no es literal",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Argumentos",
+          "type": "array"
+        },
+        "propiedad": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Propiedad"
+        },
+        "valor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valor"
+        },
+        "linea": {
+          "description": "Línea dentro del bloque de código (1 = primera)",
+          "title": "Linea",
+          "type": "integer"
+        },
+        "columna": {
+          "title": "Columna",
+          "type": "integer"
+        },
+        "riesgo": {
+          "anyOf": [
+            {
+              "enum": [
+                "alto",
+                "medio",
+                "bajo"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Riesgo"
+        }
+      },
+      "required": [
+        "categoria",
+        "simbolo",
+        "linea",
+        "columna"
+      ],
+      "title": "Hallazgo",
+      "type": "object"
+    },
+    "Indice": {
+      "additionalProperties": false,
+      "description": "Contenido de modelo/indice.json.",
+      "properties": {
+        "schema_version": {
+          "default": "1.2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "herramienta": {
+          "title": "Herramienta",
+          "type": "string"
+        },
+        "version_herramienta": {
+          "title": "Version Herramienta",
+          "type": "string"
+        },
+        "artefactos": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EntradaIndice"
+          },
+          "title": "Artefactos",
+          "type": "array"
+        }
+      },
+      "required": [
+        "herramienta",
+        "version_herramienta"
+      ],
+      "title": "Indice",
+      "type": "object"
+    },
+    "Item": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "tipo": {
+          "enum": [
+            "texto",
+            "lista",
+            "checkbox",
+            "boton",
+            "radio",
+            "display",
+            "imagen",
+            "chart",
+            "bean",
+            "ole",
+            "otro",
+            "desconocido"
+          ],
+          "title": "Tipo",
+          "type": "string"
+        },
+        "columna": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Columna"
+        },
+        "es_base_datos": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Es Base Datos"
+        },
+        "tipo_dato": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tipo Dato"
+        },
+        "longitud": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Longitud"
+        },
+        "obligatorio": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Obligatorio"
+        },
+        "valor_inicial": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valor Inicial"
+        },
+        "mascara_formato": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mascara Formato"
+        },
+        "lov": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lov"
+        },
+        "valida_desde_lista": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valida Desde Lista"
+        },
+        "elementos_lista": {
+          "default": [],
+          "description": "Valores de un ítem de lista, en orden",
+          "items": {
+            "$ref": "#/$defs/ElementoLista"
+          },
+          "title": "Elementos Lista",
+          "type": "array"
+        },
+        "copia_valor_de": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "BLOQUE.ITEM del que copia su valor (llave en detalle)",
+          "title": "Copia Valor De"
+        },
+        "calculo": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Calculo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "canvas": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Canvas"
+        },
+        "pestana": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pestana"
+        },
+        "etiqueta": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Etiqueta"
+        },
+        "propiedades": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Propiedades",
+          "type": "object"
+        },
+        "triggers": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Triggers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza",
+        "tipo"
+      ],
+      "title": "Item",
+      "type": "object"
+    },
+    "ItemMenu": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "etiqueta": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Etiqueta"
+        },
+        "tipo_comando": {
+          "anyOf": [
+            {
+              "enum": [
+                "plsql",
+                "menu",
+                "formulario",
+                "nulo",
+                "otro",
+                "desconocido"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tipo Comando"
+        },
+        "codigo": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Codigo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "submenu": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Submenu"
+        },
+        "roles": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Roles",
+          "type": "array"
+        },
+        "formularios_llamados": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Formularios Llamados",
+          "type": "array"
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza"
+      ],
+      "title": "ItemMenu",
+      "type": "object"
+    },
+    "Libreria": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "id": {
+          "description": "Identificador estable: <tipo>:<NOMBRE>",
+          "title": "Id",
+          "type": "string"
+        },
+        "fuentes_usadas": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Fuente"
+          },
+          "title": "Fuentes Usadas",
+          "type": "array"
+        },
+        "version_herramienta_oracle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Versión de Forms/Reports detectada en el archivo, si existe",
+          "title": "Version Herramienta Oracle"
+        },
+        "tipo": {
+          "const": "libreria",
+          "default": "libreria",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "unidades_programa": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/UnidadPrograma"
+          },
+          "title": "Unidades Programa",
+          "type": "array"
+        },
+        "librerias_adjuntas": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Librerias Adjuntas",
+          "type": "array"
+        },
+        "adjuntada_por": {
+          "default": [],
+          "description": "Ids de artefactos que la adjuntan (lo llena el análisis)",
+          "items": {
+            "type": "string"
+          },
+          "title": "Adjuntada Por",
+          "type": "array"
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza",
+        "id"
+      ],
+      "title": "Libreria",
+      "type": "object"
+    },
+    "Lov": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "grupo_registros": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grupo Registros"
+        },
+        "titulo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Titulo"
+        },
+        "columnas": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/MapeoLov"
+          },
+          "title": "Columnas",
+          "type": "array"
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza"
+      ],
+      "title": "Lov",
+      "type": "object"
+    },
+    "MapeoLov": {
+      "additionalProperties": false,
+      "properties": {
+        "columna": {
+          "title": "Columna",
+          "type": "string"
+        },
+        "item_retorno": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Item Retorno"
+        }
+      },
+      "required": [
+        "columna"
+      ],
+      "title": "MapeoLov",
+      "type": "object"
+    },
+    "Menu": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "id": {
+          "description": "Identificador estable: <tipo>:<NOMBRE>",
+          "title": "Id",
+          "type": "string"
+        },
+        "fuentes_usadas": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Fuente"
+          },
+          "title": "Fuentes Usadas",
+          "type": "array"
+        },
+        "version_herramienta_oracle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Versión de Forms/Reports detectada en el archivo, si existe",
+          "title": "Version Herramienta Oracle"
+        },
+        "tipo": {
+          "const": "menu",
+          "default": "menu",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "menu_principal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Menu Principal"
+        },
+        "menus": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/SubMenu"
+          },
+          "title": "Menus",
+          "type": "array"
+        },
+        "roles": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Roles",
+          "type": "array"
+        },
+        "usa_seguridad": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Usa Seguridad"
+        },
+        "codigo_inicio": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Codigo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "librerias_adjuntas": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Librerias Adjuntas",
+          "type": "array"
+        },
+        "unidades_programa": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/UnidadPrograma"
+          },
+          "title": "Unidades Programa",
+          "type": "array"
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza",
+        "id"
+      ],
+      "title": "Menu",
+      "type": "object"
+    },
+    "NoExtraido": {
+      "additionalProperties": false,
+      "properties": {
+        "campo": {
+          "title": "Campo",
+          "type": "string"
+        },
+        "razon": {
+          "title": "Razon",
+          "type": "string"
+        }
+      },
+      "required": [
+        "campo",
+        "razon"
+      ],
+      "title": "NoExtraido",
+      "type": "object"
+    },
+    "NodoLayout": {
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {
+          "enum": [
+            "seccion",
+            "marco",
+            "repetidor",
+            "campo",
+            "texto",
+            "matriz",
+            "imagen",
+            "linea",
+            "boton",
+            "grafico",
+            "otro"
+          ],
+          "title": "Tipo",
+          "type": "string"
+        },
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen_datos": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Grupo (repetidor) o columna (campo)",
+          "title": "Origen Datos"
+        },
+        "trigger_formato": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Codigo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "propiedades": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "description": "Cortes de página, márgenes, etc.",
+          "title": "Propiedades",
+          "type": "object"
+        },
+        "hijos": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NodoLayout"
+          },
+          "title": "Hijos",
+          "type": "array"
+        }
+      },
+      "required": [
+        "tipo",
+        "nombre"
+      ],
+      "title": "NodoLayout",
+      "type": "object"
+    },
+    "ObjetoBD": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "id": {
+          "description": "Identificador estable: <tipo>:<NOMBRE>",
+          "title": "Id",
+          "type": "string"
+        },
+        "fuentes_usadas": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Fuente"
+          },
+          "title": "Fuentes Usadas",
+          "type": "array"
+        },
+        "version_herramienta_oracle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Versión de Forms/Reports detectada en el archivo, si existe",
+          "title": "Version Herramienta Oracle"
+        },
+        "tipo": {
+          "const": "objeto_bd",
+          "default": "objeto_bd",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "esquema": {
+          "title": "Esquema",
+          "type": "string"
+        },
+        "tipo_objeto": {
+          "enum": [
+            "tabla",
+            "vista",
+            "paquete",
+            "cuerpo_paquete",
+            "procedimiento",
+            "funcion",
+            "trigger",
+            "tipo",
+            "cuerpo_tipo",
+            "secuencia",
+            "sinonimo",
+            "otro"
+          ],
+          "title": "Tipo Objeto",
+          "type": "string"
+        },
+        "estado": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Estado"
+        },
+        "codigo": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Codigo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "columnas": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ColumnaTabla"
+          },
+          "title": "Columnas",
+          "type": "array"
+        },
+        "restricciones": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Restriccion"
+          },
+          "title": "Restricciones",
+          "type": "array"
+        },
+        "tabla_trigger": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Tabla asociada, si es trigger",
+          "title": "Tabla Trigger"
+        },
+        "propiedades": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Propiedades",
+          "type": "object"
+        },
+        "dependencias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Dependencia"
+          },
+          "title": "Dependencias",
+          "type": "array"
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza",
+        "id",
+        "esquema",
+        "tipo_objeto"
+      ],
+      "title": "ObjetoBD",
+      "type": "object"
+    },
+    "ObjetoReporte": {
+      "additionalProperties": false,
+      "description": "Objeto Report de un formulario (RUN_REPORT_OBJECT).",
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "archivo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Archivo"
+        },
+        "bloque_datos": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bloque Datos"
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza"
+      ],
+      "title": "ObjetoReporte",
+      "type": "object"
+    },
+    "Origen": {
+      "additionalProperties": false,
+      "properties": {
+        "fuente": {
+          "$ref": "#/$defs/Fuente"
+        },
+        "archivo": {
+          "description": "Ruta relativa a la carpeta de entrada, con '/'",
+          "title": "Archivo",
+          "type": "string"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "linea": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Línea en el archivo de origen, si se conoce",
+          "title": "Linea"
+        }
+      },
+      "required": [
+        "fuente",
+        "archivo"
+      ],
+      "title": "Origen",
+      "type": "object"
+    },
+    "Parametro": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "tipo_dato": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tipo Dato"
+        },
+        "longitud": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Longitud"
+        },
+        "valor_inicial": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valor Inicial"
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza"
+      ],
+      "title": "Parametro",
+      "type": "object"
+    },
+    "ParametroReporte": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "es_sistema": {
+          "title": "Es Sistema",
+          "type": "boolean"
+        },
+        "tipo_dato": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tipo Dato"
+        },
+        "longitud": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Longitud"
+        },
+        "valor_inicial": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valor Inicial"
+        },
+        "lov_consulta": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lov Consulta"
+        },
+        "lov_valores": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Lov Valores",
+          "type": "array"
+        },
+        "trigger_validacion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Codigo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza",
+        "es_sistema"
+      ],
+      "title": "ParametroReporte",
+      "type": "object"
+    },
+    "Relacion": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "bloque_maestro": {
+          "title": "Bloque Maestro",
+          "type": "string"
+        },
+        "bloque_detalle": {
+          "title": "Bloque Detalle",
+          "type": "string"
+        },
+        "condicion": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Condicion"
+        },
+        "borrado": {
+          "anyOf": [
+            {
+              "enum": [
+                "cascading",
+                "isolated",
+                "non_isolated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Borrado"
+        },
+        "coordinacion_diferida": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coordinacion Diferida"
+        },
+        "coordinacion_automatica": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coordinacion Automatica"
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza",
+        "bloque_maestro",
+        "bloque_detalle"
+      ],
+      "title": "Relacion",
+      "type": "object"
+    },
+    "Reporte": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "id": {
+          "description": "Identificador estable: <tipo>:<NOMBRE>",
+          "title": "Id",
+          "type": "string"
+        },
+        "fuentes_usadas": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Fuente"
+          },
+          "title": "Fuentes Usadas",
+          "type": "array"
+        },
+        "version_herramienta_oracle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Versión de Forms/Reports detectada en el archivo, si existe",
+          "title": "Version Herramienta Oracle"
+        },
+        "tipo": {
+          "const": "reporte",
+          "default": "reporte",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "titulo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Titulo"
+        },
+        "parametros": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ParametroReporte"
+          },
+          "title": "Parametros",
+          "type": "array"
+        },
+        "consultas": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ConsultaReporte"
+          },
+          "title": "Consultas",
+          "type": "array"
+        },
+        "grupos": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/GrupoReporte"
+          },
+          "title": "Grupos",
+          "type": "array"
+        },
+        "enlaces": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EnlaceDatos"
+          },
+          "title": "Enlaces",
+          "type": "array"
+        },
+        "triggers": {
+          "default": [],
+          "description": "before/after parameter form, before/after report, between pages",
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Triggers",
+          "type": "array"
+        },
+        "unidades_programa": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/UnidadPrograma"
+          },
+          "title": "Unidades Programa",
+          "type": "array"
+        },
+        "librerias_adjuntas": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Librerias Adjuntas",
+          "type": "array"
+        },
+        "layout": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NodoLayout"
+          },
+          "title": "Layout",
+          "type": "array"
+        },
+        "salida": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SalidaReporte"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza",
+        "id"
+      ],
+      "title": "Reporte",
+      "type": "object"
+    },
+    "Restriccion": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "tipo": {
+          "enum": [
+            "pk",
+            "uk",
+            "fk",
+            "check",
+            "otro"
+          ],
+          "title": "Tipo",
+          "type": "string"
+        },
+        "columnas": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Columnas",
+          "type": "array"
+        },
+        "tabla_referenciada": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tabla Referenciada"
+        },
+        "columnas_referenciadas": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Columnas Referenciadas",
+          "type": "array"
+        },
+        "condicion": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Condicion"
+        },
+        "regla_borrado": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Regla Borrado"
+        }
+      },
+      "required": [
+        "nombre",
+        "tipo"
+      ],
+      "title": "Restriccion",
+      "type": "object"
+    },
+    "SalidaReporte": {
+      "additionalProperties": false,
+      "properties": {
+        "formato": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Formato"
+        },
+        "destino": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Destino"
+        },
+        "propiedades": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Propiedades",
+          "type": "object"
+        }
+      },
+      "title": "SalidaReporte",
+      "type": "object"
+    },
+    "SubMenu": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "items": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ItemMenu"
+          },
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza"
+      ],
+      "title": "SubMenu",
+      "type": "object"
+    },
+    "Timer": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "intervalo_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Intervalo Ms"
+        },
+        "repetir": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Repetir"
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza"
+      ],
+      "title": "Timer",
+      "type": "object"
+    },
+    "Trigger": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "nivel": {
+          "enum": [
+            "formulario",
+            "bloque",
+            "item",
+            "reporte",
+            "formato",
+            "tabla",
+            "menu"
+          ],
+          "title": "Nivel",
+          "type": "string"
+        },
+        "ambito": {
+          "description": "Ruta calificada: FORM, BLOQUE o BLOQUE.ITEM",
+          "title": "Ambito",
+          "type": "string"
+        },
+        "ejecucion": {
+          "anyOf": [
+            {
+              "enum": [
+                "before",
+                "after",
+                "override"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ejecucion"
+        },
+        "codigo": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Codigo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza",
+        "nivel",
+        "ambito"
+      ],
+      "title": "Trigger",
+      "type": "object"
+    },
+    "UnidadPrograma": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "tipo": {
+          "enum": [
+            "procedimiento",
+            "funcion",
+            "paquete_especificacion",
+            "paquete_cuerpo",
+            "tipo",
+            "desconocido"
+          ],
+          "title": "Tipo",
+          "type": "string"
+        },
+        "codigo": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Codigo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza",
+        "tipo"
+      ],
+      "title": "UnidadPrograma",
+      "type": "object"
+    },
+    "Ventana": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "confianza": {
+          "$ref": "#/$defs/Confianza"
+        },
+        "no_extraido": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NoExtraido"
+          },
+          "title": "No Extraido",
+          "type": "array"
+        },
+        "discrepancias": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "titulo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Titulo"
+        },
+        "tipo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "document, dialog, ...",
+          "title": "Tipo"
+        },
+        "modal": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Modal"
+        }
+      },
+      "required": [
+        "nombre",
+        "origen",
+        "confianza"
+      ],
+      "title": "Ventana",
+      "type": "object"
+    }
+  }
+}

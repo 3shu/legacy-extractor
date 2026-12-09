@@ -1,0 +1,4207 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "ORDERS",
+    "origen": {
+      "fuente": "xml_oficial",
+      "archivo": "ORDERS_fmb.xml",
+      "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+      "linea": 3
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "formulario:ORDERS",
+    "fuentes_usadas": [
+      "xml_oficial"
+    ],
+    "version_herramienta_oracle": "12.2.1.4.0",
+    "riesgos": [
+      {
+        "tipo": "transaccion_multibloque",
+        "nivel": "medio",
+        "descripcion": "El COMMIT de Forms guarda todos los bloques en una sola transacción: la aplicación nueva debe guardar estos bloques juntos en una sola transacción, no por separado",
+        "evidencias": [
+          "bloque ORDERS",
+          "bloque ORDER_ITEMS",
+          "relación ORDERS -> ORDER_ITEMS"
+        ]
+      },
+      {
+        "tipo": "sql_dinamico",
+        "nivel": "alto",
+        "descripcion": "SQL dinámico: dependencias ocultas y riesgo de inyección",
+        "evidencias": [
+          "CTRL/CONFIRM_BTN/WHEN-BUTTON-PRESSED (línea 7): FORMS_DDL",
+          "CTRL/READY_BTN/WHEN-BUTTON-PRESSED (línea 7): FORMS_DDL",
+          "CTRL/PAY_BTN/WHEN-BUTTON-PRESSED (línea 7): FORMS_DDL",
+          "CTRL/CANCEL_BTN/WHEN-BUTTON-PRESSED (línea 7): FORMS_DDL"
+        ]
+      }
+    ],
+    "tipo": "formulario",
+    "titulo": "Orders Management",
+    "modulo_menu": "DEFAULT&SMARTBAR",
+    "parametros": [],
+    "librerias_adjuntas": [],
+    "grupos_objetos": [],
+    "propiedades": {
+      "ConsoleWindow": "WINDOW1",
+      "version_modulo": "122010400"
+    },
+    "ventanas": [
+      {
+        "nombre": "WINDOW1",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "ORDERS_fmb.xml",
+          "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+          "linea": 133
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "titulo": "Orders Management",
+        "tipo": "document",
+        "modal": false
+      }
+    ],
+    "canvas": [
+      {
+        "nombre": "CANVAS4",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "ORDERS_fmb.xml",
+          "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+          "linea": 113
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "contenido",
+        "ventana": "WINDOW1",
+        "pestanas": [],
+        "items": [
+          "ORDERS.ORDER_ID",
+          "ORDERS.ORDER_DATA",
+          "ORDERS.CUSTOMER_ID",
+          "ORDERS.EMPLOYEE_ID",
+          "ORDERS.TOTAL_AMOUNT",
+          "ORDERS.TABLE_NUMBER",
+          "ORDERS.ORDER_TYPE",
+          "ORDERS.DISCOUNT",
+          "ORDERS.FINAL_AMOUNT",
+          "ORDERS.STATUES",
+          "ORDERS.NEXT_BTN",
+          "ORDERS.PRE_BTN",
+          "ORDERS.PUSH_BUTTON8",
+          "ORDERS.PUSH_BUTTON9",
+          "ORDERS.PUSH_BUTTON10",
+          "ORDERS.PUSH_BUTTON14",
+          "ORDERS.ITEM15",
+          "ORDERS.ITEM16",
+          "ORDER_ITEMS.ITEM_ID",
+          "ORDER_ITEMS.ORDER_ID_FK",
+          "ORDER_ITEMS.PRODUCT_ID_FK",
+          "ORDER_ITEMS.QUANTITY",
+          "ORDER_ITEMS.UNIT_PRICE",
+          "ORDER_ITEMS.TOTAL_PRICE",
+          "CTRL.CANCEL_REASON",
+          "CTRL.PAY_METHOD",
+          "CTRL.SUBTOTAL",
+          "CTRL.DISCOUNT_AMT",
+          "CTRL.GST_AMT",
+          "CTRL.QST_AMT",
+          "CTRL.TOTAL_DUE",
+          "CTRL.TOTALS_BTN",
+          "CTRL.CONFIRM_BTN",
+          "CTRL.READY_BTN",
+          "CTRL.PAY_BTN",
+          "CTRL.CANCEL_BTN"
+        ]
+      }
+    ],
+    "bloques": [
+      {
+        "nombre": "ORDERS",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "ORDERS_fmb.xml",
+          "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+          "linea": 5
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "es_control": false,
+        "fuente_datos": {
+          "tipo": "tabla",
+          "nombre": "ORDERS",
+          "texto": null
+        },
+        "dml_target": "ORDERS",
+        "where_defecto": null,
+        "order_by_defecto": null,
+        "permite_consulta": true,
+        "permite_insercion": true,
+        "permite_actualizacion": true,
+        "permite_borrado": true,
+        "registros_visibles": 1,
+        "columnas_fuente": [
+          {
+            "nombre": "ORDER_ID",
+            "tipo_dato": "NUMBER",
+            "obligatorio": true,
+            "longitud": null,
+            "precision": null,
+            "escala": null
+          },
+          {
+            "nombre": "ORDER_DATA",
+            "tipo_dato": "DATE",
+            "obligatorio": false,
+            "longitud": null,
+            "precision": null,
+            "escala": null
+          },
+          {
+            "nombre": "CUSTOMER_ID",
+            "tipo_dato": "NUMBER",
+            "obligatorio": false,
+            "longitud": null,
+            "precision": null,
+            "escala": null
+          },
+          {
+            "nombre": "EMPLOYEE_ID",
+            "tipo_dato": "NUMBER",
+            "obligatorio": false,
+            "longitud": null,
+            "precision": null,
+            "escala": null
+          },
+          {
+            "nombre": "TOTAL_AMOUNT",
+            "tipo_dato": "NUMBER",
+            "obligatorio": false,
+            "longitud": null,
+            "precision": 10,
+            "escala": 2
+          },
+          {
+            "nombre": "TABLE_NUMBER",
+            "tipo_dato": "NUMBER",
+            "obligatorio": false,
+            "longitud": null,
+            "precision": null,
+            "escala": null
+          },
+          {
+            "nombre": "ORDER_TYPE",
+            "tipo_dato": "VARCHAR2",
+            "obligatorio": false,
+            "longitud": 50,
+            "precision": null,
+            "escala": null
+          },
+          {
+            "nombre": "DISCOUNT",
+            "tipo_dato": "NUMBER",
+            "obligatorio": false,
+            "longitud": null,
+            "precision": 10,
+            "escala": 2
+          },
+          {
+            "nombre": "FINAL_AMOUNT",
+            "tipo_dato": "NUMBER",
+            "obligatorio": false,
+            "longitud": null,
+            "precision": 10,
+            "escala": 2
+          },
+          {
+            "nombre": "STATUES",
+            "tipo_dato": "VARCHAR2",
+            "obligatorio": false,
+            "longitud": 50,
+            "precision": null,
+            "escala": null
+          }
+        ],
+        "modo_bloqueo": "Automatic",
+        "propiedades": {},
+        "items": [
+          {
+            "nombre": "ORDER_ID",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 6
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "ORDER_ID",
+            "es_base_datos": true,
+            "tipo_dato": "Number",
+            "longitud": 40,
+            "obligatorio": true,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Order Id",
+            "propiedades": {
+              "Enabled": "false",
+              "KeyboardNavigable": "false"
+            },
+            "triggers": []
+          },
+          {
+            "nombre": "ORDER_DATA",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 7
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "ORDER_DATA",
+            "es_base_datos": true,
+            "tipo_dato": "Date",
+            "longitud": 10,
+            "obligatorio": false,
+            "valor_inicial": "$$DATE$$",
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Order Data",
+            "propiedades": {
+              "Enabled": "false",
+              "KeyboardNavigable": "false"
+            },
+            "triggers": []
+          },
+          {
+            "nombre": "CUSTOMER_ID",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 8
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "CUSTOMER_ID",
+            "es_base_datos": true,
+            "tipo_dato": "Number",
+            "longitud": 40,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Customer Id",
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "EMPLOYEE_ID",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 9
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "EMPLOYEE_ID",
+            "es_base_datos": true,
+            "tipo_dato": "Number",
+            "longitud": 40,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Employee Id",
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "TOTAL_AMOUNT",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 10
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "TOTAL_AMOUNT",
+            "es_base_datos": true,
+            "tipo_dato": "Number",
+            "longitud": 12,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Total Amount",
+            "propiedades": {
+              "Enabled": "false",
+              "KeyboardNavigable": "false"
+            },
+            "triggers": []
+          },
+          {
+            "nombre": "TABLE_NUMBER",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 11
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "TABLE_NUMBER",
+            "es_base_datos": true,
+            "tipo_dato": "Number",
+            "longitud": 40,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Table Number",
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "ORDER_TYPE",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 12
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "lista",
+            "columna": "ORDER_TYPE",
+            "es_base_datos": true,
+            "tipo_dato": "Char",
+            "longitud": 50,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [
+              {
+                "etiqueta": "Takeaway",
+                "valor": "Takeaway"
+              },
+              {
+                "etiqueta": "Delivery",
+                "valor": "Delivery"
+              },
+              {
+                "etiqueta": "Dine In",
+                "valor": "Dine-in"
+              }
+            ],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Order Type",
+            "propiedades": {
+              "DataLengthSemantics": "BYTE"
+            },
+            "triggers": []
+          },
+          {
+            "nombre": "DISCOUNT",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 17
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "DISCOUNT",
+            "es_base_datos": true,
+            "tipo_dato": "Number",
+            "longitud": 12,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Discount",
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "FINAL_AMOUNT",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 18
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "FINAL_AMOUNT",
+            "es_base_datos": true,
+            "tipo_dato": "Number",
+            "longitud": 12,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Final Amount",
+            "propiedades": {
+              "Enabled": "false",
+              "KeyboardNavigable": "false"
+            },
+            "triggers": []
+          },
+          {
+            "nombre": "STATUES",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 19
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "lista",
+            "columna": "STATUES",
+            "es_base_datos": true,
+            "tipo_dato": "Char",
+            "longitud": 50,
+            "obligatorio": false,
+            "valor_inicial": "Open",
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [
+              {
+                "etiqueta": "Open",
+                "valor": "Open"
+              },
+              {
+                "etiqueta": "Confirmed",
+                "valor": "Confirmed"
+              },
+              {
+                "etiqueta": "Ready",
+                "valor": "Ready"
+              },
+              {
+                "etiqueta": "Paid",
+                "valor": "Paid"
+              },
+              {
+                "etiqueta": "Cancelled",
+                "valor": "Cancelled"
+              }
+            ],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Statues",
+            "propiedades": {
+              "DataLengthSemantics": "BYTE",
+              "Enabled": "false",
+              "KeyboardNavigable": "false"
+            },
+            "triggers": []
+          },
+          {
+            "nombre": "NEXT_BTN",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 26
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Next",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "ORDERS_fmb.xml",
+                  "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+                  "linea": 27
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "ORDERS.NEXT_BTN",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "NEXT_RECORD;",
+                  "lineas": 1,
+                  "linea_inicio_archivo": 27,
+                  "hallazgos": [
+                    {
+                      "categoria": "navegacion",
+                      "simbolo": "NEXT_RECORD",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "PRE_BTN",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 29
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "PREVIOUS",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "ORDERS_fmb.xml",
+                  "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+                  "linea": 30
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "ORDERS.PRE_BTN",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "PREVIOUS_RECORD;",
+                  "lineas": 1,
+                  "linea_inicio_archivo": 30,
+                  "hallazgos": [
+                    {
+                      "categoria": "navegacion",
+                      "simbolo": "PREVIOUS_RECORD",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "PUSH_BUTTON8",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 32
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "ADD NEW",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "ORDERS_fmb.xml",
+                  "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+                  "linea": 33
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "ORDERS.PUSH_BUTTON8",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "CREATE_RECORD;",
+                  "lineas": 1,
+                  "linea_inicio_archivo": 33,
+                  "hallazgos": [
+                    {
+                      "categoria": "transaccion",
+                      "simbolo": "CREATE_RECORD",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "PUSH_BUTTON9",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 35
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "DELETE",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "ORDERS_fmb.xml",
+                  "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+                  "linea": 36
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "ORDERS.PUSH_BUTTON9",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "DELETE_RECORD;\nCOMMIT_FORM; ",
+                  "lineas": 2,
+                  "linea_inicio_archivo": 36,
+                  "hallazgos": [
+                    {
+                      "categoria": "transaccion",
+                      "simbolo": "DELETE_RECORD",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "transaccion",
+                      "simbolo": "COMMIT_FORM",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 2,
+                      "columna": 1,
+                      "riesgo": "medio"
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "PUSH_BUTTON10",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 38
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "SAVE",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "ORDERS_fmb.xml",
+                  "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+                  "linea": 39
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "ORDERS.PUSH_BUTTON10",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "COMMIT_FORM;\nIF FORM_SUCCESS THEN\n   MESSAGE('Order saved successfully.');\nELSE\n   MESSAGE('Could not save the order - check the data and try again.');\nEND IF;",
+                  "lineas": 6,
+                  "linea_inicio_archivo": 39,
+                  "hallazgos": [
+                    {
+                      "categoria": "transaccion",
+                      "simbolo": "COMMIT_FORM",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": "medio"
+                    },
+                    {
+                      "categoria": "control_errores",
+                      "simbolo": "FORM_SUCCESS",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 2,
+                      "columna": 4,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "mensaje",
+                      "simbolo": "MESSAGE",
+                      "acceso": null,
+                      "argumentos": [
+                        "Order saved successfully."
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 3,
+                      "columna": 4,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "mensaje",
+                      "simbolo": "MESSAGE",
+                      "acceso": null,
+                      "argumentos": [
+                        "Could not save the order - check the data and try again."
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 5,
+                      "columna": 4,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "PUSH_BUTTON14",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 41
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "EXIT",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "ORDERS_fmb.xml",
+                  "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+                  "linea": 42
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "ORDERS.PUSH_BUTTON14",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "EXIT_FORM(NO_VALIDATE);",
+                  "lineas": 1,
+                  "linea_inicio_archivo": 42,
+                  "hallazgos": [
+                    {
+                      "categoria": "navegacion",
+                      "simbolo": "EXIT_FORM",
+                      "acceso": null,
+                      "argumentos": [
+                        null
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "ITEM15",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 44
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "FIRST",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "ORDERS_fmb.xml",
+                  "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+                  "linea": 45
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "ORDERS.ITEM15",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "FIRST_RECORD;",
+                  "lineas": 1,
+                  "linea_inicio_archivo": 45,
+                  "hallazgos": [
+                    {
+                      "categoria": "navegacion",
+                      "simbolo": "FIRST_RECORD",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "ITEM16",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 47
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "LAST",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "ORDERS_fmb.xml",
+                  "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+                  "linea": 48
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "ORDERS.ITEM16",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "LAST_RECORD;",
+                  "lineas": 1,
+                  "linea_inicio_archivo": 48,
+                  "hallazgos": [
+                    {
+                      "categoria": "navegacion",
+                      "simbolo": "LAST_RECORD",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          }
+        ],
+        "triggers": [
+          {
+            "nombre": "ON-POPULATE-DETAILS",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 61
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "nivel": "bloque",
+            "ambito": "ORDERS",
+            "ejecucion": "override",
+            "codigo": {
+              "texto": "--\n-- Begin default relation declare section\n--\nDECLARE\n  recstat     VARCHAR2(20) := :System.record_status;   \n  startitm    VARCHAR2(61) := :System.cursor_item;   \n  rel_id      Relation;\n--\n-- End default relation declare section\n--\n--\n-- Begin default relation program section\n--\nBEGIN\n  IF ( recstat = 'NEW' or recstat = 'INSERT' ) THEN   \n    RETURN;\n  END IF;\n  --\n  -- Begin ORDER_ITEMS detail program section\n  --\n  IF ( (:ORDERS.ORDER_ID is not null) ) THEN   \n    rel_id := Find_Relation('ORDERS.ORDERS_ORDER_ITEMS');   \n    Query_Master_Details(rel_id, 'ORDER_ITEMS');   \n  END IF;\n  --\n  -- End ORDER_ITEMS detail program section\n  --\n\n  IF ( :System.cursor_item <> startitm ) THEN     \n     Go_Item(startitm);     \n     Check_Package_Failure;     \n  END IF;\nEND;\n--\n-- End default relation program section\n--\n",
+              "lineas": 37,
+              "linea_inicio_archivo": 61,
+              "hallazgos": [
+                {
+                  "categoria": "variable_system",
+                  "simbolo": ":SYSTEM.RECORD_STATUS",
+                  "acceso": "lectura",
+                  "argumentos": [],
+                  "propiedad": null,
+                  "valor": null,
+                  "linea": 5,
+                  "columna": 31,
+                  "riesgo": null
+                },
+                {
+                  "categoria": "variable_system",
+                  "simbolo": ":SYSTEM.CURSOR_ITEM",
+                  "acceso": "lectura",
+                  "argumentos": [],
+                  "propiedad": null,
+                  "valor": null,
+                  "linea": 6,
+                  "columna": 31,
+                  "riesgo": null
+                },
+                {
+                  "categoria": "referencia_item",
+                  "simbolo": ":ORDERS.ORDER_ID",
+                  "acceso": "lectura",
+                  "argumentos": [],
+                  "propiedad": null,
+                  "valor": null,
+                  "linea": 21,
+                  "columna": 9,
+                  "riesgo": null
+                },
+                {
+                  "categoria": "interfaz_dinamica",
+                  "simbolo": "FIND_RELATION",
+                  "acceso": null,
+                  "argumentos": [
+                    "ORDERS.ORDERS_ORDER_ITEMS"
+                  ],
+                  "propiedad": null,
+                  "valor": null,
+                  "linea": 22,
+                  "columna": 15,
+                  "riesgo": null
+                },
+                {
+                  "categoria": "llamada",
+                  "simbolo": "QUERY_MASTER_DETAILS",
+                  "acceso": null,
+                  "argumentos": [
+                    null,
+                    "ORDER_ITEMS"
+                  ],
+                  "propiedad": null,
+                  "valor": null,
+                  "linea": 23,
+                  "columna": 5,
+                  "riesgo": null
+                },
+                {
+                  "categoria": "variable_system",
+                  "simbolo": ":SYSTEM.CURSOR_ITEM",
+                  "acceso": "lectura",
+                  "argumentos": [],
+                  "propiedad": null,
+                  "valor": null,
+                  "linea": 29,
+                  "columna": 8,
+                  "riesgo": null
+                },
+                {
+                  "categoria": "navegacion",
+                  "simbolo": "GO_ITEM",
+                  "acceso": null,
+                  "argumentos": [
+                    null
+                  ],
+                  "propiedad": null,
+                  "valor": null,
+                  "linea": 30,
+                  "columna": 6,
+                  "riesgo": null
+                },
+                {
+                  "categoria": "llamada",
+                  "simbolo": "CHECK_PACKAGE_FAILURE",
+                  "acceso": null,
+                  "argumentos": [],
+                  "propiedad": null,
+                  "valor": null,
+                  "linea": 31,
+                  "columna": 6,
+                  "riesgo": null
+                }
+              ]
+            },
+            "hereda_de": null
+          },
+          {
+            "nombre": "ON-CHECK-DELETE-MASTER",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 62
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "nivel": "bloque",
+            "ambito": "ORDERS",
+            "ejecucion": "override",
+            "codigo": {
+              "texto": "--\n-- Begin default relation declare section\n--\nDECLARE\n  Dummy_Define CHAR(1);\n  --\n  -- Begin ORDER_ITEMS detail declare section\n  --\n  CURSOR ORDER_ITEMS_cur IS      \n    SELECT 1 FROM ORDER_ITEMS O     \n    WHERE O.ORDER_ID_FK = :ORDERS.ORDER_ID;\n  --\n  -- End ORDER_ITEMS detail declare section\n  --\n--\n-- End default relation declare section\n--\n--\n-- Begin default relation program section\n--\nBEGIN\n  --\n  -- Begin ORDER_ITEMS detail program section\n  --\n  OPEN ORDER_ITEMS_cur;     \n  FETCH ORDER_ITEMS_cur INTO Dummy_Define;     \n  IF ( ORDER_ITEMS_cur%found ) THEN     \n    Message('Cannot delete master record when matching detail records exist.');     \n    CLOSE ORDER_ITEMS_cur;     \n    RAISE Form_Trigger_Failure;     \n  END IF;\n  CLOSE ORDER_ITEMS_cur;\n  --\n  -- End ORDER_ITEMS detail program section\n  --\nEND;\n--\n-- End default relation program section\n--\n",
+              "lineas": 40,
+              "linea_inicio_archivo": 62,
+              "hallazgos": [
+                {
+                  "categoria": "consulta",
+                  "simbolo": "SELECT",
+                  "acceso": null,
+                  "argumentos": [],
+                  "propiedad": null,
+                  "valor": "ORDER_ITEMS",
+                  "linea": 10,
+                  "columna": 5,
+                  "riesgo": null
+                },
+                {
+                  "categoria": "referencia_item",
+                  "simbolo": ":ORDERS.ORDER_ID",
+                  "acceso": "lectura",
+                  "argumentos": [],
+                  "propiedad": null,
+                  "valor": null,
+                  "linea": 11,
+                  "columna": 27,
+                  "riesgo": null
+                },
+                {
+                  "categoria": "mensaje",
+                  "simbolo": "MESSAGE",
+                  "acceso": null,
+                  "argumentos": [
+                    "Cannot delete master record when matching detail records exist."
+                  ],
+                  "propiedad": null,
+                  "valor": null,
+                  "linea": 28,
+                  "columna": 5,
+                  "riesgo": null
+                },
+                {
+                  "categoria": "control_errores",
+                  "simbolo": "RAISE",
+                  "acceso": null,
+                  "argumentos": [],
+                  "propiedad": null,
+                  "valor": "FORM_TRIGGER_FAILURE",
+                  "linea": 30,
+                  "columna": 5,
+                  "riesgo": null
+                }
+              ]
+            },
+            "hereda_de": null
+          },
+          {
+            "nombre": "PRE-INSERT",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 63
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "nivel": "bloque",
+            "ambito": "ORDERS",
+            "ejecucion": "override",
+            "codigo": {
+              "texto": "BEGIN\n  \n   SELECT order_seq.NEXTVAL \n   INTO   :ORDERS.ORDER_ID \n   FROM   DUAL;\nEND;",
+              "lineas": 6,
+              "linea_inicio_archivo": 63,
+              "hallazgos": [
+                {
+                  "categoria": "consulta",
+                  "simbolo": "SELECT",
+                  "acceso": null,
+                  "argumentos": [],
+                  "propiedad": null,
+                  "valor": "DUAL",
+                  "linea": 3,
+                  "columna": 4,
+                  "riesgo": null
+                },
+                {
+                  "categoria": "consulta",
+                  "simbolo": "SECUENCIA",
+                  "acceso": null,
+                  "argumentos": [],
+                  "propiedad": null,
+                  "valor": "ORDER_SEQ",
+                  "linea": 3,
+                  "columna": 11,
+                  "riesgo": null
+                },
+                {
+                  "categoria": "referencia_item",
+                  "simbolo": ":ORDERS.ORDER_ID",
+                  "acceso": "escritura",
+                  "argumentos": [],
+                  "propiedad": null,
+                  "valor": null,
+                  "linea": 4,
+                  "columna": 11,
+                  "riesgo": null
+                }
+              ]
+            },
+            "hereda_de": null
+          },
+          {
+            "nombre": "WHEN-NEW-RECORD-INSTANCE",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 64
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "nivel": "bloque",
+            "ambito": "ORDERS",
+            "ejecucion": "override",
+            "codigo": {
+              "texto": ":CTRL.SUBTOTAL := NULL;\n:CTRL.DISCOUNT_AMT := NULL;\n:CTRL.GST_AMT := NULL;\n:CTRL.QST_AMT := NULL;\n:CTRL.TOTAL_DUE := NULL;",
+              "lineas": 5,
+              "linea_inicio_archivo": 64,
+              "hallazgos": [
+                {
+                  "categoria": "referencia_item",
+                  "simbolo": ":CTRL.SUBTOTAL",
+                  "acceso": "escritura",
+                  "argumentos": [],
+                  "propiedad": null,
+                  "valor": null,
+                  "linea": 1,
+                  "columna": 1,
+                  "riesgo": null
+                },
+                {
+                  "categoria": "referencia_item",
+                  "simbolo": ":CTRL.DISCOUNT_AMT",
+                  "acceso": "escritura",
+                  "argumentos": [],
+                  "propiedad": null,
+                  "valor": null,
+                  "linea": 2,
+                  "columna": 1,
+                  "riesgo": null
+                },
+                {
+                  "categoria": "referencia_item",
+                  "simbolo": ":CTRL.GST_AMT",
+                  "acceso": "escritura",
+                  "argumentos": [],
+                  "propiedad": null,
+                  "valor": null,
+                  "linea": 3,
+                  "columna": 1,
+                  "riesgo": null
+                },
+                {
+                  "categoria": "referencia_item",
+                  "simbolo": ":CTRL.QST_AMT",
+                  "acceso": "escritura",
+                  "argumentos": [],
+                  "propiedad": null,
+                  "valor": null,
+                  "linea": 4,
+                  "columna": 1,
+                  "riesgo": null
+                },
+                {
+                  "categoria": "referencia_item",
+                  "simbolo": ":CTRL.TOTAL_DUE",
+                  "acceso": "escritura",
+                  "argumentos": [],
+                  "propiedad": null,
+                  "valor": null,
+                  "linea": 5,
+                  "columna": 1,
+                  "riesgo": null
+                }
+              ]
+            },
+            "hereda_de": null
+          }
+        ]
+      },
+      {
+        "nombre": "ORDER_ITEMS",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "ORDERS_fmb.xml",
+          "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+          "linea": 66
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "es_control": false,
+        "fuente_datos": {
+          "tipo": "tabla",
+          "nombre": "ORDER_ITEMS",
+          "texto": null
+        },
+        "dml_target": "ORDER_ITEMS",
+        "where_defecto": null,
+        "order_by_defecto": null,
+        "permite_consulta": true,
+        "permite_insercion": true,
+        "permite_actualizacion": true,
+        "permite_borrado": true,
+        "registros_visibles": 5,
+        "columnas_fuente": [
+          {
+            "nombre": "ITEM_ID",
+            "tipo_dato": "NUMBER",
+            "obligatorio": true,
+            "longitud": null,
+            "precision": null,
+            "escala": null
+          },
+          {
+            "nombre": "ORDER_ID_FK",
+            "tipo_dato": "NUMBER",
+            "obligatorio": false,
+            "longitud": null,
+            "precision": null,
+            "escala": null
+          },
+          {
+            "nombre": "PRODUCT_ID_FK",
+            "tipo_dato": "NUMBER",
+            "obligatorio": false,
+            "longitud": null,
+            "precision": null,
+            "escala": null
+          },
+          {
+            "nombre": "QUANTITY",
+            "tipo_dato": "NUMBER",
+            "obligatorio": true,
+            "longitud": null,
+            "precision": null,
+            "escala": null
+          },
+          {
+            "nombre": "UNIT_PRICE",
+            "tipo_dato": "NUMBER",
+            "obligatorio": false,
+            "longitud": null,
+            "precision": 8,
+            "escala": 2
+          },
+          {
+            "nombre": "TOTAL_PRICE",
+            "tipo_dato": "NUMBER",
+            "obligatorio": false,
+            "longitud": null,
+            "precision": 10,
+            "escala": 2
+          }
+        ],
+        "modo_bloqueo": "Automatic",
+        "propiedades": {
+          "QueryAllRecords": "true"
+        },
+        "items": [
+          {
+            "nombre": "ITEM_ID",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 67
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "ITEM_ID",
+            "es_base_datos": true,
+            "tipo_dato": "Number",
+            "longitud": 40,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Item Id",
+            "propiedades": {
+              "Enabled": "false",
+              "KeyboardNavigable": "false"
+            },
+            "triggers": []
+          },
+          {
+            "nombre": "ORDER_ID_FK",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 68
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "ORDER_ID_FK",
+            "es_base_datos": true,
+            "tipo_dato": "Number",
+            "longitud": 40,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": "ORDERS.ORDER_ID",
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Order Id Fk",
+            "propiedades": {
+              "Enabled": "false",
+              "KeyboardNavigable": "false"
+            },
+            "triggers": []
+          },
+          {
+            "nombre": "PRODUCT_ID_FK",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 69
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "PRODUCT_ID_FK",
+            "es_base_datos": true,
+            "tipo_dato": "Number",
+            "longitud": 40,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": "LOV15",
+            "valida_desde_lista": true,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Product Id Fk",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-VALIDATE-ITEM",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "ORDERS_fmb.xml",
+                  "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+                  "linea": 70
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "ORDER_ITEMS.PRODUCT_ID_FK",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "BEGIN\n   :ORDER_ITEMS.UNIT_PRICE := pkg_pricing.line_unit_price(:ORDER_ITEMS.PRODUCT_ID_FK);\n   :ORDER_ITEMS.TOTAL_PRICE := NVL(:ORDER_ITEMS.QUANTITY, 0) * NVL(:ORDER_ITEMS.UNIT_PRICE, 0);\nEXCEPTION WHEN OTHERS THEN\n   MESSAGE(SUBSTR(SQLERRM, 1, 200));\n   RAISE FORM_TRIGGER_FAILURE;\nEND;",
+                  "lineas": 7,
+                  "linea_inicio_archivo": 70,
+                  "hallazgos": [
+                    {
+                      "categoria": "referencia_item",
+                      "simbolo": ":ORDER_ITEMS.UNIT_PRICE",
+                      "acceso": "escritura",
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 2,
+                      "columna": 4,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "llamada",
+                      "simbolo": "PKG_PRICING.LINE_UNIT_PRICE",
+                      "acceso": null,
+                      "argumentos": [
+                        null
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 2,
+                      "columna": 31,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "referencia_item",
+                      "simbolo": ":ORDER_ITEMS.PRODUCT_ID_FK",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 2,
+                      "columna": 59,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "referencia_item",
+                      "simbolo": ":ORDER_ITEMS.TOTAL_PRICE",
+                      "acceso": "escritura",
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 3,
+                      "columna": 4,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "referencia_item",
+                      "simbolo": ":ORDER_ITEMS.QUANTITY",
+                      "acceso": "lectura",
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 3,
+                      "columna": 36,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "referencia_item",
+                      "simbolo": ":ORDER_ITEMS.UNIT_PRICE",
+                      "acceso": "lectura",
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 3,
+                      "columna": 68,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "control_errores",
+                      "simbolo": "WHEN OTHERS",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 4,
+                      "columna": 11,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "mensaje",
+                      "simbolo": "MESSAGE",
+                      "acceso": null,
+                      "argumentos": [
+                        null
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 5,
+                      "columna": 4,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "control_errores",
+                      "simbolo": "RAISE",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": "FORM_TRIGGER_FAILURE",
+                      "linea": 6,
+                      "columna": 4,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "QUANTITY",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 72
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "QUANTITY",
+            "es_base_datos": true,
+            "tipo_dato": "Number",
+            "longitud": 40,
+            "obligatorio": true,
+            "valor_inicial": "1",
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Quantity",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-VALIDATE-ITEM",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "ORDERS_fmb.xml",
+                  "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+                  "linea": 73
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "ORDER_ITEMS.QUANTITY",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "BEGIN\n   :ORDER_ITEMS.TOTAL_PRICE := nvl(:ORDER_ITEMS.QUANTITY, 0) * nvl(:ORDER_ITEMS.UNIT_PRICE, 0);\nEND;",
+                  "lineas": 3,
+                  "linea_inicio_archivo": 73,
+                  "hallazgos": [
+                    {
+                      "categoria": "referencia_item",
+                      "simbolo": ":ORDER_ITEMS.TOTAL_PRICE",
+                      "acceso": "escritura",
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 2,
+                      "columna": 4,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "referencia_item",
+                      "simbolo": ":ORDER_ITEMS.QUANTITY",
+                      "acceso": "lectura",
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 2,
+                      "columna": 36,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "referencia_item",
+                      "simbolo": ":ORDER_ITEMS.UNIT_PRICE",
+                      "acceso": "lectura",
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 2,
+                      "columna": 68,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "UNIT_PRICE",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 75
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "UNIT_PRICE",
+            "es_base_datos": true,
+            "tipo_dato": "Number",
+            "longitud": 10,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": "LOV15",
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Unit Price",
+            "propiedades": {
+              "Enabled": "false",
+              "KeyboardNavigable": "false"
+            },
+            "triggers": []
+          },
+          {
+            "nombre": "TOTAL_PRICE",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 76
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "TOTAL_PRICE",
+            "es_base_datos": true,
+            "tipo_dato": "Number",
+            "longitud": 12,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Total Price",
+            "propiedades": {
+              "Enabled": "false",
+              "KeyboardNavigable": "false"
+            },
+            "triggers": []
+          }
+        ],
+        "triggers": [
+          {
+            "nombre": "PRE-INSERT",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 83
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "nivel": "bloque",
+            "ambito": "ORDER_ITEMS",
+            "ejecucion": "override",
+            "codigo": {
+              "texto": "SELECT item_seq.NEXTVAL INTO :ORDER_ITEMS.ITEM_ID FROM DUAL;",
+              "lineas": 1,
+              "linea_inicio_archivo": 83,
+              "hallazgos": [
+                {
+                  "categoria": "consulta",
+                  "simbolo": "SELECT",
+                  "acceso": null,
+                  "argumentos": [],
+                  "propiedad": null,
+                  "valor": "DUAL",
+                  "linea": 1,
+                  "columna": 1,
+                  "riesgo": null
+                },
+                {
+                  "categoria": "consulta",
+                  "simbolo": "SECUENCIA",
+                  "acceso": null,
+                  "argumentos": [],
+                  "propiedad": null,
+                  "valor": "ITEM_SEQ",
+                  "linea": 1,
+                  "columna": 8,
+                  "riesgo": null
+                },
+                {
+                  "categoria": "referencia_item",
+                  "simbolo": ":ORDER_ITEMS.ITEM_ID",
+                  "acceso": "escritura",
+                  "argumentos": [],
+                  "propiedad": null,
+                  "valor": null,
+                  "linea": 1,
+                  "columna": 30,
+                  "riesgo": null
+                }
+              ]
+            },
+            "hereda_de": null
+          }
+        ]
+      },
+      {
+        "nombre": "CTRL",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "ORDERS_fmb.xml",
+          "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+          "linea": 85
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "es_control": true,
+        "fuente_datos": {
+          "tipo": "ninguna",
+          "nombre": null,
+          "texto": null
+        },
+        "dml_target": null,
+        "where_defecto": null,
+        "order_by_defecto": null,
+        "permite_consulta": true,
+        "permite_insercion": true,
+        "permite_actualizacion": true,
+        "permite_borrado": true,
+        "registros_visibles": 1,
+        "columnas_fuente": [],
+        "modo_bloqueo": "Automatic",
+        "propiedades": {},
+        "items": [
+          {
+            "nombre": "CANCEL_REASON",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 86
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": "Char",
+            "longitud": 200,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Cancel Reason",
+            "propiedades": {
+              "DataLengthSemantics": "BYTE"
+            },
+            "triggers": []
+          },
+          {
+            "nombre": "PAY_METHOD",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 87
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "lista",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": "Char",
+            "longitud": 50,
+            "obligatorio": false,
+            "valor_inicial": "Cash",
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [
+              {
+                "etiqueta": "Cash",
+                "valor": "Cash"
+              },
+              {
+                "etiqueta": "Card",
+                "valor": "Card"
+              },
+              {
+                "etiqueta": "Online",
+                "valor": "Online"
+              }
+            ],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Pay Method",
+            "propiedades": {
+              "DataLengthSemantics": "BYTE"
+            },
+            "triggers": []
+          },
+          {
+            "nombre": "SUBTOTAL",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 92
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "display",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": "Number",
+            "longitud": 12,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Subtotal",
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "DISCOUNT_AMT",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 93
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "display",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": "Number",
+            "longitud": 12,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Volume Discount",
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "GST_AMT",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 94
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "display",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": "Number",
+            "longitud": 12,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "GST",
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "QST_AMT",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 95
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "display",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": "Number",
+            "longitud": 12,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "QST",
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "TOTAL_DUE",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 96
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "display",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": "Number",
+            "longitud": 12,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Total Due",
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "TOTALS_BTN",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 97
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "COMPUTE TOTALS",
+            "propiedades": {
+              "MouseNavigate": "false"
+            },
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "ORDERS_fmb.xml",
+                  "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+                  "linea": 98
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "CTRL.TOTALS_BTN",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "BEGIN\n  IF :System.Form_Status = 'CHANGED' THEN\n    COMMIT_FORM;\n    IF :System.Form_Status = 'CHANGED' THEN RAISE FORM_TRIGGER_FAILURE; END IF;\n  END IF;\n  pkg_pricing.order_totals(:ORDERS.ORDER_ID,\n                           :CTRL.SUBTOTAL, :CTRL.DISCOUNT_AMT,\n                           :CTRL.GST_AMT, :CTRL.QST_AMT, :CTRL.TOTAL_DUE);\nEXCEPTION WHEN OTHERS THEN\n  MESSAGE(SUBSTR(SQLERRM, 1, 200));\n  RAISE FORM_TRIGGER_FAILURE;\nEND;",
+                  "lineas": 12,
+                  "linea_inicio_archivo": 98,
+                  "hallazgos": [
+                    {
+                      "categoria": "variable_system",
+                      "simbolo": ":SYSTEM.FORM_STATUS",
+                      "acceso": "lectura",
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 2,
+                      "columna": 6,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "transaccion",
+                      "simbolo": "COMMIT_FORM",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 3,
+                      "columna": 5,
+                      "riesgo": "medio"
+                    },
+                    {
+                      "categoria": "variable_system",
+                      "simbolo": ":SYSTEM.FORM_STATUS",
+                      "acceso": "lectura",
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 4,
+                      "columna": 8,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "control_errores",
+                      "simbolo": "RAISE",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": "FORM_TRIGGER_FAILURE",
+                      "linea": 4,
+                      "columna": 45,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "llamada",
+                      "simbolo": "PKG_PRICING.ORDER_TOTALS",
+                      "acceso": null,
+                      "argumentos": [
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 6,
+                      "columna": 3,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "referencia_item",
+                      "simbolo": ":ORDERS.ORDER_ID",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 6,
+                      "columna": 28,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "referencia_item",
+                      "simbolo": ":CTRL.SUBTOTAL",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 7,
+                      "columna": 28,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "referencia_item",
+                      "simbolo": ":CTRL.DISCOUNT_AMT",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 7,
+                      "columna": 44,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "referencia_item",
+                      "simbolo": ":CTRL.GST_AMT",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 8,
+                      "columna": 28,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "referencia_item",
+                      "simbolo": ":CTRL.QST_AMT",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 8,
+                      "columna": 43,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "referencia_item",
+                      "simbolo": ":CTRL.TOTAL_DUE",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 8,
+                      "columna": 58,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "control_errores",
+                      "simbolo": "WHEN OTHERS",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 9,
+                      "columna": 11,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "mensaje",
+                      "simbolo": "MESSAGE",
+                      "acceso": null,
+                      "argumentos": [
+                        null
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 10,
+                      "columna": 3,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "control_errores",
+                      "simbolo": "RAISE",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": "FORM_TRIGGER_FAILURE",
+                      "linea": 11,
+                      "columna": 3,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "CONFIRM_BTN",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 100
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "CONFIRM",
+            "propiedades": {
+              "MouseNavigate": "false"
+            },
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "ORDERS_fmb.xml",
+                  "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+                  "linea": 101
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "CTRL.CONFIRM_BTN",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "BEGIN\n  IF :System.Form_Status = 'CHANGED' THEN\n    COMMIT_FORM;\n    IF :System.Form_Status = 'CHANGED' THEN RAISE FORM_TRIGGER_FAILURE; END IF;\n  END IF;\n  pkg_orders.set_status(:ORDERS.ORDER_ID, 'Confirmed');\n  Forms_Ddl('COMMIT');\n  Refresh_Order_Header;\n  MESSAGE('Order ' || TO_CHAR(:ORDERS.ORDER_ID) || ' is now Confirmed.');\nEXCEPTION WHEN OTHERS THEN\n  MESSAGE(SUBSTR(SQLERRM, 1, 200));\n  RAISE FORM_TRIGGER_FAILURE;\nEND;",
+                  "lineas": 13,
+                  "linea_inicio_archivo": 101,
+                  "hallazgos": [
+                    {
+                      "categoria": "variable_system",
+                      "simbolo": ":SYSTEM.FORM_STATUS",
+                      "acceso": "lectura",
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 2,
+                      "columna": 6,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "transaccion",
+                      "simbolo": "COMMIT_FORM",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 3,
+                      "columna": 5,
+                      "riesgo": "medio"
+                    },
+                    {
+                      "categoria": "variable_system",
+                      "simbolo": ":SYSTEM.FORM_STATUS",
+                      "acceso": "lectura",
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 4,
+                      "columna": 8,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "control_errores",
+                      "simbolo": "RAISE",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": "FORM_TRIGGER_FAILURE",
+                      "linea": 4,
+                      "columna": 45,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "llamada",
+                      "simbolo": "PKG_ORDERS.SET_STATUS",
+                      "acceso": null,
+                      "argumentos": [
+                        null,
+                        "Confirmed"
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 6,
+                      "columna": 3,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "referencia_item",
+                      "simbolo": ":ORDERS.ORDER_ID",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 6,
+                      "columna": 25,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "sql_dinamico",
+                      "simbolo": "FORMS_DDL",
+                      "acceso": null,
+                      "argumentos": [
+                        "COMMIT"
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 7,
+                      "columna": 3,
+                      "riesgo": "alto"
+                    },
+                    {
+                      "categoria": "llamada",
+                      "simbolo": "REFRESH_ORDER_HEADER",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 8,
+                      "columna": 3,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "mensaje",
+                      "simbolo": "MESSAGE",
+                      "acceso": null,
+                      "argumentos": [
+                        null
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 9,
+                      "columna": 3,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "referencia_item",
+                      "simbolo": ":ORDERS.ORDER_ID",
+                      "acceso": "lectura",
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 9,
+                      "columna": 31,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "control_errores",
+                      "simbolo": "WHEN OTHERS",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 10,
+                      "columna": 11,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "mensaje",
+                      "simbolo": "MESSAGE",
+                      "acceso": null,
+                      "argumentos": [
+                        null
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 11,
+                      "columna": 3,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "control_errores",
+                      "simbolo": "RAISE",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": "FORM_TRIGGER_FAILURE",
+                      "linea": 12,
+                      "columna": 3,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "READY_BTN",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 103
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "MARK READY",
+            "propiedades": {
+              "MouseNavigate": "false"
+            },
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "ORDERS_fmb.xml",
+                  "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+                  "linea": 104
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "CTRL.READY_BTN",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "BEGIN\n  IF :System.Form_Status = 'CHANGED' THEN\n    COMMIT_FORM;\n    IF :System.Form_Status = 'CHANGED' THEN RAISE FORM_TRIGGER_FAILURE; END IF;\n  END IF;\n  pkg_orders.set_status(:ORDERS.ORDER_ID, 'Ready');\n  Forms_Ddl('COMMIT');\n  Refresh_Order_Header;\n  MESSAGE('Order ' || TO_CHAR(:ORDERS.ORDER_ID) || ' is now Ready.');\nEXCEPTION WHEN OTHERS THEN\n  MESSAGE(SUBSTR(SQLERRM, 1, 200));\n  RAISE FORM_TRIGGER_FAILURE;\nEND;",
+                  "lineas": 13,
+                  "linea_inicio_archivo": 104,
+                  "hallazgos": [
+                    {
+                      "categoria": "variable_system",
+                      "simbolo": ":SYSTEM.FORM_STATUS",
+                      "acceso": "lectura",
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 2,
+                      "columna": 6,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "transaccion",
+                      "simbolo": "COMMIT_FORM",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 3,
+                      "columna": 5,
+                      "riesgo": "medio"
+                    },
+                    {
+                      "categoria": "variable_system",
+                      "simbolo": ":SYSTEM.FORM_STATUS",
+                      "acceso": "lectura",
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 4,
+                      "columna": 8,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "control_errores",
+                      "simbolo": "RAISE",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": "FORM_TRIGGER_FAILURE",
+                      "linea": 4,
+                      "columna": 45,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "llamada",
+                      "simbolo": "PKG_ORDERS.SET_STATUS",
+                      "acceso": null,
+                      "argumentos": [
+                        null,
+                        "Ready"
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 6,
+                      "columna": 3,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "referencia_item",
+                      "simbolo": ":ORDERS.ORDER_ID",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 6,
+                      "columna": 25,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "sql_dinamico",
+                      "simbolo": "FORMS_DDL",
+                      "acceso": null,
+                      "argumentos": [
+                        "COMMIT"
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 7,
+                      "columna": 3,
+                      "riesgo": "alto"
+                    },
+                    {
+                      "categoria": "llamada",
+                      "simbolo": "REFRESH_ORDER_HEADER",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 8,
+                      "columna": 3,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "mensaje",
+                      "simbolo": "MESSAGE",
+                      "acceso": null,
+                      "argumentos": [
+                        null
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 9,
+                      "columna": 3,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "referencia_item",
+                      "simbolo": ":ORDERS.ORDER_ID",
+                      "acceso": "lectura",
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 9,
+                      "columna": 31,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "control_errores",
+                      "simbolo": "WHEN OTHERS",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 10,
+                      "columna": 11,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "mensaje",
+                      "simbolo": "MESSAGE",
+                      "acceso": null,
+                      "argumentos": [
+                        null
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 11,
+                      "columna": 3,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "control_errores",
+                      "simbolo": "RAISE",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": "FORM_TRIGGER_FAILURE",
+                      "linea": 12,
+                      "columna": 3,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "PAY_BTN",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 106
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "PAY",
+            "propiedades": {
+              "MouseNavigate": "false"
+            },
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "ORDERS_fmb.xml",
+                  "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+                  "linea": 107
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "CTRL.PAY_BTN",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "BEGIN\n  IF :System.Form_Status = 'CHANGED' THEN\n    COMMIT_FORM;\n    IF :System.Form_Status = 'CHANGED' THEN RAISE FORM_TRIGGER_FAILURE; END IF;\n  END IF;\n  pkg_orders.set_status(:ORDERS.ORDER_ID, 'Paid', NULL, NVL(:CTRL.PAY_METHOD, 'Cash'));\n  Forms_Ddl('COMMIT');\n  Refresh_Order_Header;\n  MESSAGE('Order ' || TO_CHAR(:ORDERS.ORDER_ID) || ' is now Paid.');\nEXCEPTION WHEN OTHERS THEN\n  MESSAGE(SUBSTR(SQLERRM, 1, 200));\n  RAISE FORM_TRIGGER_FAILURE;\nEND;",
+                  "lineas": 13,
+                  "linea_inicio_archivo": 107,
+                  "hallazgos": [
+                    {
+                      "categoria": "variable_system",
+                      "simbolo": ":SYSTEM.FORM_STATUS",
+                      "acceso": "lectura",
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 2,
+                      "columna": 6,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "transaccion",
+                      "simbolo": "COMMIT_FORM",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 3,
+                      "columna": 5,
+                      "riesgo": "medio"
+                    },
+                    {
+                      "categoria": "variable_system",
+                      "simbolo": ":SYSTEM.FORM_STATUS",
+                      "acceso": "lectura",
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 4,
+                      "columna": 8,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "control_errores",
+                      "simbolo": "RAISE",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": "FORM_TRIGGER_FAILURE",
+                      "linea": 4,
+                      "columna": 45,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "llamada",
+                      "simbolo": "PKG_ORDERS.SET_STATUS",
+                      "acceso": null,
+                      "argumentos": [
+                        null,
+                        "Paid",
+                        null,
+                        null
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 6,
+                      "columna": 3,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "referencia_item",
+                      "simbolo": ":ORDERS.ORDER_ID",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 6,
+                      "columna": 25,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "referencia_item",
+                      "simbolo": ":CTRL.PAY_METHOD",
+                      "acceso": "lectura",
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 6,
+                      "columna": 61,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "sql_dinamico",
+                      "simbolo": "FORMS_DDL",
+                      "acceso": null,
+                      "argumentos": [
+                        "COMMIT"
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 7,
+                      "columna": 3,
+                      "riesgo": "alto"
+                    },
+                    {
+                      "categoria": "llamada",
+                      "simbolo": "REFRESH_ORDER_HEADER",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 8,
+                      "columna": 3,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "mensaje",
+                      "simbolo": "MESSAGE",
+                      "acceso": null,
+                      "argumentos": [
+                        null
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 9,
+                      "columna": 3,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "referencia_item",
+                      "simbolo": ":ORDERS.ORDER_ID",
+                      "acceso": "lectura",
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 9,
+                      "columna": 31,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "control_errores",
+                      "simbolo": "WHEN OTHERS",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 10,
+                      "columna": 11,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "mensaje",
+                      "simbolo": "MESSAGE",
+                      "acceso": null,
+                      "argumentos": [
+                        null
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 11,
+                      "columna": 3,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "control_errores",
+                      "simbolo": "RAISE",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": "FORM_TRIGGER_FAILURE",
+                      "linea": 12,
+                      "columna": 3,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "CANCEL_BTN",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "ORDERS_fmb.xml",
+              "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+              "linea": 109
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "CANCEL ORDER",
+            "propiedades": {
+              "MouseNavigate": "false"
+            },
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "ORDERS_fmb.xml",
+                  "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+                  "linea": 110
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "CTRL.CANCEL_BTN",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "BEGIN\n  IF :System.Form_Status = 'CHANGED' THEN\n    COMMIT_FORM;\n    IF :System.Form_Status = 'CHANGED' THEN RAISE FORM_TRIGGER_FAILURE; END IF;\n  END IF;\n  pkg_orders.set_status(:ORDERS.ORDER_ID, 'Cancelled', :CTRL.CANCEL_REASON);\n  Forms_Ddl('COMMIT');\n  Refresh_Order_Header;\n  MESSAGE('Order ' || TO_CHAR(:ORDERS.ORDER_ID) || ' is now Cancelled.');\nEXCEPTION WHEN OTHERS THEN\n  MESSAGE(SUBSTR(SQLERRM, 1, 200));\n  RAISE FORM_TRIGGER_FAILURE;\nEND;",
+                  "lineas": 13,
+                  "linea_inicio_archivo": 110,
+                  "hallazgos": [
+                    {
+                      "categoria": "variable_system",
+                      "simbolo": ":SYSTEM.FORM_STATUS",
+                      "acceso": "lectura",
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 2,
+                      "columna": 6,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "transaccion",
+                      "simbolo": "COMMIT_FORM",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 3,
+                      "columna": 5,
+                      "riesgo": "medio"
+                    },
+                    {
+                      "categoria": "variable_system",
+                      "simbolo": ":SYSTEM.FORM_STATUS",
+                      "acceso": "lectura",
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 4,
+                      "columna": 8,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "control_errores",
+                      "simbolo": "RAISE",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": "FORM_TRIGGER_FAILURE",
+                      "linea": 4,
+                      "columna": 45,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "llamada",
+                      "simbolo": "PKG_ORDERS.SET_STATUS",
+                      "acceso": null,
+                      "argumentos": [
+                        null,
+                        "Cancelled",
+                        null
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 6,
+                      "columna": 3,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "referencia_item",
+                      "simbolo": ":ORDERS.ORDER_ID",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 6,
+                      "columna": 25,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "referencia_item",
+                      "simbolo": ":CTRL.CANCEL_REASON",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 6,
+                      "columna": 56,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "sql_dinamico",
+                      "simbolo": "FORMS_DDL",
+                      "acceso": null,
+                      "argumentos": [
+                        "COMMIT"
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 7,
+                      "columna": 3,
+                      "riesgo": "alto"
+                    },
+                    {
+                      "categoria": "llamada",
+                      "simbolo": "REFRESH_ORDER_HEADER",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 8,
+                      "columna": 3,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "mensaje",
+                      "simbolo": "MESSAGE",
+                      "acceso": null,
+                      "argumentos": [
+                        null
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 9,
+                      "columna": 3,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "referencia_item",
+                      "simbolo": ":ORDERS.ORDER_ID",
+                      "acceso": "lectura",
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 9,
+                      "columna": 31,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "control_errores",
+                      "simbolo": "WHEN OTHERS",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 10,
+                      "columna": 11,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "mensaje",
+                      "simbolo": "MESSAGE",
+                      "acceso": null,
+                      "argumentos": [
+                        null
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 11,
+                      "columna": 3,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "control_errores",
+                      "simbolo": "RAISE",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": "FORM_TRIGGER_FAILURE",
+                      "linea": 12,
+                      "columna": 3,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          }
+        ],
+        "triggers": []
+      }
+    ],
+    "relaciones": [
+      {
+        "nombre": "ORDERS_ORDER_ITEMS",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "ORDERS_fmb.xml",
+          "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+          "linea": 60
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "bloque_maestro": "ORDERS",
+        "bloque_detalle": "ORDER_ITEMS",
+        "condicion": "ORDER_ITEMS.ORDER_ID_FK = ORDERS.ORDER_ID",
+        "borrado": "non_isolated",
+        "coordinacion_diferida": false,
+        "coordinacion_automatica": false
+      }
+    ],
+    "lovs": [
+      {
+        "nombre": "LOV15",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "ORDERS_fmb.xml",
+          "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+          "linea": 117
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "grupo_registros": "LOV15",
+        "titulo": "Product List",
+        "columnas": [
+          {
+            "columna": "PRODUCT_ID",
+            "item_retorno": "ORDER_ITEMS.PRODUCT_ID_FK"
+          },
+          {
+            "columna": "NAME",
+            "item_retorno": null
+          },
+          {
+            "columna": "PRICE",
+            "item_retorno": "ORDER_ITEMS.UNIT_PRICE"
+          }
+        ]
+      }
+    ],
+    "grupos_registros": [
+      {
+        "nombre": "LOV15",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "ORDERS_fmb.xml",
+          "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+          "linea": 126
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "consulta",
+        "consulta": "SELECT PRODUCT_ID, NAME, PRICE FROM PRODUCTS",
+        "columnas": [
+          {
+            "nombre": "PRODUCT_ID",
+            "tipo_dato": "Number",
+            "valores": []
+          },
+          {
+            "nombre": "NAME",
+            "tipo_dato": "Character",
+            "valores": []
+          },
+          {
+            "nombre": "PRICE",
+            "tipo_dato": "Number",
+            "valores": []
+          }
+        ]
+      }
+    ],
+    "triggers": [
+      {
+        "nombre": "ON-CLEAR-DETAILS",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "ORDERS_fmb.xml",
+          "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+          "linea": 131
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "nivel": "formulario",
+        "ambito": "ORDERS",
+        "ejecucion": "override",
+        "codigo": {
+          "texto": "--\n-- Begin default relation program section\n--\nBEGIN\n  Clear_All_Master_Details;\nEND;\n--\n-- End default relation program section\n--\n",
+          "lineas": 10,
+          "linea_inicio_archivo": 131,
+          "hallazgos": [
+            {
+              "categoria": "llamada",
+              "simbolo": "CLEAR_ALL_MASTER_DETAILS",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 5,
+              "columna": 3,
+              "riesgo": null
+            }
+          ]
+        },
+        "hereda_de": null
+      },
+      {
+        "nombre": "WHEN-NEW-FORM-INSTANCE",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "ORDERS_fmb.xml",
+          "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+          "linea": 132
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "nivel": "formulario",
+        "ambito": "ORDERS",
+        "ejecucion": "override",
+        "codigo": {
+          "texto": "EXECUTE_QUERY;",
+          "lineas": 1,
+          "linea_inicio_archivo": 132,
+          "hallazgos": [
+            {
+              "categoria": "consulta",
+              "simbolo": "EXECUTE_QUERY",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 1,
+              "columna": 1,
+              "riesgo": null
+            }
+          ]
+        },
+        "hereda_de": null
+      }
+    ],
+    "unidades_programa": [
+      {
+        "nombre": "REFRESH_ORDER_HEADER",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "ORDERS_fmb.xml",
+          "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+          "linea": 122
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "procedimiento",
+        "codigo": {
+          "texto": "PROCEDURE Refresh_Order_Header IS\n  v_rec NUMBER := TO_NUMBER(GET_BLOCK_PROPERTY('ORDERS', CURRENT_RECORD));\nBEGIN\n  SELECT Statues, Total_Amount, Discount, Final_Amount\n    INTO :ORDERS.STATUES, :ORDERS.TOTAL_AMOUNT, :ORDERS.DISCOUNT, :ORDERS.FINAL_AMOUNT\n    FROM Orders\n   WHERE Order_ID = :ORDERS.ORDER_ID;\n  SET_RECORD_PROPERTY(v_rec, 'ORDERS', STATUS, QUERY_STATUS);\nEND;",
+          "lineas": 9,
+          "linea_inicio_archivo": 122,
+          "hallazgos": [
+            {
+              "categoria": "interfaz_dinamica",
+              "simbolo": "GET_BLOCK_PROPERTY",
+              "acceso": null,
+              "argumentos": [
+                "ORDERS",
+                null
+              ],
+              "propiedad": "CURRENT_RECORD",
+              "valor": null,
+              "linea": 2,
+              "columna": 29,
+              "riesgo": null
+            },
+            {
+              "categoria": "consulta",
+              "simbolo": "SELECT",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": "ORDERS",
+              "linea": 4,
+              "columna": 3,
+              "riesgo": null
+            },
+            {
+              "categoria": "referencia_item",
+              "simbolo": ":ORDERS.STATUES",
+              "acceso": "escritura",
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 5,
+              "columna": 10,
+              "riesgo": null
+            },
+            {
+              "categoria": "referencia_item",
+              "simbolo": ":ORDERS.TOTAL_AMOUNT",
+              "acceso": "escritura",
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 5,
+              "columna": 27,
+              "riesgo": null
+            },
+            {
+              "categoria": "referencia_item",
+              "simbolo": ":ORDERS.DISCOUNT",
+              "acceso": "escritura",
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 5,
+              "columna": 49,
+              "riesgo": null
+            },
+            {
+              "categoria": "referencia_item",
+              "simbolo": ":ORDERS.FINAL_AMOUNT",
+              "acceso": "escritura",
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 5,
+              "columna": 67,
+              "riesgo": null
+            },
+            {
+              "categoria": "referencia_item",
+              "simbolo": ":ORDERS.ORDER_ID",
+              "acceso": "lectura",
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 7,
+              "columna": 21,
+              "riesgo": null
+            },
+            {
+              "categoria": "interfaz_dinamica",
+              "simbolo": "SET_RECORD_PROPERTY",
+              "acceso": null,
+              "argumentos": [
+                null,
+                "ORDERS",
+                null,
+                null
+              ],
+              "propiedad": "STATUS",
+              "valor": "QUERY_STATUS",
+              "linea": 8,
+              "columna": 3,
+              "riesgo": null
+            }
+          ]
+        },
+        "hereda_de": null
+      },
+      {
+        "nombre": "CHECK_PACKAGE_FAILURE",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "ORDERS_fmb.xml",
+          "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+          "linea": 123
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "procedimiento",
+        "codigo": {
+          "texto": "Procedure Check_Package_Failure IS\nBEGIN\n  IF NOT ( Form_Success ) THEN\n    RAISE Form_Trigger_Failure;\n  END IF;\nEND;",
+          "lineas": 6,
+          "linea_inicio_archivo": 123,
+          "hallazgos": [
+            {
+              "categoria": "control_errores",
+              "simbolo": "FORM_SUCCESS",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 3,
+              "columna": 12,
+              "riesgo": null
+            },
+            {
+              "categoria": "control_errores",
+              "simbolo": "RAISE",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": "FORM_TRIGGER_FAILURE",
+              "linea": 4,
+              "columna": 5,
+              "riesgo": null
+            }
+          ]
+        },
+        "hereda_de": null
+      },
+      {
+        "nombre": "QUERY_MASTER_DETAILS",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "ORDERS_fmb.xml",
+          "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+          "linea": 124
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "procedimiento",
+        "codigo": {
+          "texto": "PROCEDURE Query_Master_Details(rel_id Relation,detail VARCHAR2) IS\n  oldmsg VARCHAR2(2);  -- Old Message Level Setting\n  reldef VARCHAR2(5);  -- Relation Deferred Setting\nBEGIN\n  --\n  -- Initialize Local Variable(s)\n  --\n  reldef := Get_Relation_Property(rel_id, DEFERRED_COORDINATION);\n  oldmsg := :System.Message_Level;\n  --\n  -- If NOT Deferred, Goto detail and execute the query.\n  --\n  IF reldef = 'FALSE' THEN\n    Go_Block(detail);\n    Check_Package_Failure;\n    :System.Message_Level := '10';\n    Execute_Query;\n    :System.Message_Level := oldmsg;\n  ELSE\n    --\n    -- Relation is deferred, mark the detail block as un-coordinated\n    --\n    Set_Block_Property(detail, COORDINATION_STATUS, NON_COORDINATED);\n  END IF;\n\nEXCEPTION\n    WHEN Form_Trigger_Failure THEN\n      :System.Message_Level := oldmsg;\n      RAISE;\nEND Query_Master_Details;\n",
+          "lineas": 31,
+          "linea_inicio_archivo": 124,
+          "hallazgos": [
+            {
+              "categoria": "interfaz_dinamica",
+              "simbolo": "GET_RELATION_PROPERTY",
+              "acceso": null,
+              "argumentos": [
+                null,
+                null
+              ],
+              "propiedad": "DEFERRED_COORDINATION",
+              "valor": null,
+              "linea": 8,
+              "columna": 13,
+              "riesgo": null
+            },
+            {
+              "categoria": "variable_system",
+              "simbolo": ":SYSTEM.MESSAGE_LEVEL",
+              "acceso": "lectura",
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 9,
+              "columna": 13,
+              "riesgo": null
+            },
+            {
+              "categoria": "navegacion",
+              "simbolo": "GO_BLOCK",
+              "acceso": null,
+              "argumentos": [
+                null
+              ],
+              "propiedad": null,
+              "valor": null,
+              "linea": 14,
+              "columna": 5,
+              "riesgo": null
+            },
+            {
+              "categoria": "llamada",
+              "simbolo": "CHECK_PACKAGE_FAILURE",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 15,
+              "columna": 5,
+              "riesgo": null
+            },
+            {
+              "categoria": "variable_system",
+              "simbolo": ":SYSTEM.MESSAGE_LEVEL",
+              "acceso": "escritura",
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 16,
+              "columna": 5,
+              "riesgo": null
+            },
+            {
+              "categoria": "consulta",
+              "simbolo": "EXECUTE_QUERY",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 17,
+              "columna": 5,
+              "riesgo": null
+            },
+            {
+              "categoria": "variable_system",
+              "simbolo": ":SYSTEM.MESSAGE_LEVEL",
+              "acceso": "escritura",
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 18,
+              "columna": 5,
+              "riesgo": null
+            },
+            {
+              "categoria": "interfaz_dinamica",
+              "simbolo": "SET_BLOCK_PROPERTY",
+              "acceso": null,
+              "argumentos": [
+                null,
+                null,
+                null
+              ],
+              "propiedad": "COORDINATION_STATUS",
+              "valor": "NON_COORDINATED",
+              "linea": 23,
+              "columna": 5,
+              "riesgo": null
+            },
+            {
+              "categoria": "variable_system",
+              "simbolo": ":SYSTEM.MESSAGE_LEVEL",
+              "acceso": "escritura",
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 28,
+              "columna": 7,
+              "riesgo": null
+            },
+            {
+              "categoria": "control_errores",
+              "simbolo": "RAISE",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 29,
+              "columna": 7,
+              "riesgo": null
+            }
+          ]
+        },
+        "hereda_de": null
+      },
+      {
+        "nombre": "CLEAR_ALL_MASTER_DETAILS",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "ORDERS_fmb.xml",
+          "sha256": "8cdaa068dd9279b15e3778389c69d52a27c24f2b9fe2f2c96303fef0d5baaffb",
+          "linea": 125
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "procedimiento",
+        "codigo": {
+          "texto": "PROCEDURE Clear_All_Master_Details IS\n  mastblk  VARCHAR2(30);  -- Initial Master Block Causing Coord\n  coordop  VARCHAR2(30);  -- Operation Causing the Coord\n  trigblk  VARCHAR2(30);  -- Cur Block On-Clear-Details Fires On\n  startitm VARCHAR2(61);  -- Item in which cursor started\n  frmstat  VARCHAR2(15);  -- Form Status\n  curblk   VARCHAR2(30);  -- Current Block\n  currel   VARCHAR2(30);  -- Current Relation\n  curdtl   VARCHAR2(30);  -- Current Detail Block\n\n  FUNCTION First_Changed_Block_Below(Master VARCHAR2)\n  RETURN VARCHAR2 IS\n    curblk VARCHAR2(30);  -- Current Block\n    currel VARCHAR2(30);  -- Current Relation\n    retblk VARCHAR2(30);  -- Return Block\n  BEGIN\n    --\n    -- Initialize Local Vars\n    --\n    curblk := Master;\n    currel := Get_Block_Property(curblk,  FIRST_MASTER_RELATION);\n    --\n    -- While there exists another relation for this block\n    --\n    WHILE currel IS NOT NULL LOOP\n      --\n      -- Get the name of the detail block\n      --\n      curblk := Get_Relation_Property(currel, DETAIL_NAME);\n      --\n      -- If this block has changes, return its name\n      --\n      IF ( Get_Block_Property(curblk, STATUS) = 'CHANGED' ) THEN\n        RETURN curblk;\n      ELSE\n        --\n        -- No changes, recursively look for changed blocks below\n        --\n        retblk := First_Changed_Block_Below(curblk);\n        --\n        -- If some block below is changed, return its name\n        --\n        IF retblk IS NOT NULL THEN\n          RETURN retblk;\n        ELSE\n          --\n          -- Consider the next relation\n          --\n          currel := Get_Relation_Property(currel, NEXT_MASTER_RELATION);\n        END IF;\n      END IF;\n    END LOOP;\n\n    --\n    -- No changed blocks were found\n    --\n    RETURN NULL;\n  END First_Changed_Block_Below;\n\nBEGIN\n  --\n  -- Init Local Vars\n  --\n  mastblk  := :System.Master_Block;\n  coordop  := :System.Coordination_Operation;\n  trigblk  := :System.Trigger_Block;\n  startitm := :System.Cursor_Item;\n  frmstat  := :System.Form_Status;\n\n  --\n  -- If the coordination operation is anything but CLEAR_RECORD or\n  -- SYNCHRONIZE_BLOCKS, then continue checking.\n  --\n  IF coordop NOT IN ('CLEAR_RECORD', 'SYNCHRONIZE_BLOCKS') THEN\n    --\n    -- If we're processing the driving master block...\n    --\n    IF mastblk = trigblk THEN\n      --\n      -- If something in the form is changed, find the\n      -- first changed block below the master\n      --\n      IF frmstat = 'CHANGED' THEN\n        curblk := First_Changed_Block_Below(mastblk);\n        --\n        -- If we find a changed block below, go there\n        -- and Ask to commit the changes.\n        --\n        IF curblk IS NOT NULL THEN\n          Go_Block(curblk);\n          Check_Package_Failure;\n          Clear_Block(ASK_COMMIT);\n          --\n          -- If user cancels commit dialog, raise error\n          --\n          IF NOT ( :System.Form_Status = 'QUERY'\n                   OR :System.Block_Status = 'NEW' ) THEN\n            RAISE Form_Trigger_Failure;\n          END IF;\n        END IF;\n      END IF;\n    END IF;\n  END IF;\n\n  --\n  -- Clear all the detail blocks for this master without\n  -- any further asking to commit.\n  --\n  currel := Get_Block_Property(trigblk, FIRST_MASTER_RELATION);\n  WHILE currel IS NOT NULL LOOP\n    curdtl := Get_Relation_Property(currel, DETAIL_NAME);\n    IF Get_Block_Property(curdtl, STATUS) <> 'NEW'  THEN\n      Go_Block(curdtl);\n      Check_Package_Failure;\n      Clear_Block(NO_VALIDATE);\n      IF :System.Block_Status <> 'NEW' THEN\n        RAISE Form_Trigger_Failure;\n      END IF;\n    END IF;\n    currel := Get_Relation_Property(currel, NEXT_MASTER_RELATION);\n  END LOOP;\n\n  --\n  -- Put cursor back where it started\n  --\n  IF :System.Cursor_Item <> startitm THEN\n    Go_Item(startitm);\n    Check_Package_Failure;\n  END IF;\n\nEXCEPTION\n  WHEN Form_Trigger_Failure THEN\n    IF :System.Cursor_Item <> startitm THEN\n      Go_Item(startitm);\n    END IF;\n    RAISE;\n\nEND Clear_All_Master_Details;\n",
+          "lineas": 139,
+          "linea_inicio_archivo": 125,
+          "hallazgos": [
+            {
+              "categoria": "interfaz_dinamica",
+              "simbolo": "GET_BLOCK_PROPERTY",
+              "acceso": null,
+              "argumentos": [
+                null,
+                null
+              ],
+              "propiedad": "FIRST_MASTER_RELATION",
+              "valor": null,
+              "linea": 21,
+              "columna": 15,
+              "riesgo": null
+            },
+            {
+              "categoria": "interfaz_dinamica",
+              "simbolo": "GET_RELATION_PROPERTY",
+              "acceso": null,
+              "argumentos": [
+                null,
+                null
+              ],
+              "propiedad": "DETAIL_NAME",
+              "valor": null,
+              "linea": 29,
+              "columna": 17,
+              "riesgo": null
+            },
+            {
+              "categoria": "interfaz_dinamica",
+              "simbolo": "GET_BLOCK_PROPERTY",
+              "acceso": null,
+              "argumentos": [
+                null,
+                null
+              ],
+              "propiedad": "STATUS",
+              "valor": null,
+              "linea": 33,
+              "columna": 12,
+              "riesgo": null
+            },
+            {
+              "categoria": "llamada",
+              "simbolo": "FIRST_CHANGED_BLOCK_BELOW",
+              "acceso": null,
+              "argumentos": [
+                null
+              ],
+              "propiedad": null,
+              "valor": null,
+              "linea": 39,
+              "columna": 19,
+              "riesgo": null
+            },
+            {
+              "categoria": "interfaz_dinamica",
+              "simbolo": "GET_RELATION_PROPERTY",
+              "acceso": null,
+              "argumentos": [
+                null,
+                null
+              ],
+              "propiedad": "NEXT_MASTER_RELATION",
+              "valor": null,
+              "linea": 49,
+              "columna": 21,
+              "riesgo": null
+            },
+            {
+              "categoria": "variable_system",
+              "simbolo": ":SYSTEM.MASTER_BLOCK",
+              "acceso": "lectura",
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 64,
+              "columna": 15,
+              "riesgo": null
+            },
+            {
+              "categoria": "variable_system",
+              "simbolo": ":SYSTEM.COORDINATION_OPERATION",
+              "acceso": "lectura",
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 65,
+              "columna": 15,
+              "riesgo": null
+            },
+            {
+              "categoria": "variable_system",
+              "simbolo": ":SYSTEM.TRIGGER_BLOCK",
+              "acceso": "lectura",
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 66,
+              "columna": 15,
+              "riesgo": null
+            },
+            {
+              "categoria": "variable_system",
+              "simbolo": ":SYSTEM.CURSOR_ITEM",
+              "acceso": "lectura",
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 67,
+              "columna": 15,
+              "riesgo": null
+            },
+            {
+              "categoria": "variable_system",
+              "simbolo": ":SYSTEM.FORM_STATUS",
+              "acceso": "lectura",
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 68,
+              "columna": 15,
+              "riesgo": null
+            },
+            {
+              "categoria": "llamada",
+              "simbolo": "FIRST_CHANGED_BLOCK_BELOW",
+              "acceso": null,
+              "argumentos": [
+                null
+              ],
+              "propiedad": null,
+              "valor": null,
+              "linea": 84,
+              "columna": 19,
+              "riesgo": null
+            },
+            {
+              "categoria": "navegacion",
+              "simbolo": "GO_BLOCK",
+              "acceso": null,
+              "argumentos": [
+                null
+              ],
+              "propiedad": null,
+              "valor": null,
+              "linea": 90,
+              "columna": 11,
+              "riesgo": null
+            },
+            {
+              "categoria": "llamada",
+              "simbolo": "CHECK_PACKAGE_FAILURE",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 91,
+              "columna": 11,
+              "riesgo": null
+            },
+            {
+              "categoria": "transaccion",
+              "simbolo": "CLEAR_BLOCK",
+              "acceso": null,
+              "argumentos": [
+                null
+              ],
+              "propiedad": null,
+              "valor": null,
+              "linea": 92,
+              "columna": 11,
+              "riesgo": null
+            },
+            {
+              "categoria": "variable_system",
+              "simbolo": ":SYSTEM.FORM_STATUS",
+              "acceso": "lectura",
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 96,
+              "columna": 20,
+              "riesgo": null
+            },
+            {
+              "categoria": "variable_system",
+              "simbolo": ":SYSTEM.BLOCK_STATUS",
+              "acceso": "lectura",
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 97,
+              "columna": 23,
+              "riesgo": null
+            },
+            {
+              "categoria": "control_errores",
+              "simbolo": "RAISE",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": "FORM_TRIGGER_FAILURE",
+              "linea": 98,
+              "columna": 13,
+              "riesgo": null
+            },
+            {
+              "categoria": "interfaz_dinamica",
+              "simbolo": "GET_BLOCK_PROPERTY",
+              "acceso": null,
+              "argumentos": [
+                null,
+                null
+              ],
+              "propiedad": "FIRST_MASTER_RELATION",
+              "valor": null,
+              "linea": 109,
+              "columna": 13,
+              "riesgo": null
+            },
+            {
+              "categoria": "interfaz_dinamica",
+              "simbolo": "GET_RELATION_PROPERTY",
+              "acceso": null,
+              "argumentos": [
+                null,
+                null
+              ],
+              "propiedad": "DETAIL_NAME",
+              "valor": null,
+              "linea": 111,
+              "columna": 15,
+              "riesgo": null
+            },
+            {
+              "categoria": "interfaz_dinamica",
+              "simbolo": "GET_BLOCK_PROPERTY",
+              "acceso": null,
+              "argumentos": [
+                null,
+                null
+              ],
+              "propiedad": "STATUS",
+              "valor": null,
+              "linea": 112,
+              "columna": 8,
+              "riesgo": null
+            },
+            {
+              "categoria": "navegacion",
+              "simbolo": "GO_BLOCK",
+              "acceso": null,
+              "argumentos": [
+                null
+              ],
+              "propiedad": null,
+              "valor": null,
+              "linea": 113,
+              "columna": 7,
+              "riesgo": null
+            },
+            {
+              "categoria": "llamada",
+              "simbolo": "CHECK_PACKAGE_FAILURE",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 114,
+              "columna": 7,
+              "riesgo": null
+            },
+            {
+              "categoria": "transaccion",
+              "simbolo": "CLEAR_BLOCK",
+              "acceso": null,
+              "argumentos": [
+                null
+              ],
+              "propiedad": null,
+              "valor": null,
+              "linea": 115,
+              "columna": 7,
+              "riesgo": null
+            },
+            {
+              "categoria": "variable_system",
+              "simbolo": ":SYSTEM.BLOCK_STATUS",
+              "acceso": "lectura",
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 116,
+              "columna": 10,
+              "riesgo": null
+            },
+            {
+              "categoria": "control_errores",
+              "simbolo": "RAISE",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": "FORM_TRIGGER_FAILURE",
+              "linea": 117,
+              "columna": 9,
+              "riesgo": null
+            },
+            {
+              "categoria": "interfaz_dinamica",
+              "simbolo": "GET_RELATION_PROPERTY",
+              "acceso": null,
+              "argumentos": [
+                null,
+                null
+              ],
+              "propiedad": "NEXT_MASTER_RELATION",
+              "valor": null,
+              "linea": 120,
+              "columna": 15,
+              "riesgo": null
+            },
+            {
+              "categoria": "variable_system",
+              "simbolo": ":SYSTEM.CURSOR_ITEM",
+              "acceso": "lectura",
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 126,
+              "columna": 6,
+              "riesgo": null
+            },
+            {
+              "categoria": "navegacion",
+              "simbolo": "GO_ITEM",
+              "acceso": null,
+              "argumentos": [
+                null
+              ],
+              "propiedad": null,
+              "valor": null,
+              "linea": 127,
+              "columna": 5,
+              "riesgo": null
+            },
+            {
+              "categoria": "llamada",
+              "simbolo": "CHECK_PACKAGE_FAILURE",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 128,
+              "columna": 5,
+              "riesgo": null
+            },
+            {
+              "categoria": "variable_system",
+              "simbolo": ":SYSTEM.CURSOR_ITEM",
+              "acceso": "lectura",
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 133,
+              "columna": 8,
+              "riesgo": null
+            },
+            {
+              "categoria": "navegacion",
+              "simbolo": "GO_ITEM",
+              "acceso": null,
+              "argumentos": [
+                null
+              ],
+              "propiedad": null,
+              "valor": null,
+              "linea": 134,
+              "columna": 7,
+              "riesgo": null
+            },
+            {
+              "categoria": "control_errores",
+              "simbolo": "RAISE",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 136,
+              "columna": 5,
+              "riesgo": null
+            }
+          ]
+        },
+        "hereda_de": null
+      }
+    ],
+    "alertas": [],
+    "atributos_visuales": [],
+    "timers": [],
+    "objetos_reporte": []
+  }
+}

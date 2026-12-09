@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "PROD_SEQ",
+    "origen": {
+      "fuente": "bd",
+      "archivo": "APP_DATA.lxbd.json",
+      "sha256": "b2b2bf88f99142ee834918cb1ace342a28103b03082205fb37e8c55f286440a3",
+      "linea": null
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "objeto_bd:secuencia:APP_DATA.PROD_SEQ",
+    "fuentes_usadas": [
+      "bd"
+    ],
+    "version_herramienta_oracle": "23.26.4.0.0",
+    "riesgos": [],
+    "tipo": "objeto_bd",
+    "esquema": "APP_DATA",
+    "tipo_objeto": "secuencia",
+    "estado": "VALID",
+    "codigo": null,
+    "columnas": [],
+    "restricciones": [],
+    "tabla_trigger": null,
+    "propiedades": {
+      "minimo": "1",
+      "maximo": "9999999999999999999999999999",
+      "incremento": "1",
+      "ciclo": "N",
+      "orden": "N",
+      "cache": "20"
+    },
+    "dependencias": []
+  }
+}

@@ -1,0 +1,63 @@
+# Complejidad de migración (analysis/complejidad.py). Se ajusta sin tocar código.
+#
+# Fórmula: puntos(artefacto) = Σ peso[medida] × valor[medida]
+#          puntos(módulo)    = Σ puntos de sus artefactos
+# El nivel es el último umbral alcanzado. Es un índice RELATIVO para comparar y ordenar
+# artefactos y módulos de un mismo sistema: NO son horas ni días de esfuerzo.
+#
+# Medidas (se cuentan sobre el modelo canónico):
+#   lineas_codigo        líneas de todo el PL/SQL del artefacto (triggers, unidades, fórmulas...)
+#   bloques_codigo       número de bloques de código (cada trigger, unidad, fórmula...)
+#   bloques              bloques de datos (formulario)
+#   items                ítems de todos los bloques (formulario)
+#   relaciones           relaciones maestro-detalle (formulario)
+#   lovs                 listas de valores (formulario)
+#   consultas            consultas del modelo de datos (reporte)
+#   grupos               grupos del modelo de datos (reporte)
+#   columnas_calculadas  fórmulas, resúmenes y placeholders (reporte)
+#   triggers_formato     triggers de formato del layout (reporte)
+#   items_menu           opciones de menú (menú)
+#   columnas             columnas de tabla o vista (objeto de BD)
+#   navegaciones         formularios distintos a los que navega (grafo)
+#   hallazgos_alto       hallazgos del analizador PL/SQL con riesgo alto
+#   hallazgos_medio      hallazgos del analizador PL/SQL con riesgo medio
+#   riesgos_alto         riesgos de migración de nivel alto (analysis/riesgos.py)
+#   riesgos_medio        riesgos de migración de nivel medio
+
+pesos:
+  lineas_codigo: 0.05
+  bloques_codigo: 1
+  bloques: 3
+  items: 0.3
+  relaciones: 3
+  lovs: 1
+  consultas: 3
+  grupos: 2
+  columnas_calculadas: 1
+  triggers_formato: 1
+  items_menu: 0.2
+  columnas: 0.05
+  navegaciones: 1
+  hallazgos_alto: 3
+  hallazgos_medio: 1
+  riesgos_alto: 5
+  riesgos_medio: 2
+
+# nivel: puntos mínimos (en orden creciente)
+niveles:
+  baja: 0
+  media: 20
+  alta: 60
+  muy_alta: 150
+
+# Riesgo "reporte complejo" (analysis/riesgos.py): se marca si alguna medida alcanza su umbral.
+reporte_complejo:
+  consultas: 3
+  grupos: 4
+  columnas calculadas: 5
+  triggers de formato: 3
+
+# Propuesta automática de módulos (analysis/modulos.py), cuando no hay config/modulos.yaml:
+# un formulario que navega a esta cantidad de formularios distintos o más se considera
+# menú/concentrador y no une módulos (si no, un menú juntaría todo el sistema en uno).
+concentrador_min_destinos: 4

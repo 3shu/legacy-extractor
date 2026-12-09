@@ -1,0 +1,16 @@
+id: comprobar_exito
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: Si la acción anterior falló, detener (IF NOT FORM_SUCCESS THEN RAISE FORM_TRIGGER_FAILURE)
+aplica_a:
+  triggers:
+  - '*'
+  unidades:
+  - procedimiento
+firma:
+- IF NOT [? ( ?] FORM_SUCCESS [? ) ?] THEN RAISE FORM_TRIGGER_FAILURE ; END IF ;
+- PROCEDURE {nombre} IS BEGIN IF NOT [? ( ?] FORM_SUCCESS [? ) ?] THEN RAISE FORM_TRIGGER_FAILURE ; END IF ; END [? {fin} ?] ;
+destinos:
+  react: Manejo de errores estándar del cliente (la acción anterior ya lanza la excepción)
+  apex: 'Sin equivalente: el error detiene el proceso'

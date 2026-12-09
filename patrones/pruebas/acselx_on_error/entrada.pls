@@ -1,0 +1,21 @@
+DECLARE
+v1 NUMBER ;
+v2 VARCHAR2 ( 1 ) := ERROR_TYPE ;
+v3 NUMBER := ERROR_CODE ;
+v4 VARCHAR2 ( 2 ) := ERROR_TEXT ;
+v5 VARCHAR2 ( 3 ) := 'texto1' ;
+BEGIN
+BEGIN
+SELECT DISTINCT ( 'texto2' ) INTO v6 FROM v7 WHERE v8 = v9 AND v10 = v11 ;
+EXCEPTION WHEN NO_DATA_FOUND THEN
+v12 := 'texto3' ;
+WHEN OTHERS THEN
+v13 := 'texto4' ;
+END ;
+IF v14 = 'texto5' THEN
+v15 := v16 ( v17 . v18 ( v19 , v20 , v21 , NULL , NULL ) , 'texto6' ) ;
+RAISE FORM_TRIGGER_FAILURE ;
+ELSE
+MESSAGE ( v22 . v23 ( v24 , v25 , v26 , NULL , NULL ) , v27 ) ;
+END IF ;
+END ;

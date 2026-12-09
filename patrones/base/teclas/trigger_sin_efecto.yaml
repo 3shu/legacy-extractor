@@ -1,0 +1,15 @@
+id: trigger_sin_efecto
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: 'Trigger PRE-/POST-/WHEN- que solo hace NULL: no tiene efecto'
+aplica_a:
+  triggers:
+  - PRE-*
+  - POST-*
+  - WHEN-*
+firma: '[? BEGIN ?] NULL ; [? END ; ?]'
+prioridad: 10
+destinos:
+  react: No se genera nada
+  apex: No se genera nada

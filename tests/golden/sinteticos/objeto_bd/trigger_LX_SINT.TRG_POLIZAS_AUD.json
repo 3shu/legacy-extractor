@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "TRG_POLIZAS_AUD",
+    "origen": {
+      "fuente": "bd",
+      "archivo": "LX_SINT.lxbd.json",
+      "sha256": "a00fe60625bca3ec12119a6d8730b9a92e6ed6e4d1161c73247f1863f39b6b84",
+      "linea": null
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "objeto_bd:trigger:LX_SINT.TRG_POLIZAS_AUD",
+    "fuentes_usadas": [
+      "bd"
+    ],
+    "version_herramienta_oracle": "23.26.4.0.0",
+    "riesgos": [
+      {
+        "tipo": "sesion",
+        "nivel": "alto",
+        "descripcion": "Depende de la sesión de BD (USER, SYS_CONTEXT, LOGON...): con un pool de conexiones la sesión es la del pool; pasar el usuario autenticado de forma explícita",
+        "evidencias": [
+          "TRG_POLIZAS_AUD (línea 9): USER",
+          "TRG_POLIZAS_AUD (línea 10): SYS_CONTEXT"
+        ]
+      }
+    ],
+    "tipo": "objeto_bd",
+    "esquema": "LX_SINT",
+    "tipo_objeto": "trigger",
+    "estado": "VALID",
+    "codigo": {
+      "texto": "TRIGGER trg_polizas_aud\nAFTER INSERT OR UPDATE OR DELETE ON polizas\nFOR EACH ROW\nDECLARE\n  v_op VARCHAR2(1);\nBEGIN\n  v_op := CASE WHEN INSERTING THEN 'I' WHEN UPDATING THEN 'U' ELSE 'D' END;\n  INSERT INTO auditoria (tabla, operacion, clave, usuario, terminal, fecha)\n  VALUES ('POLIZAS', v_op, NVL(:new.poliza_id, :old.poliza_id), USER,\n          SYS_CONTEXT('USERENV', 'TERMINAL'), SYSDATE);\nEND;",
+      "lineas": 11,
+      "linea_inicio_archivo": null,
+      "hallazgos": [
+        {
+          "categoria": "consulta",
+          "simbolo": "INSERT",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": "AUDITORIA",
+          "linea": 8,
+          "columna": 3,
+          "riesgo": null
+        },
+        {
+          "categoria": "sesion_bd",
+          "simbolo": "USER",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": null,
+          "linea": 9,
+          "columna": 65,
+          "riesgo": "alto"
+        },
+        {
+          "categoria": "sesion_bd",
+          "simbolo": "SYS_CONTEXT",
+          "acceso": null,
+          "argumentos": [
+            "USERENV",
+            "TERMINAL"
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 10,
+          "columna": 11,
+          "riesgo": "alto"
+        }
+      ]
+    },
+    "columnas": [],
+    "restricciones": [],
+    "tabla_trigger": "POLIZAS",
+    "propiedades": {
+      "momento": "AFTER EACH ROW",
+      "evento": "INSERT OR UPDATE OR DELETE",
+      "objeto_base": "TABLE",
+      "habilitado": "true"
+    },
+    "dependencias": [
+      {
+        "tipo": "TABLE",
+        "nombre": "AUDITORIA",
+        "esquema": "LX_SINT"
+      },
+      {
+        "tipo": "TABLE",
+        "nombre": "POLIZAS",
+        "esquema": "LX_SINT"
+      }
+    ]
+  }
+}

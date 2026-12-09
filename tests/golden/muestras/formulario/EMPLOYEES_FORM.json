@@ -1,0 +1,905 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "EMPLOYEES_FORM",
+    "origen": {
+      "fuente": "xml_oficial",
+      "archivo": "employees_form_fmb.xml",
+      "sha256": "f9a3b81324f0527fb89ea2a006e23a16711393b6aedb1d61bc0bdc41da9fb425",
+      "linea": 3
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "formulario:EMPLOYEES_FORM",
+    "fuentes_usadas": [
+      "xml_oficial"
+    ],
+    "version_herramienta_oracle": "12.2.1.4.0",
+    "riesgos": [],
+    "tipo": "formulario",
+    "titulo": "MODULE2",
+    "modulo_menu": "DEFAULT&SMARTBAR",
+    "parametros": [],
+    "librerias_adjuntas": [],
+    "grupos_objetos": [],
+    "propiedades": {
+      "ConsoleWindow": "WINDOW1",
+      "version_modulo": "122010400"
+    },
+    "ventanas": [
+      {
+        "nombre": "WINDOW1",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "employees_form_fmb.xml",
+          "sha256": "f9a3b81324f0527fb89ea2a006e23a16711393b6aedb1d61bc0bdc41da9fb425",
+          "linea": 45
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "titulo": null,
+        "tipo": "document",
+        "modal": false
+      }
+    ],
+    "canvas": [
+      {
+        "nombre": "CANVAS4",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "employees_form_fmb.xml",
+          "sha256": "f9a3b81324f0527fb89ea2a006e23a16711393b6aedb1d61bc0bdc41da9fb425",
+          "linea": 41
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "tipo": "contenido",
+        "ventana": "WINDOW1",
+        "pestanas": [],
+        "items": [
+          "EMPLOYEES.EMPLOYEE_ID",
+          "EMPLOYEES.NAME",
+          "EMPLOYEES.PHONE",
+          "EMPLOYEES.ROLE",
+          "EMPLOYEES.SALARY",
+          "EMPLOYEES.NEXT_BTN",
+          "EMPLOYEES.PRE_BTN",
+          "EMPLOYEES.ADD_BTN",
+          "EMPLOYEES.DELETE_BTN",
+          "EMPLOYEES.SAVE_BTN",
+          "EMPLOYEES.PUSH_BUTTON6",
+          "EMPLOYEES.ITEM15",
+          "EMPLOYEES.ITEM16"
+        ]
+      }
+    ],
+    "bloques": [
+      {
+        "nombre": "EMPLOYEES",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "employees_form_fmb.xml",
+          "sha256": "f9a3b81324f0527fb89ea2a006e23a16711393b6aedb1d61bc0bdc41da9fb425",
+          "linea": 5
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "es_control": false,
+        "fuente_datos": {
+          "tipo": "tabla",
+          "nombre": "EMPLOYEES",
+          "texto": null
+        },
+        "dml_target": "EMPLOYEES",
+        "where_defecto": null,
+        "order_by_defecto": null,
+        "permite_consulta": true,
+        "permite_insercion": true,
+        "permite_actualizacion": true,
+        "permite_borrado": true,
+        "registros_visibles": 1,
+        "columnas_fuente": [
+          {
+            "nombre": "EMPLOYEE_ID",
+            "tipo_dato": "NUMBER",
+            "obligatorio": true,
+            "longitud": null,
+            "precision": null,
+            "escala": null
+          },
+          {
+            "nombre": "NAME",
+            "tipo_dato": "VARCHAR2",
+            "obligatorio": true,
+            "longitud": 100,
+            "precision": null,
+            "escala": null
+          },
+          {
+            "nombre": "PHONE",
+            "tipo_dato": "VARCHAR2",
+            "obligatorio": false,
+            "longitud": 15,
+            "precision": null,
+            "escala": null
+          },
+          {
+            "nombre": "ROLE",
+            "tipo_dato": "VARCHAR2",
+            "obligatorio": false,
+            "longitud": 60,
+            "precision": null,
+            "escala": null
+          },
+          {
+            "nombre": "SALARY",
+            "tipo_dato": "NUMBER",
+            "obligatorio": false,
+            "longitud": null,
+            "precision": 10,
+            "escala": 2
+          }
+        ],
+        "modo_bloqueo": "Automatic",
+        "propiedades": {},
+        "items": [
+          {
+            "nombre": "EMPLOYEE_ID",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "employees_form_fmb.xml",
+              "sha256": "f9a3b81324f0527fb89ea2a006e23a16711393b6aedb1d61bc0bdc41da9fb425",
+              "linea": 6
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "EMPLOYEE_ID",
+            "es_base_datos": true,
+            "tipo_dato": "Number",
+            "longitud": 40,
+            "obligatorio": true,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Employee Id",
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "NAME",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "employees_form_fmb.xml",
+              "sha256": "f9a3b81324f0527fb89ea2a006e23a16711393b6aedb1d61bc0bdc41da9fb425",
+              "linea": 7
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "NAME",
+            "es_base_datos": true,
+            "tipo_dato": "Char",
+            "longitud": 100,
+            "obligatorio": true,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Name",
+            "propiedades": {
+              "DataLengthSemantics": "BYTE"
+            },
+            "triggers": []
+          },
+          {
+            "nombre": "PHONE",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "employees_form_fmb.xml",
+              "sha256": "f9a3b81324f0527fb89ea2a006e23a16711393b6aedb1d61bc0bdc41da9fb425",
+              "linea": 8
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "PHONE",
+            "es_base_datos": true,
+            "tipo_dato": "Char",
+            "longitud": 15,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Phone",
+            "propiedades": {
+              "DataLengthSemantics": "BYTE"
+            },
+            "triggers": []
+          },
+          {
+            "nombre": "ROLE",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "employees_form_fmb.xml",
+              "sha256": "f9a3b81324f0527fb89ea2a006e23a16711393b6aedb1d61bc0bdc41da9fb425",
+              "linea": 9
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "ROLE",
+            "es_base_datos": true,
+            "tipo_dato": "Char",
+            "longitud": 60,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Role",
+            "propiedades": {
+              "DataLengthSemantics": "BYTE"
+            },
+            "triggers": []
+          },
+          {
+            "nombre": "SALARY",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "employees_form_fmb.xml",
+              "sha256": "f9a3b81324f0527fb89ea2a006e23a16711393b6aedb1d61bc0bdc41da9fb425",
+              "linea": 10
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "texto",
+            "columna": "SALARY",
+            "es_base_datos": true,
+            "tipo_dato": "Number",
+            "longitud": 12,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Salary",
+            "propiedades": {},
+            "triggers": []
+          },
+          {
+            "nombre": "NEXT_BTN",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "employees_form_fmb.xml",
+              "sha256": "f9a3b81324f0527fb89ea2a006e23a16711393b6aedb1d61bc0bdc41da9fb425",
+              "linea": 11
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "Next",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "employees_form_fmb.xml",
+                  "sha256": "f9a3b81324f0527fb89ea2a006e23a16711393b6aedb1d61bc0bdc41da9fb425",
+                  "linea": 12
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "EMPLOYEES.NEXT_BTN",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "NEXT_RECORD;",
+                  "lineas": 1,
+                  "linea_inicio_archivo": 12,
+                  "hallazgos": [
+                    {
+                      "categoria": "navegacion",
+                      "simbolo": "NEXT_RECORD",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "PRE_BTN",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "employees_form_fmb.xml",
+              "sha256": "f9a3b81324f0527fb89ea2a006e23a16711393b6aedb1d61bc0bdc41da9fb425",
+              "linea": 14
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "PRE",
+            "propiedades": {
+              "MouseNavigate": "false"
+            },
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "employees_form_fmb.xml",
+                  "sha256": "f9a3b81324f0527fb89ea2a006e23a16711393b6aedb1d61bc0bdc41da9fb425",
+                  "linea": 15
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "EMPLOYEES.PRE_BTN",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "PREVIOUS_RECORD;",
+                  "lineas": 1,
+                  "linea_inicio_archivo": 15,
+                  "hallazgos": [
+                    {
+                      "categoria": "navegacion",
+                      "simbolo": "PREVIOUS_RECORD",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "ADD_BTN",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "employees_form_fmb.xml",
+              "sha256": "f9a3b81324f0527fb89ea2a006e23a16711393b6aedb1d61bc0bdc41da9fb425",
+              "linea": 17
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "ADD NEW",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "employees_form_fmb.xml",
+                  "sha256": "f9a3b81324f0527fb89ea2a006e23a16711393b6aedb1d61bc0bdc41da9fb425",
+                  "linea": 18
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "EMPLOYEES.ADD_BTN",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "CREATE_RECORD;",
+                  "lineas": 1,
+                  "linea_inicio_archivo": 18,
+                  "hallazgos": [
+                    {
+                      "categoria": "transaccion",
+                      "simbolo": "CREATE_RECORD",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "DELETE_BTN",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "employees_form_fmb.xml",
+              "sha256": "f9a3b81324f0527fb89ea2a006e23a16711393b6aedb1d61bc0bdc41da9fb425",
+              "linea": 20
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "DELETE",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "employees_form_fmb.xml",
+                  "sha256": "f9a3b81324f0527fb89ea2a006e23a16711393b6aedb1d61bc0bdc41da9fb425",
+                  "linea": 21
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "EMPLOYEES.DELETE_BTN",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "DELETE_RECORD;\nCOMMIT_FORM; ",
+                  "lineas": 2,
+                  "linea_inicio_archivo": 21,
+                  "hallazgos": [
+                    {
+                      "categoria": "transaccion",
+                      "simbolo": "DELETE_RECORD",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "transaccion",
+                      "simbolo": "COMMIT_FORM",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 2,
+                      "columna": 1,
+                      "riesgo": "medio"
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "SAVE_BTN",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "employees_form_fmb.xml",
+              "sha256": "f9a3b81324f0527fb89ea2a006e23a16711393b6aedb1d61bc0bdc41da9fb425",
+              "linea": 23
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "SAVE",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "employees_form_fmb.xml",
+                  "sha256": "f9a3b81324f0527fb89ea2a006e23a16711393b6aedb1d61bc0bdc41da9fb425",
+                  "linea": 24
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "EMPLOYEES.SAVE_BTN",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "COMMIT_FORM;",
+                  "lineas": 1,
+                  "linea_inicio_archivo": 24,
+                  "hallazgos": [
+                    {
+                      "categoria": "transaccion",
+                      "simbolo": "COMMIT_FORM",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": "medio"
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "PUSH_BUTTON6",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "employees_form_fmb.xml",
+              "sha256": "f9a3b81324f0527fb89ea2a006e23a16711393b6aedb1d61bc0bdc41da9fb425",
+              "linea": 26
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "EXIT",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "employees_form_fmb.xml",
+                  "sha256": "f9a3b81324f0527fb89ea2a006e23a16711393b6aedb1d61bc0bdc41da9fb425",
+                  "linea": 27
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "EMPLOYEES.PUSH_BUTTON6",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "MESSAGE('gooooooooooooooooooooood');\nEXIT_FORM(NO_VALIDATE);",
+                  "lineas": 2,
+                  "linea_inicio_archivo": 27,
+                  "hallazgos": [
+                    {
+                      "categoria": "mensaje",
+                      "simbolo": "MESSAGE",
+                      "acceso": null,
+                      "argumentos": [
+                        "gooooooooooooooooooooood"
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": null
+                    },
+                    {
+                      "categoria": "navegacion",
+                      "simbolo": "EXIT_FORM",
+                      "acceso": null,
+                      "argumentos": [
+                        null
+                      ],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 2,
+                      "columna": 1,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "ITEM15",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "employees_form_fmb.xml",
+              "sha256": "f9a3b81324f0527fb89ea2a006e23a16711393b6aedb1d61bc0bdc41da9fb425",
+              "linea": 29
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "first record",
+            "propiedades": {},
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "employees_form_fmb.xml",
+                  "sha256": "f9a3b81324f0527fb89ea2a006e23a16711393b6aedb1d61bc0bdc41da9fb425",
+                  "linea": 30
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "EMPLOYEES.ITEM15",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "FIRST_RECORD;",
+                  "lineas": 1,
+                  "linea_inicio_archivo": 30,
+                  "hallazgos": [
+                    {
+                      "categoria": "navegacion",
+                      "simbolo": "FIRST_RECORD",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          },
+          {
+            "nombre": "ITEM16",
+            "origen": {
+              "fuente": "xml_oficial",
+              "archivo": "employees_form_fmb.xml",
+              "sha256": "f9a3b81324f0527fb89ea2a006e23a16711393b6aedb1d61bc0bdc41da9fb425",
+              "linea": 32
+            },
+            "confianza": "alta",
+            "no_extraido": [],
+            "discrepancias": [],
+            "tipo": "boton",
+            "columna": null,
+            "es_base_datos": false,
+            "tipo_dato": null,
+            "longitud": null,
+            "obligatorio": false,
+            "valor_inicial": null,
+            "mascara_formato": null,
+            "lov": null,
+            "valida_desde_lista": false,
+            "elementos_lista": [],
+            "copia_valor_de": null,
+            "calculo": null,
+            "canvas": "CANVAS4",
+            "pestana": null,
+            "etiqueta": "last record",
+            "propiedades": {
+              "MouseNavigate": "false"
+            },
+            "triggers": [
+              {
+                "nombre": "WHEN-BUTTON-PRESSED",
+                "origen": {
+                  "fuente": "xml_oficial",
+                  "archivo": "employees_form_fmb.xml",
+                  "sha256": "f9a3b81324f0527fb89ea2a006e23a16711393b6aedb1d61bc0bdc41da9fb425",
+                  "linea": 33
+                },
+                "confianza": "alta",
+                "no_extraido": [],
+                "discrepancias": [],
+                "nivel": "item",
+                "ambito": "EMPLOYEES.ITEM16",
+                "ejecucion": "override",
+                "codigo": {
+                  "texto": "LAST_RECORD;",
+                  "lineas": 1,
+                  "linea_inicio_archivo": 33,
+                  "hallazgos": [
+                    {
+                      "categoria": "navegacion",
+                      "simbolo": "LAST_RECORD",
+                      "acceso": null,
+                      "argumentos": [],
+                      "propiedad": null,
+                      "valor": null,
+                      "linea": 1,
+                      "columna": 1,
+                      "riesgo": null
+                    }
+                  ]
+                },
+                "hereda_de": null
+              }
+            ]
+          }
+        ],
+        "triggers": []
+      }
+    ],
+    "relaciones": [],
+    "lovs": [],
+    "grupos_registros": [],
+    "triggers": [
+      {
+        "nombre": "WHEN-NEW-FORM-INSTANCE",
+        "origen": {
+          "fuente": "xml_oficial",
+          "archivo": "employees_form_fmb.xml",
+          "sha256": "f9a3b81324f0527fb89ea2a006e23a16711393b6aedb1d61bc0bdc41da9fb425",
+          "linea": 44
+        },
+        "confianza": "alta",
+        "no_extraido": [],
+        "discrepancias": [],
+        "nivel": "formulario",
+        "ambito": "EMPLOYEES_FORM",
+        "ejecucion": "override",
+        "codigo": {
+          "texto": "EXECUTE_QUERY;",
+          "lineas": 1,
+          "linea_inicio_archivo": 44,
+          "hallazgos": [
+            {
+              "categoria": "consulta",
+              "simbolo": "EXECUTE_QUERY",
+              "acceso": null,
+              "argumentos": [],
+              "propiedad": null,
+              "valor": null,
+              "linea": 1,
+              "columna": 1,
+              "riesgo": null
+            }
+          ]
+        },
+        "hereda_de": null
+      }
+    ],
+    "unidades_programa": [],
+    "alertas": [],
+    "atributos_visuales": [],
+    "timers": [],
+    "objetos_reporte": []
+  }
+}

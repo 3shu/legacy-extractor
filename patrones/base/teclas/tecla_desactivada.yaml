@@ -1,0 +1,13 @@
+id: tecla_desactivada
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: 'Trigger de tecla que solo hace NULL: la tecla queda desactivada'
+aplica_a:
+  triggers:
+  - KEY-*
+firma: '[? BEGIN ?] NULL ; [? END ; ?]'
+prioridad: 10
+destinos:
+  react: 'No se genera nada: la acción no existe en la pantalla'
+  apex: 'No se genera nada: sin atajo ni botón'

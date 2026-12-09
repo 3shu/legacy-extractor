@@ -1,0 +1,42 @@
+# Módulos funcionales para `legacy-extractor analizar --modulos <archivo>` (copiar y ajustar por cliente).
+#
+# Cada artefacto va al PRIMER módulo (en el orden de este archivo) con un patrón que coincida
+# con su id o con su nombre. Patrones fnmatch, sin distinguir mayúsculas:
+#   formulario:EMI*            formularios cuyo nombre empieza con EMI
+#   reporte:*SINIESTRO*        reportes que contienen SINIESTRO
+#   objeto_bd:*:ACSEL.PKG_EMI* objetos de BD del esquema ACSEL (cualquier tipo)
+#   EMI*                       cualquier artefacto cuyo nombre empiece con EMI
+#
+# Lo que no coincide con ningún patrón (librerías, tablas, paquetes...) toma el módulo de quienes
+# lo usan si todos son del mismo módulo; si lo usan varios -> COMPARTIDO; si nadie -> SIN_REFERENCIAS.
+# Formularios, reportes y menús que no coinciden -> SIN_ASIGNAR (revisar en PREGUNTAS_ABIERTAS.md).
+# Ids de los artefactos: modelo/indice.json o docs/INVENTARIO.md de una ejecución previa.
+#
+# Submódulos (opcional): `submodulos` divide un módulo para repartir el trabajo y desglosar el
+# informe (informes/<MÓDULO>/). Un artefacto que coincide con un submódulo pertenece a ese módulo.
+# Lo no asignado por patrón toma el submódulo de quienes lo usan dentro del módulo si es uno
+# solo; si no, queda en la parte común del módulo (COMUN en el informe).
+
+modulos:
+  POLIZAS:
+    descripcion: Ciclo de vida de la póliza
+    artefactos: ["formulario:POL*"]            # lo del módulo que no es de un submódulo
+    submodulos:
+      COTIZACION:
+        descripcion: Cotización
+        artefactos: ["formulario:COTIZA*", "reporte:COT*"]
+      SUSCRIPCION:
+        descripcion: Suscripción y evaluación del riesgo
+        artefactos: ["formulario:SUSC*"]
+      EMISION:
+        descripcion: Emisión y renovación
+        artefactos: ["formulario:EMI*", "reporte:EMI*"]
+      ADMINISTRACION:
+        descripcion: Endosos, anulaciones y consultas
+        artefactos: ["formulario:ADM_POL*", "formulario:ENDOSO*"]
+  SINIESTROS:
+    descripcion: Registro y pago de siniestros
+    artefactos: ["formulario:SINIESTRO*", "formulario:SINT_FORM", "reporte:SINT_REP"]
+  NAVEGACION:
+    descripcion: Menús
+    artefactos: ["menu:*", "formulario:MAIN_MENU"]

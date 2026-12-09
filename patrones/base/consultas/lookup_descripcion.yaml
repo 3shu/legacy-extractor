@@ -1,0 +1,22 @@
+id: lookup_descripcion
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: Uno o más SELECT ... INTO ítems por clave (sin subconsultas), con excepciones que solo asignan literales o NULL (típico de POST-QUERY)
+aplica_a:
+  triggers:
+  - POST-QUERY
+  - WHEN-VALIDATE-ITEM
+  - POST-CHANGE
+  - PRE-BLOCK
+  - WHEN-NEW-RECORD-INSTANCE
+firma:
+- '[+ BEGIN SELECT {columnas*} INTO {destino:bind} [* , {destino:bind} *] FROM {tabla} [? {alias} ?] [* , {tabla} [? {alias} ?] *] WHERE {condicion*} ; EXCEPTION [+ WHEN {exc=NO_DATA_FOUND|TOO_MANY_ROWS|OTHERS} [* OR {exc=NO_DATA_FOUND|TOO_MANY_ROWS|OTHERS} *] THEN [+ {destino_nulo:bind} := {valor:valor} ; +] +] END ; +]'
+- '[+ SELECT {columnas*} INTO {destino:bind} [* , {destino:bind} *] FROM {tabla} [? {alias} ?] [* , {tabla} [? {alias} ?] *] WHERE {condicion*} ; +]'
+restricciones:
+- item_no_base_datos: '{destino}'
+- item_del_bloque: '{destino}'
+- tabla_existe: '{tabla}'
+destinos:
+  react: Columna calculada (JOIN) en la consulta del listado
+  apex: Columna de la consulta de la región (JOIN o subconsulta)

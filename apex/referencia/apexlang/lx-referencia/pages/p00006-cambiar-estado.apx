@@ -1,0 +1,270 @@
+page 6 (
+    name: Cambiar estado
+    alias: CAMBIAR-ESTADO
+    title: Cambiar estado de la orden
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @/modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    security {
+        authorizationScheme: @rol-lx-ventas
+    }
+
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: dialogFooter
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region orden (
+        name: Orden
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    pageItem P6_ESTADO_ACTUAL (
+        type: displayOnly
+        label {
+            label: Estado actual
+        }
+        layout {
+            sequence: 20
+            region: @orden
+            slot: regionBody
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    pageItem P6_MOTIVO (
+        type: textField
+        label {
+            label: Motivo de cancelación
+        }
+        layout {
+            sequence: 40
+            region: @orden
+            slot: regionBody
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+        }
+        validation {
+            maxLength: 200
+        }
+    )
+
+    pageItem P6_NUEVO_ESTADO (
+        type: selectList
+        label {
+            label: Nuevo estado
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC:Open;Open,Confirmed;Confirmed,Cancelled;Cancelled,Paid;Paid
+        }
+        layout {
+            sequence: 30
+            region: @orden
+            slot: regionBody
+        }
+        appearance {
+            template: @/required-floating
+            templateOptions: #DEFAULT#
+        }
+        validation {
+            valueRequired: true
+        }
+    )
+
+    pageItem P6_ORDER_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @orden
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancelar
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: triggerAction
+        }
+
+        triggerAction native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    button save (
+        buttonName: SAVE
+        label: Aplicar
+        layout {
+            sequence: 20
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    dynamicAction mostrar-motivo (
+        name: Mostrar motivo si se cancela
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P6_NUEVO_ESTADO
+        }
+        clientSideCondition {
+            type: item=value
+            item: P6_NUEVO_ESTADO
+            value: Cancelled
+        }
+        comments {
+            comments: Origen (patrón): WHEN-LIST-CHANGED que muestra u oculta un ítem (sin ir al servidor).
+        }
+
+        action mostrar (
+            action: show
+            affectedElements {
+                selectionType: items
+                items: P6_MOTIVO
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+        action ocultar (
+            action: hide
+            affectedElements {
+                selectionType: items
+                items: P6_MOTIVO
+            }
+            execution {
+                sequence: 10
+                fireWhenEventResultIs: false
+            }
+        )
+
+    )
+
+    validation transicion-permitida (
+        name: Transición permitida
+        execution {
+            sequence: 10
+        }
+        validation {
+            type: functionBodyReturningBoolean
+            plsqlFunctionBody: return pkg_orders.can_transition(:P6_ESTADO_ACTUAL, :P6_NUEVO_ESTADO);
+        }
+        error {
+            errorMessage: Transición de estado no permitida.
+            associatedItem: @P6_NUEVO_ESTADO
+        }
+        serverSideCondition {
+            whenButtonPressed: @save
+        }
+        comments {
+            comments: Origen (patrón): WHEN-VALIDATE-ITEM que llama a una regla del paquete de BD.
+        }
+    )
+
+    process aplicar-estado (
+        name: Aplicar cambio de estado
+        type: executeCode
+        source {
+            plsqlCode: pkg_orders.set_status(p_order_id => :P6_ORDER_ID, p_new_status => :P6_NUEVO_ESTADO, p_reason => :P6_MOTIVO);
+        }
+        execution {
+            sequence: 10
+        }
+        successMessage {
+            successMessage: Estado actualizado.
+        }
+        advanced {
+            executionMappingIdentifier: 9006002
+        }
+        serverSideCondition {
+            whenButtonPressed: @save
+        }
+        comments {
+            comments: Origen (patrón): PRE-UPDATE / WHEN-BUTTON-PRESSED que invoca el paquete (la BD es la fuente de verdad).
+        }
+    )
+
+    process cargar-estado (
+        name: Cargar estado actual
+        type: executeCode
+        source {
+            plsqlCode: select statues into :P6_ESTADO_ACTUAL from orders where order_id = :P6_ORDER_ID;
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 9006001
+        }
+        comments {
+            comments: Origen (patrón): carga del registro (POST-QUERY / WHEN-NEW-FORM-INSTANCE).
+        }
+    )
+
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        execution {
+            sequence: 20
+        }
+        advanced {
+            executionMappingIdentifier: 9006003
+        }
+        serverSideCondition {
+            whenButtonPressed: @save
+        }
+    )
+
+)
+

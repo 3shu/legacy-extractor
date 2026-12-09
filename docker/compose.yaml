@@ -1,0 +1,56 @@
+# BD Oracle local para probar `db-extraer` (paso 6).
+# Puerto 1522 de la Mac. Con Colima, un puerto publicado como "127.0.0.1:1522" no se reenvía a la
+# Mac (verificado); publicado sin IP, Colima lo expone en 127.0.0.1 de la Mac.
+#
+#   docker compose --env-file .env -f docker/compose.yaml up -d      # desde la raíz del proyecto
+#   docker logs -f lx-oracle                                         # esperar "DATABASE IS READY TO USE!"
+#   docker compose --env-file .env -f docker/compose.yaml down -v    # borrar todo (la BD se recrea al subir)
+#
+# Variables (en .env, fuera de git):
+#   LX_DB_ADMIN_PASSWORD  contraseña de SYS/SYSTEM del contenedor
+#   LX_DB_USER / LX_DB_PASSWORD  usuario de solo lectura que crea initdb (LX_LECTOR)
+#   LX_DB_DSN=localhost:1522/FREEPDB1
+#
+# Los scripts de initdb/ se ejecutan una sola vez, al crear la BD: cargan las semillas de AWS
+# (montadas en solo lectura desde ../sample-oracleforms-to-angular-main) y el esquema sintético.
+services:
+  oracle:
+    # Imagen completa (no -slim): APEX exige XML DB válido y en -slim está INVALID (verificado 2026-12-05).
+    image: gvenzl/oracle-free:23
+    container_name: lx-oracle
+    ports:
+      - "1522:1521"
+    environment:
+      ORACLE_PASSWORD: ${LX_DB_ADMIN_PASSWORD:?Defina LX_DB_ADMIN_PASSWORD en .env}
+      LX_DB_USER: ${LX_DB_USER:?Defina LX_DB_USER en .env}
+      LX_DB_PASSWORD: ${LX_DB_PASSWORD:?Defina LX_DB_PASSWORD en .env}
+      # Opcionales: usuarios de prueba del motor React (docker/sql/usuarios_prueba.sql).
+      LX_PRUEBA_VENDEDOR_PASSWORD: ${LX_PRUEBA_VENDEDOR_PASSWORD:-}
+      LX_PRUEBA_CONSULTA_PASSWORD: ${LX_PRUEBA_CONSULTA_PASSWORD:-}
+    volumes:
+      - ./initdb:/container-entrypoint-initdb.d:ro
+      - ./sql:/lx-sql:ro
+      - ../../sample-oracleforms-to-angular-main/infrastructure/seed-sql:/semillas-aws:ro
+      - lx-oradata-completa:/opt/oracle/oradata
+  # ORDS + APEX (paso 11). Al primer arranque, si APEX no está en FREEPDB1, el entrypoint de la imagen lo instala
+  # desde LX_APEX_DIR (apxsilentins.sql) y sirve sus imágenes en /i/. Usar docker/apex/instalar_apex.sh.
+  # Imagen verificada: ORDS 26.3.2, arm64 (2026-12-05).
+  ords:
+    image: container-registry.oracle.com/database/ords:latest
+    container_name: lx-ords
+    depends_on:
+      - oracle
+    ports:
+      - "${LX_ORDS_PUERTO:-8080}:8080"
+    environment:
+      DBHOST: oracle
+      DBPORT: "1521"
+      DBSERVICENAME: FREEPDB1
+      ORACLE_PWD: ${LX_DB_ADMIN_PASSWORD:?Defina LX_DB_ADMIN_PASSWORD en .env}
+      ORACLE_USER_PWD: ${LX_ORDS_PASSWORD:?Defina LX_ORDS_PASSWORD en .env}
+    volumes:
+      - ${LX_APEX_DIR:?Defina LX_APEX_DIR en .env (carpeta apex de apex_26.2.zip)}:/opt/oracle/apex
+      - lx-ords-config:/etc/ords/config
+volumes:
+  lx-oradata-completa:
+  lx-ords-config:

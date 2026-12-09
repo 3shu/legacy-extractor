@@ -1,0 +1,62 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<!-- SINTÉTICO (paso 7): formulario sonda con propiedades en valores distintos del defecto, para mapear los
+     identificadores de propiedad del binario .fmb. frmxml2f -> SONDA_FORM.fmb -> frmf2xml (Forms 12.2.1.4). -->
+<Module version="122010400" xmlns="http://xmlns.oracle.com/Forms">
+   <FormModule Name="SONDA_FORM" Title="Sonda" MenuModule="SINT_MENU">
+      <Alert Name="AL_NOTA" Title="Nota" AlertMessage="Mensaje nota" AlertStyle="Note" Button1Label="Uno" Button2Label="Dos" Button3Label="Tres"/>
+      <Alert Name="AL_PARA" AlertStyle="Stop" Button1Label="Aceptar"/>
+      <Alert Name="AL_CUIDADO" AlertStyle="Caution"/>
+      <AttachedLibrary Name="LIBPRUEBA" LibraryLocation="LIBPRUEBA"/>
+      <Block Name="B_MAESTRO" QueryDataSourceType="Table" QueryDataSourceName="MAESTRO" UpdateAllowed="false" LockMode="Immediate" RecordsDisplayCount="3">
+         <Item Name="I_TEXTO" ItemType="Text Item" DataType="Integer" ColumnName="COL_TEXTO" MaximumLength="7" InitializeValue="ABC" Required="true" ValidateFromList="true" LovName="LV_SONDA" CanvasName="CV_CONTENIDO"/>
+         <Item Name="I_DATETIME" ItemType="Text Item" DataType="Datetime" ColumnName="COL_DT" CanvasName="CV_CONTENIDO"/>
+         <Item Name="I_LONG" ItemType="Text Item" DataType="Long" ColumnName="COL_LONG" CanvasName="CV_CONTENIDO"/>
+         <Item Name="I_LISTA" ItemType="List Item" ColumnName="COL_LISTA" CanvasName="CV_CONTENIDO">
+            <ListItemElement Index="1" Name="Primero" Value="P1"/>
+            <ListItemElement Index="2" Name="Segundo" Value="P2"/>
+         </Item>
+         <Item Name="I_IMAGEN" ItemType="Image" DatabaseItem="false" CanvasName="CV_CONTENIDO"/>
+         <Item Name="I_BEAN" ItemType="Bean Area" DatabaseItem="false" CanvasName="CV_CONTENIDO"/>
+         <Item Name="I_ARBOL" ItemType="Hierarchical Tree" DatabaseItem="false" CanvasName="CV_CONTENIDO"/>
+         <Item Name="I_BOTON" ItemType="Push Button" Label="Pulsar" CanvasName="CV_CONTENIDO">
+            <Trigger Name="WHEN-BUTTON-PRESSED" ExecuteHierarchy="Override" TriggerText="GO_BLOCK('B_DETALLE');"/>
+         </Item>
+         <Trigger Name="PRE-QUERY" ExecuteHierarchy="Before" TriggerText="NULL;"/>
+         <Relation Name="R_CASCADA" DetailBlock="B_DETALLE" JoinCondition="B_DETALLE.ID = B_MAESTRO.ID" DeleteRecord="Cascading" Deferred="true" AutoQuery="true"/>
+         <Relation Name="R_AISLADA" DetailBlock="B_OTRO" JoinCondition="B_OTRO.ID = B_MAESTRO.ID" DeleteRecord="Isolated" Deferred="false" AutoQuery="false"/>
+      </Block>
+      <Block Name="B_DETALLE" QueryDataSourceName="DETALLE">
+         <Item Name="ID" ItemType="Text Item" DataType="Number" ColumnName="ID" CopyValueFromItem="B_MAESTRO.I_TEXTO" CanvasName="CV_CONTENIDO"/>
+      </Block>
+      <Block Name="B_OTRO" QueryDataSourceName="OTRO" InsertAllowed="false">
+         <Item Name="ID" ItemType="Text Item" DataType="Number" ColumnName="ID" CanvasName="CV_CONTENIDO"/>
+      </Block>
+      <Block Name="B_SIN_BORRAR" QueryDataSourceName="SIN_BORRAR" DeleteAllowed="false"/>
+      <Block Name="B_SIN_CONSULTA" QueryDataSourceName="SIN_CONSULTA" QueryAllowed="false"/>
+      <Block Name="B_CONTROL" DatabaseBlock="false">
+         <Item Name="I_DISPLAY" ItemType="Display Item" CanvasName="CV_VERTICAL"/>
+         <Item Name="I_CHECK" ItemType="Check Box" CheckedValue="Y" UncheckedValue="N" CanvasName="CV_HORIZONTAL"/>
+      </Block>
+      <Canvas Name="CV_CONTENIDO" CanvasType="Content" WindowName="W_DOC"/>
+      <Canvas Name="CV_VERTICAL" CanvasType="Vertical Toolbar" WindowName="W_DOC"/>
+      <Canvas Name="CV_HORIZONTAL" CanvasType="Horizontal Toolbar" WindowName="W_DOC"/>
+      <LOV Name="LV_SONDA" RecordGroupName="RG_CONSULTA" Title="Lista sonda">
+         <LOVColumnMapping Name="CODIGO" ReturnItem="B_MAESTRO.I_TEXTO" Title="Código"/>
+      </LOV>
+      <ModuleParameter Name="P_FECHA" ParameterDataType="Date" ParameterInitializeValue="01/01/2000"/>
+      <ModuleParameter Name="P_NUM" ParameterDataType="Number" ParameterInitializeValue="5"/>
+      <ModuleParameter Name="P_TEXTO" ParameterInitializeValue="XYZ"/>
+      <ProgramUnit Name="PROC_SONDA" ProgramUnitType="Procedure" ProgramUnitText="PROCEDURE proc_sonda IS&amp;#10;BEGIN&amp;#10;  NULL;&amp;#10;END;"/>
+      <RecordGroup Name="RG_CONSULTA" RecordGroupType="Query" RecordGroupQuery="SELECT codigo FROM ramos ORDER BY 1">
+         <RecordGroupColumn Name="CODIGO" ColumnDataType="Character" MaximumLength="10"/>
+      </RecordGroup>
+      <RecordGroup Name="RG_NUMEROS" RecordGroupType="Static">
+         <RecordGroupColumn Name="NUMERO" ColumnDataType="Number">
+            <RecordGroupColumnRow Index="1" Value="7"/>
+         </RecordGroupColumn>
+      </RecordGroup>
+      <Trigger Name="POST-FORMS-COMMIT" ExecuteHierarchy="After" TriggerText="NULL;"/>
+      <Window Name="W_DOC" Title="Documento" Modal="true"/>
+      <Window Name="W_DIALOGO" WindowStyle="Dialog" Modal="false"/>
+   </FormModule>
+</Module>

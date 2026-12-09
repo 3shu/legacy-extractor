@@ -1,0 +1,35 @@
+id: acselx_fr_commit_form
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: Unidad estándar de Acsel/x que guarda (COMMIT_FORM) preservando y restaurando el modo de mensajes
+aplica_a:
+  unidades:
+  - procedimiento
+firma:
+- 'PROCEDURE {i1} IS
+
+  {i2} VARCHAR2 ( {n1:numero} ) ;
+
+  BEGIN
+
+  {i3} := {b1:bind} ;
+
+  {b2:bind} := {s1:cadena} ;
+
+  COMMIT_FORM ;
+
+  {b3:bind} := {i4} ;
+
+  EXCEPTION WHEN FORM_TRIGGER_FAILURE THEN
+
+  {b4:bind} := {i5} ;
+
+  RAISE ;
+
+  END {i6} ;
+
+  '
+destinos:
+  react: Guardar (transacción del servicio)
+  apex: Proceso de guardado estándar

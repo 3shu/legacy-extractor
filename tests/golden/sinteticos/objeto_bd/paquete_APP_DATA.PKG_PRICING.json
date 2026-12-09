@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "PKG_PRICING",
+    "origen": {
+      "fuente": "bd",
+      "archivo": "APP_DATA.lxbd.json",
+      "sha256": "b2b2bf88f99142ee834918cb1ace342a28103b03082205fb37e8c55f286440a3",
+      "linea": null
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "objeto_bd:paquete:APP_DATA.PKG_PRICING",
+    "fuentes_usadas": [
+      "bd"
+    ],
+    "version_herramienta_oracle": "23.26.4.0.0",
+    "riesgos": [],
+    "tipo": "objeto_bd",
+    "esquema": "APP_DATA",
+    "tipo_objeto": "paquete",
+    "estado": "VALID",
+    "codigo": {
+      "texto": "PACKAGE pkg_pricing AS\n  FUNCTION cfg(p_name VARCHAR2) RETURN NUMBER;\n  -- TRUE when p_at falls inside the configured happy-hour window\n  FUNCTION is_happy_hour(p_at DATE DEFAULT SYSDATE) RETURN BOOLEAN;\n  -- effective unit price: base price, minus the happy-hour discount when the\n  -- product belongs to the configured category and p_at is in the window\n  FUNCTION line_unit_price(p_product_id NUMBER, p_at DATE DEFAULT SYSDATE) RETURN NUMBER;\n  -- legacy cash-drawer quirk: totals rounded to the nearest 0.05\n  FUNCTION round_cash(p_amount NUMBER) RETURN NUMBER;\n  -- full order economics; volume discount by TOTAL item count on the order\n  PROCEDURE order_totals(p_order_id  IN  NUMBER,\n                         p_subtotal  OUT NUMBER,\n                         p_discount  OUT NUMBER,\n                         p_gst       OUT NUMBER,\n                         p_qst       OUT NUMBER,\n                         p_total     OUT NUMBER);\nEND pkg_pricing;",
+      "lineas": 17,
+      "linea_inicio_archivo": null,
+      "hallazgos": []
+    },
+    "columnas": [],
+    "restricciones": [],
+    "tabla_trigger": null,
+    "propiedades": {},
+    "dependencias": []
+  }
+}

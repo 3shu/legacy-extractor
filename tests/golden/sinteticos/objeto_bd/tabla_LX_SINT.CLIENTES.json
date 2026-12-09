@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "CLIENTES",
+    "origen": {
+      "fuente": "bd",
+      "archivo": "LX_SINT.lxbd.json",
+      "sha256": "a00fe60625bca3ec12119a6d8730b9a92e6ed6e4d1161c73247f1863f39b6b84",
+      "linea": null
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "objeto_bd:tabla:LX_SINT.CLIENTES",
+    "fuentes_usadas": [
+      "bd"
+    ],
+    "version_herramienta_oracle": "23.26.4.0.0",
+    "riesgos": [],
+    "tipo": "objeto_bd",
+    "esquema": "LX_SINT",
+    "tipo_objeto": "tabla",
+    "estado": "VALID",
+    "codigo": null,
+    "columnas": [
+      {
+        "nombre": "CLIENTE_ID",
+        "tipo_dato": "NUMBER",
+        "longitud": null,
+        "precision": 10,
+        "escala": 0,
+        "nulo": false,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "NOMBRE",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 100,
+        "precision": null,
+        "escala": null,
+        "nulo": false,
+        "valor_defecto": null
+      },
+      {
+        "nombre": "DOCUMENTO",
+        "tipo_dato": "VARCHAR2",
+        "longitud": 20,
+        "precision": null,
+        "escala": null,
+        "nulo": true,
+        "valor_defecto": null
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "PK_CLIENTES",
+        "tipo": "pk",
+        "columnas": [
+          "CLIENTE_ID"
+        ],
+        "tabla_referenciada": null,
+        "columnas_referenciadas": [],
+        "condicion": null,
+        "regla_borrado": null
+      },
+      {
+        "nombre": "UK_CLIENTES_DOCUMENTO",
+        "tipo": "uk",
+        "columnas": [
+          "DOCUMENTO"
+        ],
+        "tabla_referenciada": null,
+        "columnas_referenciadas": [],
+        "condicion": null,
+        "regla_borrado": null
+      }
+    ],
+    "tabla_trigger": null,
+    "propiedades": {},
+    "dependencias": []
+  }
+}

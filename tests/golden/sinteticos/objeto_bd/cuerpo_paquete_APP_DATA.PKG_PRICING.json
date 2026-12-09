@@ -1,0 +1,290 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "PKG_PRICING",
+    "origen": {
+      "fuente": "bd",
+      "archivo": "APP_DATA.lxbd.json",
+      "sha256": "b2b2bf88f99142ee834918cb1ace342a28103b03082205fb37e8c55f286440a3",
+      "linea": null
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "objeto_bd:cuerpo_paquete:APP_DATA.PKG_PRICING",
+    "fuentes_usadas": [
+      "bd"
+    ],
+    "version_herramienta_oracle": "23.26.4.0.0",
+    "riesgos": [],
+    "tipo": "objeto_bd",
+    "esquema": "APP_DATA",
+    "tipo_objeto": "cuerpo_paquete",
+    "estado": "VALID",
+    "codigo": {
+      "texto": "PACKAGE BODY pkg_pricing AS\n\n  FUNCTION cfg(p_name VARCHAR2) RETURN NUMBER IS\n    v VARCHAR2(40);\n  BEGIN\n    SELECT Param_Value INTO v FROM Pricing_Config WHERE Param_Name = p_name;\n    RETURN TO_NUMBER(v);\n  END;\n\n  FUNCTION cfgs(p_name VARCHAR2) RETURN VARCHAR2 IS\n    v VARCHAR2(40);\n  BEGIN\n    SELECT Param_Value INTO v FROM Pricing_Config WHERE Param_Name = p_name;\n    RETURN v;\n  END;\n\n  FUNCTION is_happy_hour(p_at DATE DEFAULT SYSDATE) RETURN BOOLEAN IS\n    h NUMBER := TO_NUMBER(TO_CHAR(p_at, 'HH24'));\n  BEGIN\n    RETURN h >= cfg('HAPPY_HOUR_START') AND h < cfg('HAPPY_HOUR_END');\n  END;\n\n  FUNCTION line_unit_price(p_product_id NUMBER, p_at DATE DEFAULT SYSDATE) RETURN NUMBER IS\n    v_price Products.Price%TYPE;\n    v_cat   Categories.Category_Name%TYPE;\n  BEGIN\n    SELECT p.Price, c.Category_Name INTO v_price, v_cat\n      FROM Products p LEFT JOIN Categories c ON c.Category_ID = p.Category_ID_fk\n     WHERE p.Product_ID = p_product_id;\n    IF is_happy_hour(p_at) AND v_cat = cfgs('HAPPY_HOUR_CATEGORY') THEN\n      v_price := ROUND(v_price * (1 - cfg('HAPPY_HOUR_DISCOUNT')), 2);\n    END IF;\n    RETURN v_price;\n  EXCEPTION WHEN NO_DATA_FOUND THEN\n    RAISE_APPLICATION_ERROR(-20005, 'Unknown product id ' || p_product_id);\n  END;\n\n  FUNCTION round_cash(p_amount NUMBER) RETURN NUMBER IS\n    r NUMBER := cfg('CASH_ROUNDING');\n  BEGIN\n    RETURN ROUND(p_amount / r) * r;\n  END;\n\n  PROCEDURE order_totals(p_order_id  IN  NUMBER,\n                         p_subtotal  OUT NUMBER,\n                         p_discount  OUT NUMBER,\n                         p_gst       OUT NUMBER,\n                         p_qst       OUT NUMBER,\n                         p_total     OUT NUMBER) IS\n    v_qty NUMBER;\n    v_net NUMBER;\n  BEGIN\n    SELECT NVL(SUM(Total_Price), 0), NVL(SUM(Quantity), 0)\n      INTO p_subtotal, v_qty\n      FROM Order_Items WHERE Order_id_fk = p_order_id;\n\n    IF    v_qty >= cfg('VOLUME_TIER2_QTY') THEN p_discount := ROUND(p_subtotal * cfg('VOLUME_TIER2_PCT'), 2);\n    ELSIF v_qty >= cfg('VOLUME_TIER1_QTY') THEN p_discount := ROUND(p_subtotal * cfg('VOLUME_TIER1_PCT'), 2);\n    ELSE  p_discount := 0;\n    END IF;\n\n    v_net   := p_subtotal - p_discount;\n    p_gst   := ROUND(v_net * cfg('GST_RATE'), 2);\n    p_qst   := ROUND(v_net * cfg('QST_RATE'), 2);\n    p_total := round_cash(v_net + p_gst + p_qst);\n  END;\n\nEND pkg_pricing;",
+      "lineas": 68,
+      "linea_inicio_archivo": null,
+      "hallazgos": [
+        {
+          "categoria": "consulta",
+          "simbolo": "SELECT",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": "PRICING_CONFIG",
+          "linea": 6,
+          "columna": 5,
+          "riesgo": null
+        },
+        {
+          "categoria": "consulta",
+          "simbolo": "SELECT",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": "PRICING_CONFIG",
+          "linea": 13,
+          "columna": 5,
+          "riesgo": null
+        },
+        {
+          "categoria": "llamada",
+          "simbolo": "CFG",
+          "acceso": null,
+          "argumentos": [
+            "HAPPY_HOUR_START"
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 20,
+          "columna": 17,
+          "riesgo": null
+        },
+        {
+          "categoria": "llamada",
+          "simbolo": "CFG",
+          "acceso": null,
+          "argumentos": [
+            "HAPPY_HOUR_END"
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 20,
+          "columna": 49,
+          "riesgo": null
+        },
+        {
+          "categoria": "consulta",
+          "simbolo": "SELECT",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": "PRODUCTS",
+          "linea": 27,
+          "columna": 5,
+          "riesgo": null
+        },
+        {
+          "categoria": "llamada",
+          "simbolo": "IS_HAPPY_HOUR",
+          "acceso": null,
+          "argumentos": [
+            null
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 30,
+          "columna": 8,
+          "riesgo": null
+        },
+        {
+          "categoria": "llamada",
+          "simbolo": "CFGS",
+          "acceso": null,
+          "argumentos": [
+            "HAPPY_HOUR_CATEGORY"
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 30,
+          "columna": 40,
+          "riesgo": null
+        },
+        {
+          "categoria": "llamada",
+          "simbolo": "CFG",
+          "acceso": null,
+          "argumentos": [
+            "HAPPY_HOUR_DISCOUNT"
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 31,
+          "columna": 39,
+          "riesgo": null
+        },
+        {
+          "categoria": "control_errores",
+          "simbolo": "RAISE_APPLICATION_ERROR",
+          "acceso": null,
+          "argumentos": [
+            "-20005",
+            null
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 35,
+          "columna": 5,
+          "riesgo": null
+        },
+        {
+          "categoria": "llamada",
+          "simbolo": "CFG",
+          "acceso": null,
+          "argumentos": [
+            "CASH_ROUNDING"
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 39,
+          "columna": 17,
+          "riesgo": null
+        },
+        {
+          "categoria": "consulta",
+          "simbolo": "SELECT",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": "ORDER_ITEMS",
+          "linea": 53,
+          "columna": 5,
+          "riesgo": null
+        },
+        {
+          "categoria": "llamada",
+          "simbolo": "CFG",
+          "acceso": null,
+          "argumentos": [
+            "VOLUME_TIER2_QTY"
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 57,
+          "columna": 20,
+          "riesgo": null
+        },
+        {
+          "categoria": "llamada",
+          "simbolo": "CFG",
+          "acceso": null,
+          "argumentos": [
+            "VOLUME_TIER2_PCT"
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 57,
+          "columna": 82,
+          "riesgo": null
+        },
+        {
+          "categoria": "llamada",
+          "simbolo": "CFG",
+          "acceso": null,
+          "argumentos": [
+            "VOLUME_TIER1_QTY"
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 58,
+          "columna": 20,
+          "riesgo": null
+        },
+        {
+          "categoria": "llamada",
+          "simbolo": "CFG",
+          "acceso": null,
+          "argumentos": [
+            "VOLUME_TIER1_PCT"
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 58,
+          "columna": 82,
+          "riesgo": null
+        },
+        {
+          "categoria": "llamada",
+          "simbolo": "CFG",
+          "acceso": null,
+          "argumentos": [
+            "GST_RATE"
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 63,
+          "columna": 30,
+          "riesgo": null
+        },
+        {
+          "categoria": "llamada",
+          "simbolo": "CFG",
+          "acceso": null,
+          "argumentos": [
+            "QST_RATE"
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 64,
+          "columna": 30,
+          "riesgo": null
+        },
+        {
+          "categoria": "llamada",
+          "simbolo": "ROUND_CASH",
+          "acceso": null,
+          "argumentos": [
+            null
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 65,
+          "columna": 16,
+          "riesgo": null
+        }
+      ]
+    },
+    "columnas": [],
+    "restricciones": [],
+    "tabla_trigger": null,
+    "propiedades": {},
+    "dependencias": [
+      {
+        "tipo": "TABLE",
+        "nombre": "CATEGORIES",
+        "esquema": "APP_DATA"
+      },
+      {
+        "tipo": "TABLE",
+        "nombre": "ORDER_ITEMS",
+        "esquema": "APP_DATA"
+      },
+      {
+        "tipo": "PACKAGE",
+        "nombre": "PKG_PRICING",
+        "esquema": "APP_DATA"
+      },
+      {
+        "tipo": "TABLE",
+        "nombre": "PRICING_CONFIG",
+        "esquema": "APP_DATA"
+      },
+      {
+        "tipo": "TABLE",
+        "nombre": "PRODUCTS",
+        "esquema": "APP_DATA"
+      }
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.4.0",
+  "herramienta": "legacy-extractor",
+  "version_herramienta": "0.1.0",
+  "artefactos": [
+    {
+      "id": "formulario:CATEGORIES_FORM",
+      "tipo": "formulario",
+      "nombre": "CATEGORIES_FORM",
+      "archivo_modelo": "formulario/CATEGORIES_FORM.json",
+      "archivos_origen": [
+        "categories_form_fmb.xml"
+      ],
+      "fuentes_usadas": [
+        "xml_oficial"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "formulario:CUSTOMERS_FORM",
+      "tipo": "formulario",
+      "nombre": "CUSTOMERS_FORM",
+      "archivo_modelo": "formulario/CUSTOMERS_FORM.json",
+      "archivos_origen": [
+        "customers_form_fmb.xml"
+      ],
+      "fuentes_usadas": [
+        "xml_oficial"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "formulario:EMPLOYEES_FORM",
+      "tipo": "formulario",
+      "nombre": "EMPLOYEES_FORM",
+      "archivo_modelo": "formulario/EMPLOYEES_FORM.json",
+      "archivos_origen": [
+        "employees_form_fmb.xml"
+      ],
+      "fuentes_usadas": [
+        "xml_oficial"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "formulario:MAIN_MENU",
+      "tipo": "formulario",
+      "nombre": "MAIN_MENU",
+      "archivo_modelo": "formulario/MAIN_MENU.json",
+      "archivos_origen": [
+        "MAIN_MENU_fmb.xml"
+      ],
+      "fuentes_usadas": [
+        "xml_oficial"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "formulario:ORDERS",
+      "tipo": "formulario",
+      "nombre": "ORDERS",
+      "archivo_modelo": "formulario/ORDERS.json",
+      "archivos_origen": [
+        "ORDERS_fmb.xml"
+      ],
+      "fuentes_usadas": [
+        "xml_oficial"
+      ],
+      "confianza": "alta"
+    },
+    {
+      "id": "formulario:PRODUCT_FORM",
+      "tipo": "formulario",
+      "nombre": "PRODUCT_FORM",
+      "archivo_modelo": "formulario/PRODUCT_FORM.json",
+      "archivos_origen": [
+        "product_form_fmb.xml"
+      ],
+      "fuentes_usadas": [
+        "xml_oficial"
+      ],
+      "confianza": "alta"
+    }
+  ]
+}

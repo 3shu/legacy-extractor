@@ -1,0 +1,28 @@
+id: acselx_on_message
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: ON-MESSAGE de Acsel/x que muestra el mensaje con la rutina de mensajes
+aplica_a:
+  triggers:
+  - ON-MESSAGE
+firma:
+- 'MESSAGE ( {i1} . {i2} ( MESSAGE_TYPE , MESSAGE_CODE , MESSAGE_TEXT , NULL , NULL ) , {i3} ) ;
+
+  '
+- 'IF ERROR_CODE = {n1:numero} THEN
+
+  MESSAGE ( {i1} ( {s1:cadena} , MESSAGE_CODE , MESSAGE_TEXT , NULL , NULL ) , {i2} ) ;
+
+  ELSE
+
+  MESSAGE ( {i3} ( MESSAGE_TYPE , MESSAGE_CODE , MESSAGE_TEXT , NULL , NULL ) , {i4} ) ;
+
+  END IF ;
+
+  RAISE FORM_TRIGGER_FAILURE ;
+
+  '
+destinos:
+  react: Mensajes informativos de la app (toast)
+  apex: Mensajes de la aplicación

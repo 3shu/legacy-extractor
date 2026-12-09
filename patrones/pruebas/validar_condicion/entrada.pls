@@ -1,0 +1,5 @@
+IF NVL(:B1.ESTADO, 'X') NOT IN ('A', 'I') THEN
+  BELL;
+  MESSAGE('Estado inválido');
+  RAISE FORM_TRIGGER_FAILURE;
+END IF;

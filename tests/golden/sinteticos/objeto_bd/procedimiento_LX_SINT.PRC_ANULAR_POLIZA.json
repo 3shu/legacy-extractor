@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "PRC_ANULAR_POLIZA",
+    "origen": {
+      "fuente": "bd",
+      "archivo": "LX_SINT.lxbd.json",
+      "sha256": "a00fe60625bca3ec12119a6d8730b9a92e6ed6e4d1161c73247f1863f39b6b84",
+      "linea": null
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "objeto_bd:procedimiento:LX_SINT.PRC_ANULAR_POLIZA",
+    "fuentes_usadas": [
+      "bd"
+    ],
+    "version_herramienta_oracle": "23.26.4.0.0",
+    "riesgos": [
+      {
+        "tipo": "bloqueo",
+        "nivel": "alto",
+        "descripcion": "Bloqueo explícito: revisar la duración de la transacción con un pool de conexiones",
+        "evidencias": [
+          "PRC_ANULAR_POLIZA (línea 5): DBMS_LOCK.REQUEST",
+          "PRC_ANULAR_POLIZA (línea 6): FOR UPDATE"
+        ]
+      },
+      {
+        "tipo": "sql_dinamico",
+        "nivel": "medio",
+        "descripcion": "SQL dinámico: dependencias ocultas y riesgo de inyección",
+        "evidencias": [
+          "PRC_ANULAR_POLIZA (línea 7): EXECUTE IMMEDIATE"
+        ]
+      }
+    ],
+    "tipo": "objeto_bd",
+    "esquema": "LX_SINT",
+    "tipo_objeto": "procedimiento",
+    "estado": "VALID",
+    "codigo": {
+      "texto": "PROCEDURE prc_anular_poliza (p_poliza_id NUMBER, p_tabla VARCHAR2) IS\n  v_lock   INTEGER;\n  v_numero polizas.numero%TYPE;\nBEGIN\n  v_lock := DBMS_LOCK.REQUEST(p_poliza_id, DBMS_LOCK.X_MODE, 5, TRUE);\n  SELECT numero INTO v_numero FROM polizas WHERE poliza_id = p_poliza_id FOR UPDATE NOWAIT;\n  EXECUTE IMMEDIATE 'UPDATE ' || p_tabla || ' SET estado = ''ANULADA'' WHERE poliza_id = :1'\n    USING p_poliza_id;\n  pkg_sesion.iniciar;\n  COMMIT;\nEND prc_anular_poliza;",
+      "lineas": 11,
+      "linea_inicio_archivo": null,
+      "hallazgos": [
+        {
+          "categoria": "bloqueo",
+          "simbolo": "DBMS_LOCK.REQUEST",
+          "acceso": null,
+          "argumentos": [
+            null,
+            null,
+            "5",
+            null
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 5,
+          "columna": 13,
+          "riesgo": "alto"
+        },
+        {
+          "categoria": "consulta",
+          "simbolo": "SELECT",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": "POLIZAS",
+          "linea": 6,
+          "columna": 3,
+          "riesgo": null
+        },
+        {
+          "categoria": "bloqueo",
+          "simbolo": "FOR UPDATE",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": null,
+          "linea": 6,
+          "columna": 74,
+          "riesgo": "medio"
+        },
+        {
+          "categoria": "sql_dinamico",
+          "simbolo": "EXECUTE IMMEDIATE",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": "UPDATE ",
+          "linea": 7,
+          "columna": 3,
+          "riesgo": "medio"
+        },
+        {
+          "categoria": "llamada",
+          "simbolo": "PKG_SESION.INICIAR",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": null,
+          "linea": 9,
+          "columna": 3,
+          "riesgo": null
+        },
+        {
+          "categoria": "transaccion",
+          "simbolo": "COMMIT",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": null,
+          "linea": 10,
+          "columna": 3,
+          "riesgo": null
+        }
+      ]
+    },
+    "columnas": [],
+    "restricciones": [],
+    "tabla_trigger": null,
+    "propiedades": {},
+    "dependencias": [
+      {
+        "tipo": "PACKAGE",
+        "nombre": "PKG_SESION",
+        "esquema": "LX_SINT"
+      },
+      {
+        "tipo": "TABLE",
+        "nombre": "POLIZAS",
+        "esquema": "LX_SINT"
+      },
+      {
+        "tipo": "SYNONYM",
+        "nombre": "DBMS_LOCK",
+        "esquema": "PUBLIC"
+      }
+    ]
+  }
+}

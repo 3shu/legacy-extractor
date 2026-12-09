@@ -1,0 +1,13 @@
+id: acciones_condicionales
+version: 1
+estado: verificado
+categoria: delegacion
+descripcion: IF sin SQL cuyas ramas solo llaman built-ins o rutinas (o NULL), con llamadas antes o después
+aplica_a:
+  triggers:
+  - '*'
+firma: '[* {accion:llamada} [? . {sub} ?] [? ( {args*} ) ?] ; *] IF {condicion*} THEN [+ {accion:llamada} [? . {sub} ?] [? ( {args*} ) ?] ; +] [* ELSIF {condicion*} THEN [+ {accion:llamada} [? . {sub} ?] [? ( {args*} ) ?] ; +] *] [? ELSE [+ {accion:llamada} [? . {sub} ?] [? ( {args*} ) ?] ; +] ?] END IF ; [* {accion:llamada} [? . {sub} ?] [? ( {args*} ) ?] ; *]'
+prioridad: 920
+destinos:
+  react: Condición en el componente + acción o llamada
+  apex: Acción dinámica con condición

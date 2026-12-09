@@ -1,0 +1,50 @@
+id: relacion_consultar_detalles
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: Unidad QUERY_MASTER_DETAILS generada por Forms
+aplica_a:
+  unidades:
+  - procedimiento
+firma: 'PROCEDURE {i1} ( {i2} {i3} , {i4} VARCHAR2 ) IS
+
+  {i5} VARCHAR2 ( {n1:numero} ) ;
+
+  {i6} VARCHAR2 ( {n2:numero} ) ;
+
+  BEGIN
+
+  {i7} := {i8} ( {i9} , {i10} ) ;
+
+  {i11} := {b1:bind} ;
+
+  IF {i12} = {s1:cadena} THEN
+
+  GO_BLOCK ( {i13} ) ;
+
+  {i14} ;
+
+  {b2:bind} := {s2:cadena} ;
+
+  EXECUTE_QUERY ;
+
+  {b3:bind} := {i15} ;
+
+  ELSE
+
+  {i16} ( {i17} , {i18} , {i19} ) ;
+
+  END IF ;
+
+  EXCEPTION WHEN FORM_TRIGGER_FAILURE THEN
+
+  {b4:bind} := {i20} ;
+
+  RAISE ;
+
+  END {i21} ;
+
+  '
+destinos:
+  react: Parte del maestro-detalle estándar
+  apex: Parte del maestro-detalle estándar

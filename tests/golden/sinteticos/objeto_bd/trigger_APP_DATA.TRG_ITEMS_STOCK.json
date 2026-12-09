@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.4.0",
+  "artefacto": {
+    "nombre": "TRG_ITEMS_STOCK",
+    "origen": {
+      "fuente": "bd",
+      "archivo": "APP_DATA.lxbd.json",
+      "sha256": "b2b2bf88f99142ee834918cb1ace342a28103b03082205fb37e8c55f286440a3",
+      "linea": null
+    },
+    "confianza": "alta",
+    "no_extraido": [],
+    "discrepancias": [],
+    "id": "objeto_bd:trigger:APP_DATA.TRG_ITEMS_STOCK",
+    "fuentes_usadas": [
+      "bd"
+    ],
+    "version_herramienta_oracle": "23.26.4.0.0",
+    "riesgos": [
+      {
+        "tipo": "bloqueo",
+        "nivel": "medio",
+        "descripcion": "Bloqueo explícito: revisar la duración de la transacción con un pool de conexiones",
+        "evidencias": [
+          "TRG_ITEMS_STOCK (línea 15): FOR UPDATE"
+        ]
+      }
+    ],
+    "tipo": "objeto_bd",
+    "esquema": "APP_DATA",
+    "tipo_objeto": "trigger",
+    "estado": "VALID",
+    "codigo": {
+      "texto": "TRIGGER trg_items_stock\nBEFORE INSERT OR UPDATE OF Quantity OR DELETE ON Order_Items\nFOR EACH ROW\nDECLARE\n  v_name  Products.Name%TYPE;\n  v_stock Products.Stock_Qty%TYPE;\n  v_delta NUMBER := NVL(:new.Quantity, 0) - NVL(:old.Quantity, 0); -- net stock take\nBEGIN\n  IF DELETING THEN\n    UPDATE Products SET Stock_Qty = Stock_Qty + :old.Quantity\n     WHERE Product_ID = :old.Product_id_fk;\n    RETURN;\n  END IF;\n  SELECT Name, Stock_Qty INTO v_name, v_stock\n    FROM Products WHERE Product_ID = :new.Product_id_fk FOR UPDATE;\n  IF v_delta > v_stock THEN\n    RAISE_APPLICATION_ERROR(-20001,\n      'Insufficient stock for product \"' || v_name || '\" (available: ' || v_stock\n      || ', requested: ' || v_delta || ')');\n  END IF;\n  UPDATE Products SET Stock_Qty = Stock_Qty - v_delta\n   WHERE Product_ID = :new.Product_id_fk;\nEND;",
+      "lineas": 23,
+      "linea_inicio_archivo": null,
+      "hallazgos": [
+        {
+          "categoria": "consulta",
+          "simbolo": "UPDATE",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": "PRODUCTS",
+          "linea": 10,
+          "columna": 5,
+          "riesgo": null
+        },
+        {
+          "categoria": "consulta",
+          "simbolo": "SELECT",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": "PRODUCTS",
+          "linea": 14,
+          "columna": 3,
+          "riesgo": null
+        },
+        {
+          "categoria": "bloqueo",
+          "simbolo": "FOR UPDATE",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": null,
+          "linea": 15,
+          "columna": 57,
+          "riesgo": "medio"
+        },
+        {
+          "categoria": "control_errores",
+          "simbolo": "RAISE_APPLICATION_ERROR",
+          "acceso": null,
+          "argumentos": [
+            "-20001",
+            null
+          ],
+          "propiedad": null,
+          "valor": null,
+          "linea": 17,
+          "columna": 5,
+          "riesgo": null
+        },
+        {
+          "categoria": "consulta",
+          "simbolo": "UPDATE",
+          "acceso": null,
+          "argumentos": [],
+          "propiedad": null,
+          "valor": "PRODUCTS",
+          "linea": 21,
+          "columna": 3,
+          "riesgo": null
+        }
+      ]
+    },
+    "columnas": [],
+    "restricciones": [],
+    "tabla_trigger": "ORDER_ITEMS",
+    "propiedades": {
+      "momento": "BEFORE EACH ROW",
+      "evento": "INSERT OR UPDATE OR DELETE",
+      "objeto_base": "TABLE",
+      "habilitado": "true"
+    },
+    "dependencias": [
+      {
+        "tipo": "TABLE",
+        "nombre": "ORDER_ITEMS",
+        "esquema": "APP_DATA"
+      },
+      {
+        "tipo": "TABLE",
+        "nombre": "PRODUCTS",
+        "esquema": "APP_DATA"
+      }
+    ]
+  }
+}

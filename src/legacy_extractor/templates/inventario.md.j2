@@ -1,0 +1,22 @@
+# Inventario del sistema
+
+Generado por legacy-extractor (esquema {{ schema_version }}). Total de artefactos: {{ artefactos | length }}.
+Módulos: {{ origen_modulos }}. La complejidad es un índice relativo (ver [COMPLEJIDAD.md](COMPLEJIDAD.md)), no horas.
+
+Otros documentos: [RIESGOS.md](RIESGOS.md) · [COMPLEJIDAD.md](COMPLEJIDAD.md) · [PREGUNTAS_ABIERTAS.md](PREGUNTAS_ABIERTAS.md) · grafo en `grafo/grafo.json` y `grafo/grafo.dot` · manifiestos en `migracion/`.
+
+## Módulos
+
+| Módulo | Descripción | Artefactos | Puntos | Nivel | Reglas de negocio | Manifiesto |
+|---|---|---:|---:|---|---|---|
+{% for m in modulos %}
+| {{ m.nombre }} | {{ m.descripcion | celda }} | {{ m.artefactos }} | {{ m.puntos }} | {{ m.nivel }} | [REGLAS_DE_NEGOCIO](modulos/{{ m.nombre }}/REGLAS_DE_NEGOCIO.md) | `migracion/manifiesto_{{ m.nombre }}.json` |
+{% endfor %}
+
+## Artefactos
+
+| Artefacto | Tipo | Módulo | Origen | Fuentes | Confianza | Puntos | Nivel | Riesgos | Preguntas |
+|---|---|---|---|---|---|---:|---|---:|---:|
+{% for a in artefactos %}
+| [{{ a.nombre | celda }}]({{ a.doc | replace("docs/", "", 1) }}) | {{ a.tipo }} | {{ a.modulo }} | {{ a.archivos_origen | join(", ") | celda }} | {{ a.fuentes | join(", ") }} | {{ a.confianza }} | {{ a.complejidad.puntos }} | {{ a.complejidad.nivel }} | {{ a.riesgos | length }} | {{ a.preguntas_abiertas }} |
+{% endfor %}

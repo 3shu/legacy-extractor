@@ -1,0 +1,5 @@
+authentication database-accounts (
+    name: Database Accounts
+    type: databaseAccounts
+)
+

@@ -1,0 +1,13 @@
+id: secuencia_en_item
+version: 1
+estado: verificado
+categoria: mecanico
+descripcion: PRE-INSERT que toma el siguiente valor de una secuencia
+aplica_a:
+  triggers:
+  - PRE-INSERT
+  - WHEN-CREATE-RECORD
+firma: SELECT {secuencia} . NEXTVAL INTO {destino:bind} FROM DUAL ;
+destinos:
+  react: Clave generada en el servicio (o por la BD) al insertar
+  apex: 'Origen de la clave: secuencia'

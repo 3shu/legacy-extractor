@@ -1,0 +1,6 @@
+IF ERROR_CODE = 1 THEN
+MESSAGE ( v1 ( 'texto1' , DBMS_ERROR_CODE , DBMS_ERROR_TEXT , 'texto2' , 'texto3' ) ) ;
+ELSE
+MESSAGE ( v2 ( ERROR_TYPE , ERROR_CODE , ERROR_TEXT , 'texto4' , 'texto5' ) ) ;
+END IF ;
+RAISE FORM_TRIGGER_FAILURE ;

@@ -1,0 +1,319 @@
+# Catálogo de built-ins de Oracle Forms usado por el analizador PL/SQL (plsql/analyzer.py).
+#
+# builtins: clave = nombre en mayúsculas o patrón fnmatch ("WEBUTIL_*.*", "OLE2.*").
+#   Primero se busca el nombre exacto y después los patrones, en el orden del archivo.
+#   categoria: valor de CategoriaHallazgo (model.py).
+#   riesgo:    alto | medio | bajo (opcional). Alto = sin equivalente directo en web/Node.
+#   nestjs / react: patrón sugerido para la migración (lo usan la documentación y los
+#   manifiestos del paso 8; el analizador no los necesita).
+#
+# ignorar: funciones SQL/PL-SQL estándar, tipos y excepciones predefinidas que no son
+#   built-ins de Forms; no se informan como "desconocido".
+#
+# Se amplía sin tocar código: un nombre sin calificar que no está aquí aparece como
+# hallazgo "desconocido" para que una persona lo revise y lo agregue.
+
+builtins:
+  # ------------------------------------------------------------------ navegación
+  CALL_FORM:        {categoria: navegacion, riesgo: medio, nestjs: "-", react: "Navegar a la pantalla y volver con estado (pila o modal)"}
+  OPEN_FORM:        {categoria: navegacion, riesgo: medio, nestjs: "-", react: "Abrir pantalla en paralelo (pestaña o ventana)"}
+  NEW_FORM:         {categoria: navegacion, riesgo: medio, nestjs: "-", react: "Reemplazar la ruta actual"}
+  EXIT_FORM:        {categoria: navegacion, nestjs: "-", react: "Cerrar pantalla; confirmar cambios pendientes"}
+  CLOSE_FORM:       {categoria: navegacion, nestjs: "-", react: "Cerrar pantalla"}
+  GO_FORM:          {categoria: navegacion, nestjs: "-", react: "Enfocar otra pantalla abierta"}
+  NEXT_FORM:        {categoria: navegacion, nestjs: "-", react: "Enfocar otra pantalla abierta"}
+  PREVIOUS_FORM:    {categoria: navegacion, nestjs: "-", react: "Enfocar otra pantalla abierta"}
+  GO_BLOCK:         {categoria: navegacion, nestjs: "-", react: "Mover el foco a la sección"}
+  GO_ITEM:          {categoria: navegacion, nestjs: "-", react: "Mover el foco al campo (ref.focus())"}
+  GO_RECORD:        {categoria: navegacion, nestjs: "-", react: "Seleccionar fila"}
+  NEXT_BLOCK:       {categoria: navegacion, nestjs: "-", react: "Mover el foco"}
+  PREVIOUS_BLOCK:   {categoria: navegacion, nestjs: "-", react: "Mover el foco"}
+  NEXT_ITEM:        {categoria: navegacion, nestjs: "-", react: "Mover el foco"}
+  PREVIOUS_ITEM:    {categoria: navegacion, nestjs: "-", react: "Mover el foco"}
+  NEXT_RECORD:      {categoria: navegacion, nestjs: "-", react: "Fila siguiente"}
+  PREVIOUS_RECORD:  {categoria: navegacion, nestjs: "-", react: "Fila anterior"}
+  FIRST_RECORD:     {categoria: navegacion, nestjs: "-", react: "Primera fila"}
+  LAST_RECORD:      {categoria: navegacion, nestjs: "-", react: "Última fila"}
+  UP:               {categoria: navegacion, nestjs: "-", react: "Fila anterior"}
+  DOWN:             {categoria: navegacion, nestjs: "-", react: "Fila siguiente"}
+  SCROLL_UP:        {categoria: navegacion, nestjs: "-", react: "Paginación"}
+  SCROLL_DOWN:      {categoria: navegacion, nestjs: "-", react: "Paginación"}
+  NEXT_SET:         {categoria: navegacion, nestjs: "Paginación en la consulta", react: "Cargar más filas"}
+  REPLACE_MENU:     {categoria: navegacion, riesgo: medio, nestjs: "-", react: "Cambiar el menú según rol/contexto"}
+  DO_KEY:           {categoria: navegacion, riesgo: medio, nestjs: "-", react: "Invocar la acción equivalente directamente"}
+  EXECUTE_TRIGGER:  {categoria: navegacion, riesgo: medio, nestjs: "-", react: "Llamar a la función que reemplaza al trigger"}
+  RUN_PRODUCT:      {categoria: alto_riesgo, riesgo: alto, nestjs: "Servicio de reportes", react: "Descargar/abrir el reporte"}
+  RUN_REPORT_OBJECT: {categoria: navegacion, riesgo: alto, nestjs: "Servicio de reportes (generación y estado)", react: "Descargar/abrir el reporte"}
+  REPORT_OBJECT_STATUS: {categoria: navegacion, riesgo: medio, nestjs: "Estado del trabajo de reporte", react: "Sondeo del estado"}
+  WEB.SHOW_DOCUMENT: {categoria: navegacion, riesgo: medio, nestjs: "-", react: "window.open / enlace"}
+
+  # ------------------------------------------------------------------ listas de parámetros
+  CREATE_PARAMETER_LIST:  {categoria: lista_parametros, nestjs: "-", react: "Objeto de parámetros de navegación"}
+  GET_PARAMETER_LIST:     {categoria: lista_parametros, nestjs: "-", react: "Objeto de parámetros de navegación"}
+  ADD_PARAMETER:          {categoria: lista_parametros, nestjs: "-", react: "Objeto de parámetros de navegación"}
+  DELETE_PARAMETER:       {categoria: lista_parametros, nestjs: "-", react: "Objeto de parámetros de navegación"}
+  DESTROY_PARAMETER_LIST: {categoria: lista_parametros, nestjs: "-", react: "Objeto de parámetros de navegación"}
+  GET_PARAMETER_ATTR:     {categoria: lista_parametros, nestjs: "-", react: "Objeto de parámetros de navegación"}
+  SET_PARAMETER_ATTR:     {categoria: lista_parametros, nestjs: "-", react: "Objeto de parámetros de navegación"}
+
+  # ------------------------------------------------------------------ variables indirectas
+  NAME_IN:        {categoria: variable_global, riesgo: medio, nestjs: "-", react: "Acceso explícito al estado (sin nombres dinámicos)"}
+  COPY:           {categoria: variable_global, riesgo: medio, nestjs: "-", react: "Acceso explícito al estado (sin nombres dinámicos)"}
+  DEFAULT_VALUE:  {categoria: variable_global, nestjs: "-", react: "Estado global con valor inicial"}
+  ERASE:          {categoria: variable_global, nestjs: "-", react: "Limpiar estado global"}
+
+  # ------------------------------------------------------------------ interfaz dinámica
+  "SET_*_PROPERTY": {categoria: interfaz_dinamica, nestjs: "-", react: "Estado que controla props (disabled, visible, required...)"}
+  "GET_*_PROPERTY": {categoria: interfaz_dinamica, nestjs: "-", react: "Leer estado del componente"}
+  FIND_FORM:      {categoria: interfaz_dinamica, nestjs: "-", react: "-"}
+  FIND_BLOCK:     {categoria: interfaz_dinamica, nestjs: "-", react: "-"}
+  FIND_ITEM:      {categoria: interfaz_dinamica, nestjs: "-", react: "-"}
+  FIND_CANVAS:    {categoria: interfaz_dinamica, nestjs: "-", react: "-"}
+  FIND_VIEW:      {categoria: interfaz_dinamica, nestjs: "-", react: "-"}
+  FIND_WINDOW:    {categoria: interfaz_dinamica, nestjs: "-", react: "-"}
+  FIND_TAB_PAGE:  {categoria: interfaz_dinamica, nestjs: "-", react: "-"}
+  FIND_RELATION:  {categoria: interfaz_dinamica, nestjs: "-", react: "-"}
+  FIND_LOV:       {categoria: interfaz_dinamica, nestjs: "-", react: "-"}
+  FIND_ALERT:     {categoria: mensaje, nestjs: "-", react: "-"}
+  FIND_EDITOR:    {categoria: interfaz_dinamica, nestjs: "-", react: "-"}
+  FIND_MENU_ITEM: {categoria: interfaz_dinamica, nestjs: "-", react: "-"}
+  ID_NULL:        {categoria: interfaz_dinamica, nestjs: "-", react: "-"}
+  SHOW_VIEW:      {categoria: interfaz_dinamica, nestjs: "-", react: "Mostrar sección (render condicional)"}
+  HIDE_VIEW:      {categoria: interfaz_dinamica, nestjs: "-", react: "Ocultar sección (render condicional)"}
+  SHOW_WINDOW:    {categoria: interfaz_dinamica, nestjs: "-", react: "Abrir modal/diálogo"}
+  HIDE_WINDOW:    {categoria: interfaz_dinamica, nestjs: "-", react: "Cerrar modal/diálogo"}
+  MOVE_WINDOW:    {categoria: interfaz_dinamica, nestjs: "-", react: "-"}
+  RESIZE_WINDOW:  {categoria: interfaz_dinamica, nestjs: "-", react: "-"}
+  SHOW_LOV:       {categoria: interfaz_dinamica, nestjs: "Endpoint de búsqueda", react: "Diálogo de selección con búsqueda"}
+  LIST_VALUES:    {categoria: interfaz_dinamica, nestjs: "Endpoint de búsqueda", react: "Diálogo de selección con búsqueda"}
+  SHOW_EDITOR:    {categoria: interfaz_dinamica, nestjs: "-", react: "Editor de texto en modal"}
+  EDIT_TEXTITEM:  {categoria: interfaz_dinamica, nestjs: "-", react: "Editor de texto en modal"}
+  SHOW_KEYS:      {categoria: interfaz_dinamica, nestjs: "-", react: "-"}
+  SYNCHRONIZE:    {categoria: interfaz_dinamica, nestjs: "-", react: "-"}
+  REDISPLAY:      {categoria: interfaz_dinamica, nestjs: "-", react: "-"}
+  POPULATE_LIST:  {categoria: interfaz_dinamica, nestjs: "Endpoint de catálogo", react: "Opciones del select desde la API"}
+  CLEAR_LIST:     {categoria: interfaz_dinamica, nestjs: "-", react: "Vaciar opciones del select"}
+  ADD_LIST_ELEMENT:    {categoria: interfaz_dinamica, nestjs: "-", react: "Opciones del select"}
+  DELETE_LIST_ELEMENT: {categoria: interfaz_dinamica, nestjs: "-", react: "Opciones del select"}
+  GET_LIST_ELEMENT_COUNT: {categoria: interfaz_dinamica, nestjs: "-", react: "-"}
+  GET_LIST_ELEMENT_LABEL: {categoria: interfaz_dinamica, nestjs: "-", react: "-"}
+  GET_LIST_ELEMENT_VALUE: {categoria: interfaz_dinamica, nestjs: "-", react: "-"}
+  CONVERT_OTHER_VALUE:    {categoria: interfaz_dinamica, nestjs: "-", react: "-"}
+  "FTREE.*":      {categoria: interfaz_dinamica, riesgo: medio, nestjs: "Endpoint de árbol", react: "Componente de árbol"}
+  SET_CUSTOM_PROPERTY: {categoria: alto_riesgo, riesgo: alto, nestjs: "-", react: "Reescribir el Java bean como componente"}
+  "FBEAN.*":      {categoria: alto_riesgo, riesgo: alto, nestjs: "-", react: "Reescribir el Java bean como componente"}
+
+  # ------------------------------------------------------------------ registros y bloques
+  CREATE_RECORD:     {categoria: transaccion, nestjs: "-", react: "Agregar fila al estado del formulario"}
+  DELETE_RECORD:     {categoria: transaccion, nestjs: "DELETE en el servicio", react: "Marcar fila para borrar"}
+  DUPLICATE_RECORD:  {categoria: transaccion, nestjs: "-", react: "Copiar fila"}
+  DUPLICATE_ITEM:    {categoria: transaccion, nestjs: "-", react: "Copiar valor"}
+  CLEAR_RECORD:      {categoria: transaccion, nestjs: "-", react: "Descartar cambios de la fila"}
+  CLEAR_BLOCK:       {categoria: transaccion, nestjs: "-", react: "Descartar cambios de la sección"}
+  CLEAR_FORM:        {categoria: transaccion, nestjs: "-", react: "Reiniciar el formulario"}
+  CLEAR_ITEM:        {categoria: transaccion, nestjs: "-", react: "Vaciar campo"}
+  CLEAR_EOL:         {categoria: transaccion, nestjs: "-", react: "-"}
+  LOCK_RECORD:       {categoria: bloqueo, riesgo: medio, nestjs: "SELECT ... FOR UPDATE NOWAIT o control optimista por versión", react: "-"}
+  CHECK_RECORD_UNIQUENESS: {categoria: consulta, nestjs: "Restricción única + manejo de error", react: "-"}
+  VALIDATE:          {categoria: control_errores, nestjs: "Validación DTO", react: "Validación del formulario"}
+  SET_RECORD_PROPERTY: {categoria: interfaz_dinamica, nestjs: "-", react: "Estado de la fila"}
+
+  # ------------------------------------------------------------------ transacciones
+  COMMIT_FORM:   {categoria: transaccion, riesgo: medio, nestjs: "Endpoint transaccional (una transacción por guardado)", react: "Botón Guardar envía los cambios"}
+  POST:          {categoria: transaccion, riesgo: medio, nestjs: "Transacción abierta entre pasos: rediseñar", react: "-"}
+  ROLLBACK_FORM: {categoria: transaccion, nestjs: "-", react: "Descartar cambios"}
+  ISSUE_SAVEPOINT: {categoria: transaccion, riesgo: medio, nestjs: "Savepoint dentro de la transacción del servicio", react: "-"}
+  ISSUE_ROLLBACK:  {categoria: transaccion, riesgo: medio, nestjs: "Rollback en el servicio", react: "-"}
+  ENFORCE_COLUMN_SECURITY: {categoria: seguridad, nestjs: "Autorización por campo", react: "-"}
+  INSERT_RECORD: {categoria: transaccion, nestjs: "INSERT en el servicio", react: "-"}
+  UPDATE_RECORD: {categoria: transaccion, nestjs: "UPDATE en el servicio", react: "-"}
+  FORMS_DDL:     {categoria: sql_dinamico, riesgo: alto, nestjs: "SQL parametrizado; revisar inyección y COMMIT", react: "-"}
+
+  # ------------------------------------------------------------------ consultas
+  EXECUTE_QUERY: {categoria: consulta, nestjs: "GET con filtros", react: "Cargar datos de la sección"}
+  ENTER_QUERY:   {categoria: consulta, nestjs: "GET con filtros", react: "Panel de filtros"}
+  COUNT_QUERY:   {categoria: consulta, nestjs: "GET /count", react: "-"}
+  ABORT_QUERY:   {categoria: consulta, nestjs: "-", react: "Cancelar la petición"}
+  QUERY_PARAMETER: {categoria: consulta, nestjs: "-", react: "-"}
+
+  # ------------------------------------------------------------------ grupos de registros
+  CREATE_GROUP:            {categoria: grupo_registros, nestjs: "-", react: "Arreglo en memoria"}
+  CREATE_GROUP_FROM_QUERY: {categoria: grupo_registros, riesgo: medio, nestjs: "Endpoint de consulta", react: "Arreglo desde la API"}
+  POPULATE_GROUP:          {categoria: grupo_registros, nestjs: "Endpoint de consulta", react: "Arreglo desde la API"}
+  POPULATE_GROUP_WITH_QUERY: {categoria: grupo_registros, riesgo: medio, nestjs: "Endpoint de consulta (sin SQL armado en cliente)", react: "Arreglo desde la API"}
+  "*_GROUP_*":             {categoria: grupo_registros, nestjs: "-", react: "Arreglo en memoria"}
+  DELETE_GROUP:            {categoria: grupo_registros, nestjs: "-", react: "-"}
+  FIND_GROUP:              {categoria: grupo_registros, nestjs: "-", react: "-"}
+  FIND_COLUMN:             {categoria: grupo_registros, nestjs: "-", react: "-"}
+  SET_LOV_COLUMN_PROPERTY: {categoria: interfaz_dinamica, nestjs: "-", react: "-"}
+
+  # ------------------------------------------------------------------ errores y mensajes
+  FORM_SUCCESS:    {categoria: control_errores, nestjs: "Excepciones/códigos de resultado", react: "Manejo de errores de la API"}
+  FORM_FAILURE:    {categoria: control_errores, nestjs: "Excepciones/códigos de resultado", react: "Manejo de errores de la API"}
+  FORM_FATAL:      {categoria: control_errores, nestjs: "Excepciones/códigos de resultado", react: "Manejo de errores de la API"}
+  ERROR_CODE:      {categoria: control_errores, nestjs: "-", react: "-"}
+  ERROR_TEXT:      {categoria: control_errores, nestjs: "-", react: "-"}
+  ERROR_TYPE:      {categoria: control_errores, nestjs: "-", react: "-"}
+  DBMS_ERROR_CODE: {categoria: control_errores, nestjs: "Traducir errores ORA a respuestas HTTP", react: "-"}
+  DBMS_ERROR_TEXT: {categoria: control_errores, nestjs: "Traducir errores ORA a respuestas HTTP", react: "-"}
+  MESSAGE_CODE:    {categoria: control_errores, nestjs: "-", react: "-"}
+  MESSAGE_TEXT:    {categoria: control_errores, nestjs: "-", react: "-"}
+  MESSAGE_TYPE:    {categoria: control_errores, nestjs: "-", react: "-"}
+  RAISE_APPLICATION_ERROR: {categoria: control_errores, nestjs: "Excepción con código de negocio", react: "Mostrar mensaje"}
+  MESSAGE:         {categoria: mensaje, nestjs: "-", react: "Notificación (toast)"}
+  CLEAR_MESSAGE:   {categoria: mensaje, nestjs: "-", react: "-"}
+  BELL:            {categoria: mensaje, nestjs: "-", react: "-"}
+  SHOW_ALERT:      {categoria: mensaje, nestjs: "-", react: "Diálogo de confirmación"}
+  SET_ALERT_PROPERTY:        {categoria: mensaje, nestjs: "-", react: "Texto del diálogo"}
+  SET_ALERT_BUTTON_PROPERTY: {categoria: mensaje, nestjs: "-", react: "Botones del diálogo"}
+  "DBMS_OUTPUT.*": {categoria: mensaje, nestjs: "Logger", react: "-"}
+
+  # ------------------------------------------------------------------ aplicación y sesión
+  GET_APPLICATION_PROPERTY: {categoria: sesion_bd, nestjs: "Contexto de la petición (usuario, rol)", react: "-"}
+  SET_APPLICATION_PROPERTY: {categoria: interfaz_dinamica, nestjs: "-", react: "-"}
+  USER_EXIT:      {categoria: alto_riesgo, riesgo: alto, nestjs: "Reescribir la lógica del user exit", react: "-"}
+  LOGON:          {categoria: sesion_bd, riesgo: alto, nestjs: "Autenticación de la aplicación", react: "-"}
+  LOGOUT:         {categoria: sesion_bd, riesgo: alto, nestjs: "Autenticación de la aplicación", react: "-"}
+  LOGON_SCREEN:   {categoria: sesion_bd, riesgo: alto, nestjs: "Autenticación de la aplicación", react: "-"}
+  # USER / SYS_CONTEXT('USERENV', ...): con un pool de conexiones devuelven la sesión del pool,
+  # no la del usuario final (p. ej. auditoría en triggers de BD).
+  SYS_CONTEXT:    {categoria: sesion_bd, riesgo: alto, nestjs: "Contexto de la petición (usuario autenticado)", react: "-"}
+  USER:           {categoria: sesion_bd, riesgo: alto, nestjs: "Contexto de la petición (usuario autenticado)", react: "-"}
+  UID:            {categoria: sesion_bd, riesgo: alto, nestjs: "Contexto de la petición (usuario autenticado)", react: "-"}
+  "DBMS_SESSION.*":     {categoria: sesion_bd, riesgo: medio, nestjs: "Contexto de la petición", react: "-"}
+  "DBMS_APPLICATION_INFO.*": {categoria: sesion_bd, nestjs: "Etiquetar la conexión del pool", react: "-"}
+  "DBMS_LOCK.*":        {categoria: bloqueo, riesgo: alto, nestjs: "Bloqueo explícito: revisar con pool de conexiones", react: "-"}
+
+  # ------------------------------------------------------------------ SQL dinámico
+  "DBMS_SQL.*":   {categoria: sql_dinamico, riesgo: alto, nestjs: "SQL parametrizado; revisar inyección", react: "-"}
+  "EXEC_SQL.*":   {categoria: sql_dinamico, riesgo: alto, nestjs: "SQL parametrizado; revisar inyección", react: "-"}
+
+  # ------------------------------------------------------------------ alto riesgo (cliente, SO, integraciones)
+  HOST:            {categoria: alto_riesgo, riesgo: alto, nestjs: "Proceso del servidor con lista blanca, o eliminar", react: "-"}
+  CLIENT_HOST:     {categoria: alto_riesgo, riesgo: alto, nestjs: "-", react: "Sin equivalente en navegador: rediseñar"}
+  "WEBUTIL_*":     {categoria: alto_riesgo, riesgo: alto, nestjs: "Carga/descarga de archivos", react: "input type=file / descarga"}
+  "WEBUTIL_*.*":   {categoria: alto_riesgo, riesgo: alto, nestjs: "Carga/descarga de archivos", react: "input type=file / descarga"}
+  "CLIENT_*.*":    {categoria: alto_riesgo, riesgo: alto, nestjs: "-", react: "Sin equivalente en navegador: rediseñar"}
+  "OLE2.*":        {categoria: alto_riesgo, riesgo: alto, nestjs: "Generar el documento en el servidor (p. ej. xlsx/docx)", react: "Descarga"}
+  "DDE.*":         {categoria: alto_riesgo, riesgo: alto, nestjs: "-", react: "Sin equivalente: rediseñar"}
+  "TEXT_IO.*":     {categoria: alto_riesgo, riesgo: alto, nestjs: "Archivos en el servidor (fs/almacenamiento)", react: "-"}
+  "UTL_FILE.*":    {categoria: alto_riesgo, riesgo: alto, nestjs: "Archivos en el servidor (fs/almacenamiento)", react: "-"}
+  "D2KWUTIL.*":    {categoria: alto_riesgo, riesgo: alto, nestjs: "-", react: "Sin equivalente: rediseñar"}
+  "ORA_JAVA.*":    {categoria: alto_riesgo, riesgo: alto, nestjs: "Reescribir en Node", react: "-"}
+  "ORA_FFI.*":     {categoria: alto_riesgo, riesgo: alto, nestjs: "Reescribir en Node", react: "-"}
+  "TOOL_ENV.*":    {categoria: alto_riesgo, riesgo: medio, nestjs: "Configuración del servidor (variables de entorno)", react: "-"}
+  "UTL_HTTP.*":    {categoria: alto_riesgo, riesgo: medio, nestjs: "Cliente HTTP del servicio", react: "-"}
+  "UTL_SMTP.*":    {categoria: alto_riesgo, riesgo: medio, nestjs: "Servicio de correo", react: "-"}
+  "UTL_MAIL.*":    {categoria: alto_riesgo, riesgo: medio, nestjs: "Servicio de correo", react: "-"}
+  CREATE_TIMER:    {categoria: alto_riesgo, riesgo: alto, nestjs: "-", react: "setInterval/useEffect; o tarea programada en el servidor"}
+  DELETE_TIMER:    {categoria: alto_riesgo, riesgo: alto, nestjs: "-", react: "clearInterval"}
+  FIND_TIMER:      {categoria: alto_riesgo, riesgo: alto, nestjs: "-", react: "-"}
+  SET_TIMER:       {categoria: alto_riesgo, riesgo: alto, nestjs: "-", react: "-"}
+  PAUSE:           {categoria: alto_riesgo, riesgo: medio, nestjs: "-", react: "-"}
+  READ_IMAGE_FILE:  {categoria: alto_riesgo, riesgo: alto, nestjs: "Almacenamiento de archivos", react: "input type=file"}
+  WRITE_IMAGE_FILE: {categoria: alto_riesgo, riesgo: alto, nestjs: "Almacenamiento de archivos", react: "Descarga"}
+  READ_SOUND_FILE:  {categoria: alto_riesgo, riesgo: alto, nestjs: "-", react: "-"}
+  PLAY_SOUND:       {categoria: alto_riesgo, riesgo: alto, nestjs: "-", react: "-"}
+  "ACTIVEX.*":      {categoria: alto_riesgo, riesgo: alto, nestjs: "-", react: "Sin equivalente: rediseñar"}
+  "VBX.*":          {categoria: alto_riesgo, riesgo: alto, nestjs: "-", react: "Sin equivalente: rediseñar"}
+  # ------------------------------------------------------------------ Oracle Reports (paquete SRW)
+  SRW.DO_SQL:         {categoria: sql_dinamico, riesgo: medio, nestjs: "Consulta parametrizada", react: "-"}
+  SRW.MESSAGE:        {categoria: mensaje, nestjs: "Log / aviso en el resultado", react: "-"}
+  SRW.PROGRAM_ABORT:  {categoria: control_errores, nestjs: "Lanzar excepción y abortar el reporte", react: "-"}
+  SRW.RUN_REPORT:     {categoria: navegacion, riesgo: medio, nestjs: "Generar subreporte", react: "-"}
+  SRW.USER_EXIT:      {categoria: alto_riesgo, riesgo: alto, nestjs: "-", react: "Sin equivalente: rediseñar"}
+  SRW.REFERENCE:      {categoria: builtin, nestjs: "-", react: "-"}
+  "SRW.SET_*":        {categoria: interfaz_dinamica, nestjs: "-", react: "Formato condicional en la plantilla"}
+  "SRW.*":            {categoria: builtin, nestjs: "-", react: "-"}
+
+ignorar:
+  # funciones SQL / PL-SQL estándar
+  - NVL
+  - SYS_GUID
+  # palabras de la especificación de tipos (CREATE TYPE t AS OBJECT (...))
+  - OBJECT
+  - NVL2
+  - DECODE
+  - COALESCE
+  - NULLIF
+  - GREATEST
+  - LEAST
+  - SUBSTR
+  - SUBSTRB
+  - INSTR
+  - LENGTH
+  - LENGTHB
+  - UPPER
+  - LOWER
+  - INITCAP
+  - TRIM
+  - LTRIM
+  - RTRIM
+  - LPAD
+  - RPAD
+  - REPLACE
+  - TRANSLATE
+  - CONCAT
+  - CHR
+  - ASCII
+  - TO_CHAR
+  - TO_NUMBER
+  - TO_DATE
+  - TO_TIMESTAMP
+  - TO_CLOB
+  - CAST
+  - TRUNC
+  - ROUND
+  - CEIL
+  - FLOOR
+  - ABS
+  - MOD
+  - SIGN
+  - POWER
+  - SQRT
+  - SYSDATE
+  - SYSTIMESTAMP
+  - ADD_MONTHS
+  - MONTHS_BETWEEN
+  - LAST_DAY
+  - NEXT_DAY
+  - EXTRACT
+  - COUNT
+  - SUM
+  - MAX
+  - MIN
+  - AVG
+  - LISTAGG
+  - ROW_NUMBER
+  - RANK
+  - REGEXP_LIKE
+  - REGEXP_SUBSTR
+  - REGEXP_REPLACE
+  - REGEXP_INSTR
+  - SQLERRM
+  - SQLCODE
+  - EXISTS
+  # tipos y excepciones predefinidas
+  - VARCHAR2
+  - VARCHAR
+  - NVARCHAR2
+  - CHAR
+  - NCHAR
+  - NUMBER
+  - INTEGER
+  - PLS_INTEGER
+  - BINARY_INTEGER
+  - DATE
+  - TIMESTAMP
+  - BOOLEAN
+  - LONG
+  - RAW
+  - CLOB
+  - BLOB
+  - FORM_TRIGGER_FAILURE
+  - NO_DATA_FOUND
+  - TOO_MANY_ROWS
+  - DUP_VAL_ON_INDEX
+  - VALUE_ERROR
+  - ZERO_DIVIDE
+  - INVALID_NUMBER

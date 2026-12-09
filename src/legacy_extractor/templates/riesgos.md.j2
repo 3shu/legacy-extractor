@@ -1,0 +1,20 @@
+# Riesgos de migración
+
+{{ riesgos | length }} riesgo(s), ordenados por nivel y tipo. Detectados por reglas deterministas (`analysis/riesgos.py`).
+
+{% if not riesgos %}
+No se detectaron riesgos.
+{% endif %}
+{% for r in riesgos %}
+## {{ loop.index }}. [{{ r.nivel }}] {{ r.tipo }} — {{ r.artefacto }}
+
+- Módulo: {{ r.modulo }} · documento: [{{ r.artefacto }}]({{ r.doc }})
+- {{ r.descripcion }}
+{% if r.evidencias %}
+- Evidencias:
+{% for e in r.evidencias %}
+  - {{ e }}
+{% endfor %}
+{% endif %}
+
+{% endfor %}

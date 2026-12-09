@@ -1,0 +1,72 @@
+{% macro rango(e) %}{{ e.minimo }} – {{ e.esperado }} – {{ e.maximo }}{% endmacro %}
+# Borrador de informe — módulo {{ i.modulo }}
+
+{{ i.descripcion }}
+
+Datos para redactar el informe técnico-ejecutivo (skill `informe-migracion`). Sin código fuente.
+Las cifras de esfuerzo son mínimo – esperado – máximo.
+
+> {{ i.aviso_estimacion }}
+
+## Resumen
+
+- Artefactos: {{ i.resumen.artefactos }} ({% for t, n in i.resumen.por_tipo.items() %}{{ t }}: {{ n }}{{ ", " if not loop.last }}{% endfor %})
+- Complejidad: {{ i.resumen.puntos }} puntos ({% for nv, n in i.resumen.por_nivel.items() %}{{ nv }}: {{ n }}{{ ", " if not loop.last }}{% endfor %})
+- Líneas de código PL/SQL: {{ i.resumen.lineas_codigo }}
+- Reglas de negocio candidatas: {{ i.resumen.reglas_negocio }}
+- Riesgos: alto {{ i.resumen.riesgos.alto }}, medio {{ i.resumen.riesgos.medio }}, bajo {{ i.resumen.riesgos.bajo }}
+- Preguntas abiertas: {{ i.resumen.preguntas_abiertas }}
+- Esfuerzo total: {{ rango(i.resumen.estimacion.total_horas) }} horas ({{ rango(i.resumen.estimacion.total_dias_persona) }} días-persona de {{ i.resumen.estimacion.horas_por_dia }} h)
+
+## Estimación
+
+| Concepto | % | Mínimo | Esperado | Máximo |
+|---|---:|---:|---:|---:|
+| Construcción |  | {{ i.resumen.estimacion.construccion.minimo }} | {{ i.resumen.estimacion.construccion.esperado }} | {{ i.resumen.estimacion.construccion.maximo }} |
+{% for n, t in i.resumen.estimacion.transversales.items() %}
+| {{ n }} | {{ t.porcentaje }} | {{ t.minimo }} | {{ t.esperado }} | {{ t.maximo }} |
+{% endfor %}
+| contingencia | {{ i.resumen.estimacion.contingencia.porcentaje }} | {{ i.resumen.estimacion.contingencia.minimo }} | {{ i.resumen.estimacion.contingencia.esperado }} | {{ i.resumen.estimacion.contingencia.maximo }} |
+| **Total (horas)** |  | **{{ i.resumen.estimacion.total_horas.minimo }}** | **{{ i.resumen.estimacion.total_horas.esperado }}** | **{{ i.resumen.estimacion.total_horas.maximo }}** |
+
+{% if i.submodulos %}
+## Submódulos
+
+| Submódulo | Artefactos | Puntos | Riesgos alto/medio | Horas (mín – esp – máx) |
+|---|---:|---:|---|---|
+{% for s in i.submodulos %}
+| {{ s.nombre }} | {{ s.artefactos }} | {{ s.puntos }} | {{ s.riesgos.alto }}/{{ s.riesgos.medio }} | {{ rango(s.estimacion.total_horas) }} |
+{% endfor %}
+
+{% endif %}
+## Artefactos
+
+| Artefacto | Tipo | Submódulo | Nivel | Puntos | Riesgos | Horas construcción (mín – esp – máx) |
+|---|---|---|---|---:|---|---|
+{% for a in i.artefactos %}
+| {{ a.id }} | {{ a.tipo }} | {{ a.submodulo or "-" }} | {{ a.complejidad.nivel }} | {{ a.complejidad.puntos }} | {% for r in a.riesgos %}{{ r.tipo }} ({{ r.nivel }}){{ ", " if not loop.last }}{% endfor %} | {{ rango(a.horas) }} |
+{% endfor %}
+
+## Riesgos
+
+{% for r in i.riesgos %}
+- **[{{ r.nivel }}] {{ r.tipo }}** ({{ r.artefacto }}): {{ r.descripcion }}
+{% else %}
+Ninguno.
+{% endfor %}
+
+## Módulos relacionados
+
+{% for r in i.modulos_relacionados %}
+- {{ r.modulo }}: {{ r.dependencias }} dependencias
+{% else %}
+Ninguno.
+{% endfor %}
+
+## Preguntas abiertas
+
+{% for p in i.preguntas_abiertas %}
+- {{ p.artefacto }}: {{ p.pregunta }}
+{% else %}
+Ninguna.
+{% endfor %}

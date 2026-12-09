@@ -1,0 +1,7 @@
+.ATTACH LIB /u01/prueba_paso4/LIBA.pll START
+.ATTACH LIB SINT_LIB START
+FUNCTION suma(a NUMBER, b NUMBER) RETURN NUMBER IS
+BEGIN
+  -- SINTÉTICO: dos librerías adjuntas (una con ruta) y una función suelta
+  RETURN a + b;
+END;

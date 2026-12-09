@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- SINTÉTICO: escrito a mano según la estructura documentada del XML de Oracle Reports
+     (rwconverter dtype=xmlfile). No generado por rwconverter: no hay Reports en la VM. -->
+<report name="SINT_REP" DTDVersion="9.0.2.0.10" beforeReportTrigger="beforereport"
+        afterReportTrigger="afterreport">
+  <xmlSettings xmlTag="SINT_REP" xmlPrologType="text"/>
+  <data>
+    <userParameter name="P_RAMO" datatype="character" width="10" initialValue="AUTOS"
+                   validationTrigger="p_ramovalidtrigger" label="Ramo">
+      <listOfValues>
+        <selectStatement><![CDATA[SELECT codigo FROM ramos]]></selectStatement>
+      </listOfValues>
+    </userParameter>
+    <systemParameter name="DESTYPE" initialValue="File"/>
+    <systemParameter name="DESFORMAT" initialValue="PDF"/>
+    <dataSource name="Q_POLIZAS">
+      <select>
+      <![CDATA[SELECT p.numero, p.ramo, p.prima FROM polizas p WHERE p.ramo = :P_RAMO]]>
+      </select>
+      <displayInfo x="1" y="1" width="2" height="1"/>
+      <group name="G_POLIZA">
+        <displayInfo x="1" y="2" width="2" height="1"/>
+        <dataItem name="NUMERO" datatype="vchar2" columnOrder="11" width="20" defaultLabel="Número">
+          <dataDescriptor expression="p.numero" descriptiveExpression="NUMERO" order="1" width="20"/>
+        </dataItem>
+        <dataItem name="PRIMA" oracleDatatype="number" columnOrder="12" width="22">
+          <dataDescriptor expression="p.prima" descriptiveExpression="PRIMA" order="3" width="22"/>
+        </dataItem>
+        <formula name="CF_IVA" source="cf_ivaformula" datatype="number" width="20"/>
+        <placeholder name="CP_NOTA" datatype="character" width="80"/>
+        <summary name="CS_TOTAL" source="PRIMA" function="sum" reset="report" compute="report"/>
+      </group>
+    </dataSource>
+    <dataSource name="Q_SINIESTROS">
+      <select><![CDATA[SELECT s.poliza, s.monto FROM siniestros s]]></select>
+      <group name="G_SINIESTRO">
+        <dataItem name="POLIZA" datatype="vchar2"/>
+        <dataItem name="MONTO" datatype="number"/>
+      </group>
+    </dataSource>
+    <link name="L_1" parentGroup="G_POLIZA" parentColumn="NUMERO" childQuery="Q_SINIESTROS"
+          childColumn="POLIZA" condition="eq" sqlClause="where"/>
+  </data>
+  <parameterForm/>
+  <layout>
+    <section name="main">
+      <body>
+        <frame name="M_G_POLIZA_GRPFR">
+          <geometryInfo x="0" y="0" width="7" height="1"/>
+          <repeatingFrame name="R_G_POLIZA" source="G_POLIZA" printDirection="down" maxRecordsPerPage="20">
+            <field name="F_NUMERO" source="NUMERO" formatTrigger="f_numeroformattrigger"/>
+            <field name="F_PRIMA" source="PRIMA" formatMask="NNN,NN0.00"/>
+            <repeatingFrame name="R_G_SINIESTRO" source="G_SINIESTRO">
+              <field name="F_MONTO" source="MONTO"/>
+            </repeatingFrame>
+          </repeatingFrame>
+          <text name="B_NUMERO">
+            <textSegment><string><![CDATA[Número]]></string></textSegment>
+          </text>
+        </frame>
+      </body>
+      <margin>
+        <field name="F_TOTAL" source="CS_TOTAL"/>
+      </margin>
+    </section>
+  </layout>
+  <programUnits>
+    <function name="cf_ivaformula" returnType="number">
+      <textSource>
+      <![CDATA[function CF_IVAFormula return Number is
+begin
+  return :prima * 0.13;
+end;]]>
+      </textSource>
+    </function>
+    <function name="beforereport">
+      <textSource><![CDATA[function BeforeReport return boolean is
+begin
+  srw.do_sql('ALTER SESSION SET NLS_DATE_FORMAT = ''DD/MM/YYYY''');
+  return (TRUE);
+end;]]></textSource>
+    </function>
+    <function name="afterreport">
+      <textSource><![CDATA[function AfterReport return boolean is
+begin
+  srw.message(100, 'fin');
+  return (TRUE);
+end;]]></textSource>
+    </function>
+    <function name="p_ramovalidtrigger">
+      <textSource><![CDATA[function P_RAMOValidTrigger return boolean is
+begin
+  return :p_ramo IS NOT NULL;
+end;]]></textSource>
+    </function>
+    <function name="f_numeroformattrigger">
+      <textSource><![CDATA[function F_NUMEROFormatTrigger return boolean is
+begin
+  if :prima > 1000 then
+    srw.set_foreground_color('red');
+  end if;
+  return (TRUE);
+end;]]></textSource>
+    </function>
+    <packageSpec name="pkg_rep">
+      <textSource><![CDATA[PACKAGE pkg_rep IS
+  total NUMBER;
+END;]]></textSource>
+    </packageSpec>
+  </programUnits>
+  <reportPrivate defaultReportType="tabular" templateName="rwbeige"/>
+</report>
