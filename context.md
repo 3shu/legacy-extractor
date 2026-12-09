@@ -120,6 +120,8 @@ legacy-extractor/
   src/.../herencia.py   código heredado de objetos subclasificados          [paso 12a]
   src/.../patrones/     firma.py (plantillas de tokens), catalogo.py (capas, validación), clasificar.py (CLI
                         `clasificar` → <salida>/clasificacion/)               [paso 12b]
+  src/.../generacion/   plan.py (CLI `planificar` → <salida>/plan/<FORM>.json), emisores/react.py +
+                        plantillas/react/ (CLI `generar --destino react`)       [paso 12c]
   patrones/           catálogo: base/<familia>/<id>.yaml, acselx/..., pruebas/<id>/ (entrada.pls +
                       esperado.json [+ no_coincide.pls]); capa cliente en clientes/<c>/config/patrones/
                       y desactivar.yaml                                       [paso 12b]
@@ -327,6 +329,32 @@ del usuario (2026-11-25).
 - Formas no reconocidas: normalizadas (`firma.forma`, sin nombres ni literales), ordenadas por formularios × líneas.
 - `clasificacion/` no va en la caché ni en el esquema; `comparar` la incluye.
 
+### Planificar y generar (paso 12c, 2026-12-09)
+- `planificar <salida> [--cliente clientes/<c>/config]` → `plan/<FORM>.json` (`formato_plan` "1"), neutral al
+  destino, desde `modelo/` + `clasificacion/`. Pantalla = bloque con tabla/vista con nombre (las otras fuentes no
+  se generan: el bloque queda pendiente). Relaciones y `WhereClause` se reescriben a SQL con `:bloque_item`
+  (`filtros`: de la fila elegida de otro bloque, de un parámetro de pantalla o desconocido). Lookups POST-QUERY
+  (`lookup_descripcion`) con binds renombrados; LOV solo si su grupo es una consulta sin binds.
+- Cada id de `cobertura` recibe `via`: generado (estructura o patrón de `plan.CUBIERTOS`), pendiente_ia (resto
+  del código) o pendiente_humano (evidencia de riesgo alto de `analysis/riesgos.py`, TIMER, OBJETO_REPORTE,
+  bloques de `generacion.yaml` → `bloques_humano`). `bloques_estandar` marca como generados los bloques que el
+  destino reemplaza (barra TB_CTRL de Acsel/x).
+- `generar <salida> <MÓDULO|FORM> --destino react --destino-dir clientes/<c>/react` exige la app creada desde
+  `react/plantillas/aplicacion/`. Reescribe `api/src/<mod>/generado/`, `web/src/features/<mod>/generado/`,
+  `web/src/routes/_app/<mod>/`, `web/src/generado/` (pantalla común: listado paginado por bloque + modal),
+  `api/src/generado.module.ts`, el menú `web/.../data/generado.ts` (SUPUESTO: título de la ventana) y
+  `<destino>/<MÓDULO>/generado/` (`TRAZABILIDAD_<FORM>.md`, `TAREAS_IA.json`, `manifiesto_generado.json`).
+  `manual/<form>/reglas.ts` (api y web) se crean una vez y nunca se tocan. `main.ts` y `sidebar-data.ts` se
+  enganchan una sola vez.
+- Cambio y borrado por ROWID (`ROWIDTOCHAR`/`CHARTOROWID`, como Forms): no se inventan claves primarias.
+  Tipos y longitudes del `.fmb` (sin instantánea de BD). Lookups: el PL/SQL original en un bloque anónimo por
+  fila (N+1, como Forms). Botones con el nombre del built-in de Forms (CREATE_RECORD, DELETE_RECORD, COMMIT_FORM)
+  como texto accesible: único texto que no sale del formulario.
+- `TAREAS_IA.json`: un paquete por pendiente_ia con código, ítems, tablas (lexer), rutinas, built-ins y destino en
+  `manual/`; el código heredado del mismo objeto padre va una vez (`tambien_en`).
+- Sin paquetes PL/SQL (12e). La plantilla se copia a `clientes/<c>/react/aplicacion/` (sin `node_modules`;
+  `npm ci --offline` usa la caché local de npm).
+
 ## 7. Datos de prueba
 
 | Origen | Uso | Licencia |
@@ -495,9 +523,16 @@ Plan `docs/superpowers/plans/2026-12-05-migracion-apex.md`; diseño `docs/superp
 Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pasos 12a–12f).
 - 12a ✔ `convertir` + `todo` de La Regional; herencia y objetos de grupo ausentes. Pirámide pendiente (VM 12.2.1.19).
 - 12b ✔ (pendiente de aprobación) motor de firmas, catálogo base/acselx, `clasificar`.
-- 12c–12f: pendientes.
+- 12c ✔ (pendiente de aprobación) `planificar` + `generar --destino react`; piloto FIANZAS de La Regional.
+- 12d–12f: pendientes.
 
 ## 9. Estado actual
+
+- **Paso 12c (2026-12-09, rama `paso-12c`, pendiente de aprobación):** `planificar` (537 planes de La Regional en
+  1,3 s) y `generar --destino react`. Piloto FIANZAS (4 formularios, 455 ids): generado 66,2 %, pendiente-ia 28,8 %
+  (128 tareas), pendiente-humano 5,1 %; `cobertura` 0/0 en los 4; api `npm run build` + 53 pruebas Jest, web
+  `npm run build` + 28 pruebas vitest en verde. Sin BD de La Regional: modo sombra y prueba en navegador con datos
+  pendientes. Pruebas Python: 195 pasan, 1 omitida.
 
 - Último paso cerrado: **10 (informes por módulo y estimación)**, 2026-12-05, aprobado.
   Siguiente: primer cliente (validar reportes con XML real de rwconverter, ver abajo; calibrar complejidad y

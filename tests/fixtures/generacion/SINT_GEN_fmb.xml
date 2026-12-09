@@ -1,0 +1,33 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<!-- Sintético (paso 12c): maestro-detalle con tabla, relación, LOV estática por consulta, lista y lookup POST-QUERY. -->
+<Module version="122010400" xmlns="http://xmlns.oracle.com/Forms">
+   <FormModule Name="SINT_GEN" Title="Clientes y pólizas">
+      <Coordinate CharacterCellWidth="-7157" RealUnit="Point" DefaultFontScaling="true" CharacterCellHeight="0" CoordinateSystem="Real"/>
+      <Block Name="B01" QueryDataSourceName="CLIENTES" OrderByClause="CODCLI" RecordsDisplayCount="1">
+         <Item Name="CODCLI" Prompt="Código" Required="true" CanvasName="CV_PRINCIPAL" ItemType="Text Item" ColumnName="CODCLI" DataType="Number" MaximumLength="8"/>
+         <Item Name="NOMBRE" Prompt="Nombre" CanvasName="CV_PRINCIPAL" ItemType="Text Item" ColumnName="NOMBRE" DataType="Char" MaximumLength="40"/>
+         <Relation Name="B01_B02" DetailBlock="B02" JoinCondition="B02.CODCLI = B01.CODCLI"/>
+      </Block>
+      <Block Name="B02" QueryDataSourceName="POLIZAS" RecordsDisplayCount="5">
+         <Item Name="CODCLI" CanvasName="CV_PRINCIPAL" ItemType="Text Item" ColumnName="CODCLI" DataType="Number" MaximumLength="8" CopyValueFromItem="B01.CODCLI" Visible="false"/>
+         <Item Name="NUMPOL" Prompt="Póliza" Required="true" CanvasName="CV_PRINCIPAL" ItemType="Text Item" ColumnName="NUMPOL" DataType="Char" MaximumLength="12" LovName="LV_RAMOS"/>
+         <Item Name="ESTADO" Prompt="Estado" CanvasName="CV_PRINCIPAL" ItemType="List Item" ColumnName="ESTADO" DataType="Char" MaximumLength="1">
+            <ListItemElement Index="1" Name="Activa" Value="A"/>
+            <ListItemElement Index="2" Name="Anulada" Value="N"/>
+         </Item>
+         <Item Name="DESCRAMO" Prompt="Ramo" DatabaseItem="false" CanvasName="CV_PRINCIPAL" ItemType="Text Item" DataType="Char" MaximumLength="40"/>
+         <Trigger Name="POST-QUERY" TriggerText="BEGIN&amp;#10;  SELECT descrip INTO :B02.DESCRAMO FROM ramos WHERE codramo = :B02.NUMPOL;&amp;#10;EXCEPTION&amp;#10;  WHEN NO_DATA_FOUND THEN&amp;#10;    :B02.DESCRAMO := NULL;&amp;#10;END;"/>
+         <Trigger Name="WHEN-VALIDATE-RECORD" TriggerText="IF :B02.ESTADO = 'N' AND :B02.NUMPOL IS NULL THEN&amp;#10;  pkg_polizas.valida(:B02.CODCLI);&amp;#10;END IF;"/>
+      </Block>
+      <Canvas Name="CV_PRINCIPAL" CanvasType="Content" WindowName="WIN_PRINCIPAL"/>
+      <LOV Name="LV_RAMOS" RecordGroupName="RG_RAMOS" Title="Ramos">
+         <LOVColumnMapping Name="CODRAMO" ReturnItem="B02.NUMPOL"/>
+         <LOVColumnMapping Name="DESCRIP" ReturnItem="B02.DESCRAMO"/>
+      </LOV>
+      <RecordGroup Name="RG_RAMOS" RecordGroupType="Query" RecordGroupQuery="SELECT codramo, descrip FROM ramos ORDER BY 1">
+         <RecordGroupColumn Name="CODRAMO" ColumnDataType="Character"/>
+         <RecordGroupColumn Name="DESCRIP" ColumnDataType="Character"/>
+      </RecordGroup>
+      <Window Name="WIN_PRINCIPAL" Title="Clientes y pólizas"/>
+   </FormModule>
+</Module>

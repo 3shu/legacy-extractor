@@ -228,6 +228,37 @@ def cmd_clasificar(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_planificar(a: argparse.Namespace) -> int:
+    from .generacion.plan import planificar
+
+    try:
+        hechos = planificar(Path(a.salida), Path(a.cliente) if a.cliente else None)
+    except (FileNotFoundError, ValueError) as e:
+        print(e, file=sys.stderr)
+        return 2
+    print(f"{len(hechos)} planes en {Path(a.salida) / 'plan'}")
+    return 0
+
+
+def cmd_generar(a: argparse.Namespace) -> int:
+    from .generacion.emisores.react import ErrorGenerar, generar
+
+    try:
+        r = generar(Path(a.salida), a.objetivo, Path(a.destino_dir))
+    except ErrorGenerar as e:
+        print(e, file=sys.stderr)
+        return 2
+    print(f"Módulo {r['modulo']} → {Path(a.destino_dir) / r['modulo'] / 'generado'}")
+    for x in r["formularios"]:
+        e = x["elementos"]
+        print(f"  {x['formulario']}: {e['total']} elementos, generado {e['generado']} ({x['pct_generado']} %), "
+              f"pendiente-ia {e['pendiente_ia']}, pendiente-humano {e['pendiente_humano']}")
+    print(f"Tareas para la IA: {r['tareas']}. manual/ creados ahora: {len(r['manual_creados'])}")
+    for aviso in r["avisos"]:
+        print(f"AVISO: {aviso}", file=sys.stderr)
+    return 0
+
+
 def construir_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="legacy-extractor",
@@ -289,6 +320,19 @@ def construir_parser() -> argparse.ArgumentParser:
                    help="carpeta del catálogo (base/, acselx/); por defecto patrones/ del proyecto")
     s.add_argument("--cliente", help="configuración del cliente (patrones/ y desactivar.yaml), p. ej. clientes/<c>/config")
     s.set_defaults(func=cmd_clasificar)
+
+    s = sub.add_parser("planificar", help="plan neutral por formulario (modelo + clasificación) en <salida>/plan/")
+    s.add_argument("salida")
+    s.add_argument("--cliente", help="configuración del cliente (generacion.yaml), p. ej. clientes/<c>/config")
+    s.set_defaults(func=cmd_planificar)
+
+    s = sub.add_parser("generar", help="generar código de un módulo o formulario desde plan/ (destino react)")
+    s.add_argument("salida")
+    s.add_argument("objetivo", help="MÓDULO o FORMULARIO")
+    s.add_argument("--destino", choices=["react"], default="react")
+    s.add_argument("--cliente", help="configuración del cliente (reservado; hoy la usa planificar)")
+    s.add_argument("--destino-dir", required=True, help="carpeta del destino del cliente, p. ej. clientes/<c>/react")
+    s.set_defaults(func=cmd_generar)
 
     s = sub.add_parser("esquema", help="regenerar el JSON Schema publicado")
     s.add_argument("--salida", help=f"por defecto schema/canonical-{SCHEMA_VERSION}.schema.json")

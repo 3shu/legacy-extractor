@@ -1,0 +1,17 @@
+// Generado por legacy-extractor (generar --destino react). NO EDITAR: se reescribe en cada ejecución.
+// Tipos y longitudes del .fmb (sin instantánea de BD: SUPUESTO que coinciden con las columnas).
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsDateString, IsNotEmpty, IsNumber, IsOptional, IsString, MaxLength } from 'class-validator';
+
+// Evita "importado y no usado" cuando un formulario no tiene campos de algún tipo.
+void [ApiProperty, ApiPropertyOptional, IsDateString, IsNotEmpty, IsNumber, IsOptional, IsString, MaxLength];
+{% for b in bloques %}
+
+/** Registro del bloque {{ b.bloque }} ({{ f.nombre }}), tabla {{ b.tabla }}. */
+export class {{ b.dto }} {
+{%- for c in b.campos_bd %}
+  // Generado · Origen: ITEM:{{ c.item }} ({{ c.tipo_dato or '?' }}{% if c.longitud %} {{ c.longitud }}{% endif %}{% if c.obligatorio %}, Required{% endif %})
+  {{ c.decoradores }} {{ c.clave }}{{ '!' if c.obligatorio else '?' }}: {{ c.tipo_ts }}{{ '' if c.obligatorio else ' | null' }};
+{%- endfor %}
+}
+{%- endfor %}
