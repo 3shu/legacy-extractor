@@ -264,6 +264,22 @@ def cmd_generar(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_verificar(a: argparse.Namespace) -> int:
+    from .verificar import ErrorVerificar, verificar
+
+    try:
+        r = verificar(Path(a.salida), a.modulo, a.destino, Path(a.destino_dir), a.build)
+    except ErrorVerificar as e:
+        print(e, file=sys.stderr)
+        return 2
+    for nombre, f in r["formularios"].items():
+        print(f"  {nombre}: {len(f['diferencias'])} diferencias (sombra: {f['sombra']})")
+    for k, v in r["modulo_comprobaciones"].items():
+        print(f"  {k}: {v}")
+    print(f"Diferencias: {r['total_diferencias']}. Informe: {Path(a.destino_dir) / a.modulo / 'VERIFICACION.md'}")
+    return 1 if r["total_diferencias"] else 0
+
+
 def construir_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="legacy-extractor",
@@ -338,6 +354,14 @@ def construir_parser() -> argparse.ArgumentParser:
     s.add_argument("--cliente", help="configuración del cliente (reservado; hoy la usa planificar)")
     s.add_argument("--destino-dir", required=True, help="carpeta del destino del cliente, p. ej. clientes/<c>/react o clientes/<c>/apex")
     s.set_defaults(func=cmd_generar)
+
+    s = sub.add_parser("verificar", help="comprobar que lo generado + lo resuelto a mano cubre el plan de un módulo")
+    s.add_argument("salida")
+    s.add_argument("modulo", help="MÓDULO (carpeta de <destino-dir>)")
+    s.add_argument("--destino", choices=["react", "apex"], required=True)
+    s.add_argument("--destino-dir", required=True, help="clientes/<c>/react o clientes/<c>/apex")
+    s.add_argument("--build", action="store_true", help="React: ejecutar npm run build en api/ y web/")
+    s.set_defaults(func=cmd_verificar)
 
     s = sub.add_parser("esquema", help="regenerar el JSON Schema publicado")
     s.add_argument("--salida", help=f"por defecto schema/canonical-{SCHEMA_VERSION}.schema.json")
