@@ -15,6 +15,7 @@ Cada patrón es un YAML (formato en docs/superpowers/specs/2026-12-09-pipeline-h
         # tabla_existe: está en la instantánea de BD (sin instantánea no se comprueba)
     destinos: {react: "...", apex: "..."}                               # equivalencia en texto (plantillas: paso 12c)
     prioridad: 100                   # opcional; menor = se prueba antes dentro de la capa
+    evidencia: {formularios: 3}      # opcional; solo cifras (la llena `patrones proponer`)
 
 Un catálogo o una configuración de cliente con errores detiene la ejecución antes de clasificar.
 """
@@ -35,7 +36,7 @@ CATEGORIAS = ("mecanico", "delegacion")
 NIVELES = ("formulario", "bloque", "item")
 TIPOS_UNIDAD = ("procedimiento", "funcion", "paquete_especificacion", "paquete_cuerpo", "tipo", "desconocido")
 RESTRICCIONES = ("item_no_base_datos", "item_existe", "item_del_bloque", "item_actual", "tabla_existe")
-_CLAVES = {"id", "version", "estado", "categoria", "descripcion", "aplica_a", "firma", "restricciones", "destinos", "prioridad"}
+_CLAVES = {"id", "version", "estado", "categoria", "descripcion", "aplica_a", "firma", "restricciones", "destinos", "prioridad", "evidencia"}
 _ID = re.compile(r"^[a-z][a-z0-9_]*$")
 _REF = re.compile(r"^\{([a-z][a-z0-9_]*)\}$")
 
