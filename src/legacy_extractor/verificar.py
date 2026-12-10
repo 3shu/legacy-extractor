@@ -53,7 +53,7 @@ def _ids_origen(archivos: list[Path]) -> set[str]:
     ids = set()
     for a in archivos:
         for m in _ORIGEN.finditer(_leer(a)):
-            ids.update(i.upper() for i in _ID_ORIGEN.findall(m.group(1)))
+            ids.update(i.rstrip(".:;").upper() for i in _ID_ORIGEN.findall(m.group(1)))
     return ids
 
 
@@ -88,8 +88,9 @@ def _formulario(salida: Path, modulo: str, f: dict, destino: str, d: Path, tarea
         faltan, sobran = comparar(elementos(artefacto), set(completa))
         anotar("cobertura", [f"falta en la trazabilidad: {i}" for i in faltan] + [f"sobra en la trazabilidad: {i}" for i in sobran])
     estados = {i: _estado(e) for i, (_, e) in completa.items()}
-    anotar("tareas", [f"pendiente-ia: {i}" for i, e in estados.items() if e == "pendiente-ia"]
-           + [f"tarea abierta en TAREAS_IA.json: {i}" for i in sorted(tareas)])
+    pendientes = [i for i, e in estados.items() if e == "pendiente-ia"]
+    anotar("tareas", [f"pendiente-ia{' (tarea en TAREAS_IA.json)' if i in tareas else ''}: {i}" for i in pendientes]
+           + [f"tarea abierta en TAREAS_IA.json: {i}" for i in sorted(tareas - set(pendientes))])
     humanos = [i for i, e in estados.items() if e == "pendiente-humano"]
     anotar("pendiente_humano", [f"pendiente-humano: {i}" for i in humanos])
     archivos = [d / "aplicacion" / a for a in f.get("archivos", [])]
