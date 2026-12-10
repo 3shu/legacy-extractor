@@ -211,7 +211,8 @@ los lanza).
 ## 10. Resultado (2026-12-10)
 
 - `verificar` FIANZAS: 32 diferencias, todas `pendiente-humano`; `npm run build` ok. formstoreact: `apex validate` ok;
-  8/8/35 diferencias (trazabilidad antigua no incorporada y MOD_ORDERS sin resolver).
+  8/8/35 diferencias (trazabilidad antigua no incorporada y MOD_ORDERS sin resolver). Tras pasar la trazabilidad de
+  CATEGORIES y CUSTOMERS a `TRAZABILIDAD_<FORM>.md`: 0/0/35.
 - `proponer` FIANZAS: 18 candidatos, 17 de un solo formulario. Mario eligió la familia «ítems a NULL / CLEAR_BLOCK /
   GO_BLOCK», ampliada a mano: `limpiar_e_ir_a_bloque@1` en `base/aprendidos/`; `clasificar` La Regional reconoce
   7 triggers más (13.937 → 13.944).

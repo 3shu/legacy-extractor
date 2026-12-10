@@ -612,9 +612,10 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
   `cobertura` 0/0 en los 4 formularios. Siguen `verificar` y `aprender`.
 - 12d/12f ✔ (2026-12-10, pendiente de aprobación): `verificar` y `patrones proponer|promover`. FIANZAS: 32 diferencias,
   todas `pendiente-humano` (31 CONTFIAN WebUtil/contrato Word, 1 HOJAFIAN reporte), `npm run build` api y web ok
-  (se añadieron en el piloto 2 `Origen:` que faltaban). formstoreact APEX: `apex validate` ok; 8/8/35 diferencias
-  (lo resuelto a mano de CATEGORIES/CUSTOMERS está en el `TRAZABILIDAD.md` antiguo, que `generar` no incorpora;
-  MOD_ORDERS sin resolver). Patrón `limpiar_e_ir_a_bloque@1` (base/aprendidos) promovido desde HOJAFIAN y ampliado a
+  (se añadieron en el piloto 2 `Origen:` que faltaban). formstoreact APEX: `apex validate` ok; CATEGORIES y
+  CUSTOMERS en 0 diferencias tras pasar su trazabilidad a `TRAZABILIDAD_<FORM>.md` contra lo generado (los 8 botones
+  de cada uno → paginación del listado, `nuevo`, `borrar`/`guardar` del modal; la antigua, de las páginas a mano,
+  queda en `apex_a_mano/`); MOD_ORDERS: 35 (31 pendiente-ia, 4 pendiente-humano, sin resolver). Patrón `limpiar_e_ir_a_bloque@1` (base/aprendidos) promovido desde HOJAFIAN y ampliado a
   mano: La Regional 13.937 → 13.944 triggers reconocidos (68,2 %).
 - 12e pendiente. Hallazgo: `generar` ignora sin avisar una fila a mano con el id en minúsculas.
 
@@ -622,8 +623,9 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
 
 - **Pasos 12d/12f (2026-12-10, rama `paso-12c`, pendiente de aprobación):** `verificar`, `patrones proponer` y
   `patrones promover` (ver §6 y §8). Pruebas Python: 237 pasan; `test_bd_viva_coincide_con_fixtures` falla con la BD
-  levantada (motivo abajo, previo). Siguiente: 12e (extracción a paquete) o pasar la trazabilidad de formstoreact al
-  formato por formulario.
+  levantada (motivo abajo, previo). Siguiente: 12e (extracción a paquete). Hallazgo: el emisor APEX pone como
+  etiqueta de los botones el built-in (`CREATE_RECORD`, `DELETE_RECORD`, `COMMIT_FORM`) en lugar del texto del Forms
+  (`ADD NEW`, `DELETE`, `SAVE`).
 
 - **BD de La Regional importada (2026-12-09, local):** el único `.dmp` es un `exp` clásico V10.01 (BD origen 10.2,
   WE8MSWIN1252, export por usuario de un esquema de configuración de 2007) → esquema `CNFACSEL` en tablespace
