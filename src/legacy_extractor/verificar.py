@@ -19,7 +19,7 @@ FORMATO = "1"
 SQLCL = os.environ.get("LX_SQLCL", "/Users/3shumac/Documents/apps/oracle/sqlcl/bin/sql")
 _ID = re.compile(r"^\s*\|\s*`([^`]+)`")
 _ORIGEN = re.compile(r"Origen:(.*)")
-_ID_ORIGEN = re.compile(r"[A-Z_]+:[^\s,()`*/]+")
+_ID_ORIGEN = re.compile(r"[A-Z_]+:[^\s,()`*/]+", re.I)  # el id de la trazabilidad (TRIGGER:…), sin distinguir mayúsculas
 _SPAN = re.compile(r"`([^`\s]+)`")
 _SOMBRA = re.compile(r"diferencias: (\d+)")
 

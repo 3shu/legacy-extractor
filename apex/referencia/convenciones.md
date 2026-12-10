@@ -22,7 +22,7 @@ cliente (`clientes/<c>/apex/convenciones.md`).
 | Autorizaciones | `rol-<rol de BD en minúsculas>` | `rol-lx-ventas` |
 | LOV compartidas | `<tabla>-<columna mostrada>` (como las nombra APEX) | `categories-category-name` |
 | `executionMappingIdentifier` | `<página><nn>` (único dentro de la app) | `100001` |
-| Origen de cada regla | `comments { comments: Origen: <trigger o unidad del .fmb> }` en APEXlang; `-- Origen: ...` en PL/SQL | `Origen: ORDERS.ORDERS.PRE-INSERT` |
+| Origen de cada regla | `comments { comments: Origen: <id de la trazabilidad> }` en APEXlang; `-- Origen: <id>` en PL/SQL (varios ids separados por comas; `verificar` los busca) | `-- Origen: TRIGGER:ORDERS.PRE-INSERT` |
 
 ## Cambios por cliente
 

@@ -114,6 +114,8 @@ def test_ids_origen_sin_puntuacion_final(tmp_path):
     a = tmp_path / "reglas.ts"
     a.write_text("/** Origen: TRIGGER:B3_2.T.WHEN-VALIDATE-ITEM: :X := 1. */\n// Origen: TRIGGER:B0.KEY-EXEQRY. Otro; UNIDAD:U\n", encoding="utf-8")
     assert _ids_origen([a]) == {"TRIGGER:B3_2.T.WHEN-VALIDATE-ITEM", "TRIGGER:B0.KEY-EXEQRY", "UNIDAD:U"}
+    a.write_text("-- Origen: trigger:b02.when-validate-record (como en la trazabilidad)\n", encoding="utf-8")
+    assert _ids_origen([a]) == {"TRIGGER:B02.WHEN-VALIDATE-RECORD"}
 
 
 def test_errores(tmp_path):

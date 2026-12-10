@@ -17,7 +17,7 @@ Valores por defecto; se pueden cambiar por cliente y el cambio se anota al final
 
 | Paquete de lógica nueva | `<MOD>_<FORM>_PKG` en `clientes/<c>/react/<MÓDULO>/sql/`, solo si hace falta. Con módulos automáticos (`MOD_<FORM>`) se usa `<FORM>_PKG` para no repetir el nombre | `CATEGORIES_FORM_PKG` |
 | SQL de la API | **Sin calificar** (`ORDERS`, `pkg_x`), resuelto por sinónimos/grants como en Forms | — |
-| Origen de cada regla | `// Origen: <trigger o unidad del .fmb>` en TypeScript; `-- Origen: ...` en PL/SQL | `// Origen: ORDERS.PRE-INSERT` |
+| Origen de cada regla | `// Origen: <id de la trazabilidad>` en TypeScript; `-- Origen: <id>` en PL/SQL (varios ids separados por comas; `verificar` los busca) | `// Origen: TRIGGER:ORDERS.PRE-INSERT` |
 | Errores de negocio | ORA-20000..20999 → 409 `{code, message}`; título en español en `BUSINESS_ERRORS` (`web/src/lib/api.ts`) | — |
 | Sombra | `clientes/<c>/react/<MÓDULO>/sombra/sombra_<form>.py` (de `react/plantillas/sombra_PLANTILLA.py`) → `RESULTADOS_SOMBRA_<FORM>.md` | — |
 | Esquema | El dueño de las tablas; la API entra como cada usuario y llega por sinónimos. Varios esquemas: se decide por cliente y se anota aquí | — |

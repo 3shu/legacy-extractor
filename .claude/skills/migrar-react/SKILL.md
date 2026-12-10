@@ -19,7 +19,7 @@ y el ejemplo de `react/referencia/sombra/`.
    TypeScript.
 2. **Fase 1 = replicar, no mejorar.** Mismo comportamiento, mensajes y reglas que el Forms. Las mejoras van a
    `MEJORAS_SEGURIDAD.md` o `PENDIENTES.md`, no al código.
-3. **Origen de cada regla reimplementada:** `// Origen: <trigger o unidad>` en TypeScript, `-- Origen: ...` en
+3. **Origen de cada regla reimplementada:** `// Origen: <id de la trazabilidad, p. ej. TRIGGER:B01.POST-QUERY>` en TypeScript, `-- Origen: ...` en
    PL/SQL.
 4. **Nada se pierde en silencio:** todo id de `legacy-extractor cobertura` tiene fila en `TRAZABILIDAD.md`, con
    destino, columna Sombra y estado (`migrado`, `pendiente` o `no migrado: <razón>`).

@@ -17,7 +17,7 @@ patrón APEXlang y lo aprendido del lenguaje). Entorno: `docs/guia-apex-local.md
 1. **La BD es la fuente de verdad.** Los paquetes y triggers que ya existen se invocan, no se reescriben.
 2. **Fase 1 = replicar, no mejorar.** Mismo comportamiento, mensajes y reglas que el Forms. Las mejoras van a
    `MEJORAS_SEGURIDAD.md` o `PENDIENTES.md`, no al código.
-3. **Origen de cada regla:** `-- Origen: <trigger o unidad>` en PL/SQL; `comments { comments: Origen: ... }` en
+3. **Origen de cada regla:** `-- Origen: <id de la trazabilidad, p. ej. TRIGGER:B01.POST-QUERY>` en PL/SQL; `comments { comments: Origen: ... }` en
    APEXlang (APEXlang no admite `--`).
 4. **Nada se pierde en silencio:** todo id de `legacy-extractor cobertura` tiene fila en `generado/TRAZABILIDAD_<FORM>.md`, con
    destino o `no migrado: <razón>`.
