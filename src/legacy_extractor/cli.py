@@ -280,6 +280,20 @@ def cmd_verificar(a: argparse.Namespace) -> int:
     return 1 if r["total_diferencias"] else 0
 
 
+def cmd_patrones_proponer(a: argparse.Namespace) -> int:
+    from .patrones.aprender import proponer
+
+    if not (Path(a.salida) / "clasificacion").is_dir():
+        print(f"No existe {Path(a.salida) / 'clasificacion'}: ejecute antes `clasificar`", file=sys.stderr)
+        return 2
+    r = proponer(Path(a.salida), Path(a.destino_dir), Path(a.catalogo))
+    print("| candidato | forma | formularios | elementos | líneas | a mano |")
+    for c in r:
+        print(f"| {c['cid']} | {c['forma'][:60]} | {c['formularios']} | {c['elementos']} | {c['lineas']} | {c['resueltos_a_mano']} |")
+    print(f"{len(r)} candidatos en {Path(a.catalogo) / 'candidatos'}")
+    return 0
+
+
 def construir_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="legacy-extractor",
@@ -362,6 +376,15 @@ def construir_parser() -> argparse.ArgumentParser:
     s.add_argument("--destino-dir", required=True, help="clientes/<c>/react o clientes/<c>/apex")
     s.add_argument("--build", action="store_true", help="React: ejecutar npm run build en api/ y web/")
     s.set_defaults(func=cmd_verificar)
+
+    s = sub.add_parser("patrones", help="aprender: proponer candidatos a patrón y promoverlos al catálogo")
+    psub = s.add_subparsers(dest="accion", required=True, metavar="ACCIÓN")
+    catalogo_defecto = str(Path(__file__).resolve().parents[2] / "patrones")
+    s = psub.add_parser("proponer", help="candidatos desde lo resuelto a mano (TRAZABILIDAD_<FORM>.md) en patrones/candidatos/")
+    s.add_argument("salida")
+    s.add_argument("--destino-dir", required=True, help="clientes/<c>/react o clientes/<c>/apex")
+    s.add_argument("--catalogo", default=catalogo_defecto)
+    s.set_defaults(func=cmd_patrones_proponer)
 
     s = sub.add_parser("esquema", help="regenerar el JSON Schema publicado")
     s.add_argument("--salida", help=f"por defecto schema/canonical-{SCHEMA_VERSION}.schema.json")
