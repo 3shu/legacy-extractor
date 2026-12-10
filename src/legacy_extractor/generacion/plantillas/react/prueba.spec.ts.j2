@@ -12,10 +12,15 @@ function fakeDb(rowsAffected = 1) {
     }),
   };
   const db = { run: (fn: (c: unknown) => Promise<unknown>) => fn(conn) };
-  return { svc: new {{ f.clase }}Service(db as never), llamadas };
+  const svc = new {{ f.clase }}Service(db as never);
+  svc.reglas = {}; // solo el SQL generado; manual/ tiene sus propias pruebas
+  return { svc, llamadas };
 }
 
 describe('{{ f.nombre }} (generado)', () => {
+  it('acción que manual/ no define: 404', () => {
+    expect(() => fakeDb().svc.accion('no-existe', {})).toThrow(NotFoundException);
+  });
 {%- for b in bloques %}
   it('{{ b.bloque }}: consulta {{ b.tabla }} sin calificar el esquema, con ROWID y sus filtros', async () => {
     const { svc, llamadas } = fakeDb();

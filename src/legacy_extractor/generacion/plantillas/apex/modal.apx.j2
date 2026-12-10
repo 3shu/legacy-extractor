@@ -1,0 +1,380 @@
+{% import '_macros.j2' as m %}
+page {{ pagina }} (
+    name: {{ titulo }} - {{ bloque }} - registro
+    alias: {{ alias }}
+    title: {{ titulo }}
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @/modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        chained: false
+    }
+    comments {
+        comments: NO EDITAR: generada por legacy-extractor (generar --destino apex), se reescribe en cada ejecución; lo manual va en {{ pkg }} o en páginas {{ base + 50 }}..{{ base + 99 }}. Origen: formulario {{ form }}, un registro del bloque {{ bloque }}
+    }
+
+    region botones (
+        name: Botones
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: dialogFooter
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region {{ region }} (
+        name: {{ bloque }}
+        type: form
+        source {
+            location: localDatabase
+            tableName: {{ p.tabla }}
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        comments {
+            comments: Origen: BLOQUE:{{ bloque }} (tabla {{ p.tabla }}; clave ROWID, como Forms)
+        }
+{% if ops.insertar or ops.actualizar or ops.borrar %}
+        edit {
+            enabled: true
+            allowedOperations: [
+{% if ops.insertar %}
+                add
+{% endif %}
+{% if ops.actualizar %}
+                update
+{% endif %}
+{% if ops.borrar %}
+                delete
+{% endif %}
+            ]
+        }
+{% endif %}
+    )
+{% for d in detalles %}
+
+{% call m.ir(d.region, d.bloque, d.sql, d.campos, d.modal, d.map_id, 'Origen: BLOQUE:' ~ d.bloque ~ ' (detalle de ' ~ bloque ~ ')') %}
+        layout {
+            sequence: {{ 30 + loop.index0 }}
+            slot: contentBody
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P{{ pagina }}_ROWID
+        }
+{% endcall %}
+{% endfor %}
+
+    pageItem P{{ pagina }}_ROWID (
+        type: hidden
+        layout {
+            sequence: 0
+            region: @{{ region }}
+            slot: regionBody
+        }
+        source {
+            formRegion: @{{ region }}
+            column: ROWID
+            dataType: rowid
+            primaryKey: true
+        }
+    )
+{% for c in campos %}
+
+    pageItem {{ c.nombre }} (
+        type: {{ c.tipo }}
+{% if c.tipo != 'hidden' %}
+        label {
+            label: {{ c.etiqueta }}
+        }
+{% endif %}
+{% if c.lov %}
+        lov {
+            type: sharedComponent
+            lov: @{{ c.lov }}
+        }
+{% elif c.lista %}
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                {{ c.lista }}
+                ```
+        }
+{% endif %}
+        layout {
+            sequence: {{ loop.index * 10 }}
+            region: @{{ region }}
+            slot: regionBody
+        }
+{% if c.tipo != 'hidden' %}
+        appearance {
+            template: @/{{ 'required' if c.obligatorio else 'optional' }}
+            templateOptions: #DEFAULT#
+        }
+{% if c.obligatorio or c.max %}
+        validation {
+{% if c.obligatorio %}
+            valueRequired: true
+{% endif %}
+{% if c.max %}
+            maxLength: {{ c.max }}
+{% endif %}
+        }
+{% endif %}
+{% endif %}
+        source {
+            formRegion: @{{ region }}
+            column: {{ c.columna }}
+            dataType: {{ c.dt }}
+        }
+{% if c.solo_lectura %}
+        readOnly {
+            type: always
+        }
+{% endif %}
+        comments {
+            comments: Origen: ITEM:{{ c.item }}
+        }
+    )
+{% endfor %}
+{% if ops.borrar %}
+
+    button borrar (
+        buttonName: DELETE
+        label: DELETE_RECORD
+        layout {
+            sequence: 20
+            region: @botones
+            slot: delete
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            executeValidations: false
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: delete
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P{{ pagina }}_ROWID
+        }
+    )
+{% endif %}
+{% if ops.actualizar %}
+
+    button guardar (
+        buttonName: UPDATE
+        label: COMMIT_FORM
+        layout {
+            sequence: 30
+            region: @botones
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: update
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P{{ pagina }}_ROWID
+        }
+    )
+{% endif %}
+{% if ops.insertar %}
+
+    button guardar-alta (
+        buttonName: INSERT
+        label: COMMIT_FORM
+        layout {
+            sequence: 40
+            region: @botones
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: insert
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P{{ pagina }}_ROWID
+        }
+    )
+{% endif %}
+{% for d in detalles if d.ops.insertar %}
+
+    button nuevo-{{ d.region }} (
+        buttonName: CREATE_RECORD_{{ d.bloque | upper | replace('-', '_') }}
+        label: CREATE_RECORD
+        layout {
+            sequence: {{ 10 + loop.index0 }}
+            region: @{{ d.region }}
+            slot: rightOfInteractiveReportSearchBar
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: {{ d.modal }}
+                clearCache: {{ d.modal }}
+{% if d.alta %}
+                items: {
+{% for destino, origen in d.alta %}
+                    {{ destino }}: &{{ origen }}.
+{% endfor %}
+                }
+{% endif %}
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+        comments {
+            comments: Alta en {{ d.bloque }} con la clave del registro de {{ bloque }} (relación maestro-detalle)
+        }
+    )
+{% endfor %}
+
+    validation validar-{{ region }} (
+        name: Validar {{ bloque }} (gancho manual)
+        execution {
+            sequence: 10
+        }
+        validation {
+            type: functionBody
+            plsqlFunctionBody: return {{ pkg }}.validar('{{ bloque }}');
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: INSERT,UPDATE
+        }
+        comments {
+            comments: Gancho manual: {{ pkg }}.validar devuelve el texto del error o null
+        }
+    )
+
+    process inicializar-{{ region }} (
+        name: Inicializar formulario {{ bloque }}
+        type: formInitialization
+        formRegion: @{{ region }}
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: {{ pagina }}01
+        }
+    )
+
+    process al-cargar-{{ region }} (
+        name: Al cargar {{ bloque }} (gancho manual)
+        type: executeCode
+        source {
+            plsqlCode: {{ pkg }}.al_cargar('{{ bloque }}');
+        }
+        execution {
+            sequence: 20
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: {{ pagina }}02
+        }
+    )
+
+    process antes-de-guardar-{{ region }} (
+        name: Antes de guardar {{ bloque }} (gancho manual)
+        type: executeCode
+        source {
+            plsqlCode: {{ pkg }}.antes_de_guardar('{{ bloque }}', :REQUEST);
+        }
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: {{ pagina }}03
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: INSERT,UPDATE,DELETE
+        }
+    )
+
+    process procesar-{{ region }} (
+        name: Procesar formulario {{ bloque }}
+        type: formAutoRowProcessing
+        formRegion: @{{ region }}
+        execution {
+            sequence: 20
+        }
+        advanced {
+            executionMappingIdentifier: {{ pagina }}04
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: INSERT,UPDATE,DELETE
+        }
+    )
+
+    process despues-de-guardar-{{ region }} (
+        name: Después de guardar {{ bloque }} (gancho manual)
+        type: executeCode
+        source {
+            plsqlCode: {{ pkg }}.despues_de_guardar('{{ bloque }}', :REQUEST);
+        }
+        execution {
+            sequence: 30
+        }
+        advanced {
+            executionMappingIdentifier: {{ pagina }}05
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: INSERT,UPDATE,DELETE
+        }
+    )
+
+    process cerrar (
+        name: Cerrar formulario
+        type: closeDialog
+        execution {
+            sequence: 40
+        }
+        advanced {
+            executionMappingIdentifier: {{ pagina }}06
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: INSERT,UPDATE,DELETE
+        }
+    )
+{% for d in detalles %}
+
+{{ m.refrescar('refrescar-' ~ d.region, d.region, 10 + loop.index0) }}
+{% endfor %}
+
+)

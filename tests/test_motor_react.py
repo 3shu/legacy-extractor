@@ -84,3 +84,11 @@ def _textos():
 @pytest.mark.parametrize("palabra", PROHIBIDAS)
 def test_plantilla_sin_cafeteria(palabra):
     assert [str(r.relative_to(RAIZ)) for r, t in _textos() if palabra in t.lower()] == []
+
+
+def test_skill_parte_de_lo_generado():
+    """La skill parte de planificar + generar y atiende solo TAREAS_IA.json (spec 2026-12-10 §5.1)."""
+    s = SKILL.read_text(encoding="utf-8")
+    for x in ("legacy-extractor planificar", "--destino react", "TAREAS_IA.json",
+              "generado/TRAZABILIDAD_", "0 tareas", "nunca se edita"):
+        assert x in s, x

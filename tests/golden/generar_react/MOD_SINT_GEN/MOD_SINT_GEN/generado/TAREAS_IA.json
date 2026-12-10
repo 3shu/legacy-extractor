@@ -1,0 +1,64 @@
+{
+  "formato_tareas": "1",
+  "modulo": "MOD_SINT_GEN",
+  "destino": "react",
+  "tareas": [
+    {
+      "id": "TRIGGER:B02.WHEN-VALIDATE-RECORD",
+      "formulario": "SINT_GEN",
+      "razon": "acciones_condicionales@1: delegacion sin generador en este destino",
+      "nombre": "WHEN-VALIDATE-RECORD",
+      "ambito": "B02",
+      "heredado_de": null,
+      "lineas": 3,
+      "codigo": "IF :B02.ESTADO = 'N' AND :B02.NUMPOL IS NULL THEN\n  pkg_polizas.valida(:B02.CODCLI);\nEND IF;",
+      "items": [
+        "B02.CODCLI",
+        "B02.ESTADO",
+        "B02.NUMPOL"
+      ],
+      "tablas": [],
+      "rutinas": [
+        "PKG_POLIZAS.VALIDA"
+      ],
+      "builtins": [],
+      "tambien_en": [],
+      "destino": {
+        "api": "api/src/mod-sint-gen/manual/sint-gen/reglas.ts",
+        "web": "web/src/features/mod-sint-gen/manual/sint-gen/reglas.ts"
+      }
+    },
+    {
+      "id": "ITEM:B02.ANULAR",
+      "formulario": "SINT_GEN",
+      "razon": "ítem boton: su acción está en sus triggers",
+      "destino": {
+        "api": "api/src/mod-sint-gen/manual/sint-gen/reglas.ts",
+        "web": "web/src/features/mod-sint-gen/manual/sint-gen/reglas.ts"
+      }
+    },
+    {
+      "id": "TRIGGER:B02.ANULAR.WHEN-BUTTON-PRESSED",
+      "formulario": "SINT_GEN",
+      "razon": "patron_parcial: asignar_items@1, token 5",
+      "nombre": "WHEN-BUTTON-PRESSED",
+      "ambito": "B02.ANULAR",
+      "heredado_de": null,
+      "lineas": 2,
+      "codigo": ":B02.ESTADO := 'N';\ncommit;",
+      "items": [
+        "B02.ESTADO"
+      ],
+      "tablas": [],
+      "rutinas": [],
+      "builtins": [
+        "COMMIT"
+      ],
+      "tambien_en": [],
+      "destino": {
+        "api": "api/src/mod-sint-gen/manual/sint-gen/reglas.ts",
+        "web": "web/src/features/mod-sint-gen/manual/sint-gen/reglas.ts"
+      }
+    }
+  ]
+}

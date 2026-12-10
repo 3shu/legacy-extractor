@@ -11,12 +11,13 @@ from legacy_extractor.model import ADAPTADOR_DOCUMENTO
 
 RAIZ = Path(__file__).resolve().parents[1]
 FIXTURE = RAIZ / "tests" / "fixtures" / "generacion"
+FIXTURE_LOV = RAIZ / "tests" / "fixtures" / "generacion_lov"
 
 
-def preparar(tmp_path: Path, cliente: Path | None = None) -> Path:
+def preparar(tmp_path: Path, cliente: Path | None = None, fixture: Path = FIXTURE) -> Path:
     entrada, salida = tmp_path / "entrada", tmp_path / "salida"
     if not entrada.exists():
-        shutil.copytree(FIXTURE, entrada)
+        shutil.copytree(fixture, entrada)
         assert main(["analizar", "--entrada", str(entrada), "--salida", str(salida)]) == 0
         assert main(["clasificar", str(salida)]) == 0
     args = ["planificar", str(salida)] + (["--cliente", str(cliente)] if cliente else [])
@@ -46,7 +47,8 @@ def test_plan_maestro_detalle(tmp_path):
     # cada id de cobertura tiene un estado; lo no reconocido va a la IA
     modelo = ADAPTADOR_DOCUMENTO.validate_json((salida / "modelo/formulario/SINT_GEN.json").read_text()).artefacto
     assert set(plan["elementos"]) == set(elementos(modelo))
-    assert plan["pendientes_ia"] == ["TRIGGER:B02.WHEN-VALIDATE-RECORD"] and plan["pendientes_humano"] == []
+    assert plan["pendientes_ia"] == ["TRIGGER:B02.WHEN-VALIDATE-RECORD", "ITEM:B02.ANULAR",
+                                   "TRIGGER:B02.ANULAR.WHEN-BUTTON-PRESSED"] and plan["pendientes_humano"] == []
     assert plan["elementos"]["TRIGGER:B02.POST-QUERY"]["via"] == "generado"
 
 
@@ -69,3 +71,39 @@ def test_cliente_y_determinismo(tmp_path, capsys):
 def test_sin_clasificacion(tmp_path, capsys):
     assert main(["planificar", str(tmp_path)]) == 2
     assert "clasificar" in capsys.readouterr().err
+
+
+def test_bloque_estandar_heredado(tmp_path):
+    """bloques_estandar: el trigger heredado del estándar (FR_TB de la barra) se da por generado; el propio no."""
+    entrada = tmp_path / "entrada"
+    shutil.copytree(RAIZ / "tests/fixtures/herencia", entrada)
+    salida, cfg = tmp_path / "salida", tmp_path / "config"
+    cfg.mkdir()
+    (cfg / "generacion.yaml").write_text("bloques_estandar:\n  TB_CTRL: barra estándar\n", encoding="utf-8")
+    assert main(["analizar", "--entrada", str(entrada), "--salida", str(salida)]) == 0
+    assert main(["clasificar", str(salida)]) == 0
+    assert main(["planificar", str(salida), "--cliente", str(cfg)]) == 0
+    hijo = json.loads((salida / "plan/HIJO.json").read_text(encoding="utf-8"))["elementos"]
+    padre = json.loads((salida / "plan/PADRE.json").read_text(encoding="utf-8"))["elementos"]
+    assert hijo["TRIGGER:TB_CTRL.WHEN-BUTTON-PRESSED"] == {"via": "generado", "destino": "barra estándar (heredado)"}
+    assert padre["TRIGGER:TB_CTRL.WHEN-BUTTON-PRESSED"]["via"] == "pendiente_ia"
+
+
+def test_lov_con_binds_y_de_parametros(tmp_path):
+    """LOV con binds: se reescriben como los filtros (pantalla, fila elegida o registro del modal); los criterios
+    de pantalla llevan su LOV."""
+    plan = json.loads((preparar(tmp_path, fixture=FIXTURE_LOV) / "plan/SINT_LOV.json").read_text(encoding="utf-8"))
+    params = {p["param"]: p for p in plan["parametros_pantalla"]}
+    assert (params["b01_codpol"]["lov"], params["b01_numpol"]["lov"]) == ("LV_PROD", "LV_POL")
+    lovs = {x["lov"]: x for x in plan["lovs_parametros"]}
+    assert lovs["LV_PROD"]["binds"] == [] and lovs["LV_PROD"]["retorno"] == {"CODPROD": "B01.CODPOL"}
+    assert lovs["LV_POL"]["consulta"] == "SELECT numpol FROM poliza WHERE codprod = :b01_codpol ORDER BY 1 DESC"
+    assert lovs["LV_POL"]["binds"] == [{"param": "b01_codpol", "item": "B01.CODPOL", "fuente": "pantalla"}]
+    (b02,) = plan["pantallas"]
+    (plan_lov,) = b02["lovs"]
+    assert plan_lov["consulta"] == "SELECT codplan, descplan FROM plan_prod WHERE codprod = :b02_codpol"
+    assert plan_lov["binds"] == [{"param": "b02_codpol", "item": "B02.CODPOL", "fuente": "registro"}]
+    assert b02["filtros"] == [{"param": "b01_codpol", "item": "B01.CODPOL", "fuente": "pantalla"},
+                              {"param": "b01_numpol", "item": "B01.NUMPOL", "fuente": "pantalla"}]
+    assert plan["pendientes_ia"] == [] and plan["elementos"]["LOV:LV_POL"]["via"] == "generado"
+

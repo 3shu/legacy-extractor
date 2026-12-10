@@ -113,8 +113,10 @@ class _Form:
         return "bloque" if blq in self.datos else "pantalla"
 
 
-def _reescribir(texto: str, bloque: str, ctx: _Form, filtros: dict[str, dict]) -> tuple[str, bool]:
-    """WHERE / condición de relación → SQL con columnas del bloque y :parámetros. (sql, resuelto)."""
+def _reescribir(texto: str, bloque: str, ctx: _Form, filtros: dict[str, dict], registro: bool = False) -> tuple[str, bool]:
+    """WHERE / condición de relación → SQL con columnas del bloque y :parámetros. (sql, resuelto).
+    registro=True (consulta de una LOV): un ítem del propio bloque es el valor del registro abierto (fuente
+    `registro`), no su columna, y el texto se conserva tal cual (literales incluidos)."""
     toks = tokenizar(texto)
     salida, ok, k = [], True, 0
     while k < len(toks):
@@ -129,15 +131,15 @@ def _reescribir(texto: str, bloque: str, ctx: _Form, filtros: dict[str, dict]) -
             salida.append(t.texto)
             k += 1
             continue
-        if ref.split(".")[0] == bloque and ref in ctx.items:
+        if ref.split(".")[0] == bloque and ref in ctx.items and not registro:
             _, item = ctx.items[ref]
             salida.append((item.columna or item.nombre).upper())
             continue
-        fuente = ctx.fuente(ref)
+        fuente = "registro" if registro and ref.split(".")[0] == bloque and ref in ctx.items else ctx.fuente(ref)
         ok &= fuente != "desconocido"
         filtros.setdefault(_param(ref), {"param": _param(ref), "item": ref, "fuente": fuente})
         salida.append(f":{_param(ref)}")
-    return " ".join("".join(salida).split()), ok
+    return ("".join(salida).strip() if registro else " ".join("".join(salida).split())), ok
 
 
 def _familia(tipo: str | None) -> str | None:
@@ -215,7 +217,8 @@ def _lista(v) -> list:
     return v if isinstance(v, list) else ([] if v is None else [v])
 
 
-def _lov(nombre: str, ctx: _Form) -> dict | None:
+def _lov(nombre: str, ctx: _Form, bloque: str) -> dict | None:
+    """LOV de un ítem de `bloque`; sus binds se reescriben como los filtros (None si alguno no se resuelve)."""
     lov = next((x for x in ctx.f.lovs if x.nombre.upper() == nombre.upper()), None)
     if lov is None:
         return None
@@ -223,15 +226,18 @@ def _lov(nombre: str, ctx: _Form) -> dict | None:
     if rg is None or rg.tipo != "consulta" or not rg.consulta or not rg.columnas:
         return None
     consulta = _texto(rg.consulta).strip().rstrip(";")
-    if any(t.tipo == "bind" for t in tokenizar(consulta)):  # ponytail: LOV con binds → IA
-        return None
+    binds: dict[str, dict] = {}
+    if any(t.tipo == "bind" for t in tokenizar(consulta)):
+        consulta, ok = _reescribir(consulta, bloque, ctx, binds, registro=True)
+        if not ok:
+            return None
     columnas = [c.nombre.upper() for c in rg.columnas]
     retorno = {}
     for m in lov.columnas:
         if m.item_retorno and m.item_retorno.upper() in ctx.items and m.columna.upper() in columnas:
             retorno[m.columna.upper()] = m.item_retorno.upper()
     return {"lov": lov.nombre.upper(), "grupo": rg.nombre.upper(), "titulo": lov.titulo, "consulta": consulta,
-            "columnas": columnas, "retorno": retorno}
+            "columnas": columnas, "retorno": retorno, "binds": sorted(binds.values(), key=lambda x: x["param"])}
 
 
 def planificar_formulario(f: Formulario, clasif: dict, cfg: dict) -> dict:
@@ -282,7 +288,7 @@ def planificar_formulario(f: Formulario, clasif: dict, cfg: dict) -> dict:
         campos = [_campo(b, i, tabla_bd) for i in b.items if i.tipo not in ("boton", "bean", "chart", "imagen", "ole")]
         lovs = []
         for c in campos:
-            if c["lov"] and (lv := _lov(c["lov"], ctx)) and lv["lov"] not in {x["lov"] for x in lovs}:
+            if c["lov"] and (lv := _lov(c["lov"], ctx, n)) and lv["lov"] not in {x["lov"] for x in lovs}:
                 lovs.append(lv)
                 lovs_ok[lv["lov"]] = lv["grupo"]
         no = anuladas.get(n, set())
@@ -309,6 +315,25 @@ def planificar_formulario(f: Formulario, clasif: dict, cfg: dict) -> dict:
                 b2, i2 = ctx.items[fl["item"]]
                 parametros[fl["param"]] = {**fl, **{k: v for k, v in _campo(b2, i2).items() if k in ("clave", "etiqueta", "tipo_dato", "longitud")}}
 
+    # Criterios de pantalla con LOV; sus binds al mismo bloque son otros criterios (se agregan si faltan).
+    lovs_parametros: dict[str, dict] = {}
+    cola = list(parametros.values())
+    while cola:
+        pr = cola.pop()
+        b2, i2 = ctx.items[pr["item"]]
+        lv = _lov(i2.lov, ctx, b2.nombre.upper()) if i2.lov else None
+        pr["lov"] = lv["lov"] if lv else None
+        if not lv:
+            continue
+        for bd in lv["binds"]:
+            bd["fuente"] = "pantalla" if bd["fuente"] == "registro" else bd["fuente"]
+            if bd["fuente"] == "pantalla" and bd["param"] not in parametros:
+                b3, i3 = ctx.items[bd["item"]]
+                parametros[bd["param"]] = {**bd, **{k: v for k, v in _campo(b3, i3).items() if k in ("clave", "etiqueta", "tipo_dato", "longitud")}}
+                cola.append(parametros[bd["param"]])
+        lovs_parametros.setdefault(lv["lov"], lv)
+        lovs_ok[lv["lov"]] = lv["grupo"]
+
     salidas_lookup = {(p["bloque"], s) for p in pantallas for lk in p["lookups"] for s in lk["salidas"]}
     params_items = {p["item"] for p in parametros.values()}
     estado: dict[str, dict] = {}
@@ -324,6 +349,7 @@ def planificar_formulario(f: Formulario, clasif: dict, cfg: dict) -> dict:
         "arquetipo": clasif.get("arquetipo"),
         "titulo": " ".join((titulo or f.titulo or f.nombre).split()),
         "parametros_pantalla": [parametros[k] for k in sorted(parametros)],
+        "lovs_parametros": [lovs_parametros[k] for k in sorted(lovs_parametros)],
         "pantallas": pantallas,
         "elementos": estado,
         "pendientes_ia": [k for k, v in estado.items() if v["via"] == "pendiente_ia"],
@@ -352,6 +378,9 @@ def _via(tipo, resto, id_, f, ctx, cfg, cl, triggers, rutas, alto, lookups_ok, l
             ambito = e.ambito.upper().split(".")[0]
             if ambito in cfg["bloques_humano"]:
                 return humano(cfg["bloques_humano"][ambito])
+            # Solo lo heredado del estándar: un trigger propio del formulario en ese bloque sigue pendiente.
+            if ambito in cfg["bloques_estandar"] and estado == "heredado":
+                return gen(cfg["bloques_estandar"][ambito] + " (heredado)")
         if base in CUBIERTOS and (base != "lookup_descripcion" or id_ in lookups_ok):
             return gen(CUBIERTOS[base] + (" (heredado)" if estado == "heredado" else ""), patron)
         if estado == "heredado":

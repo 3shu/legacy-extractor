@@ -241,8 +241,12 @@ def cmd_planificar(a: argparse.Namespace) -> int:
 
 
 def cmd_generar(a: argparse.Namespace) -> int:
-    from .generacion.emisores.react import ErrorGenerar, generar
+    from .generacion.comun import ErrorGenerar
 
+    if a.destino == "apex":
+        from .generacion.emisores.apex import generar
+    else:
+        from .generacion.emisores.react import generar
     try:
         r = generar(Path(a.salida), a.objetivo, Path(a.destino_dir))
     except ErrorGenerar as e:
@@ -252,7 +256,8 @@ def cmd_generar(a: argparse.Namespace) -> int:
     for x in r["formularios"]:
         e = x["elementos"]
         print(f"  {x['formulario']}: {e['total']} elementos, generado {e['generado']} ({x['pct_generado']} %), "
-              f"pendiente-ia {e['pendiente_ia']}, pendiente-humano {e['pendiente_humano']}")
+              f"pendiente-ia {e['pendiente_ia']}, pendiente-humano {e['pendiente_humano']}, "
+              f"resuelto a mano {e['resuelto_manual']}")
     print(f"Tareas para la IA: {r['tareas']}. manual/ creados ahora: {len(r['manual_creados'])}")
     for aviso in r["avisos"]:
         print(f"AVISO: {aviso}", file=sys.stderr)
@@ -326,12 +331,12 @@ def construir_parser() -> argparse.ArgumentParser:
     s.add_argument("--cliente", help="configuración del cliente (generacion.yaml), p. ej. clientes/<c>/config")
     s.set_defaults(func=cmd_planificar)
 
-    s = sub.add_parser("generar", help="generar código de un módulo o formulario desde plan/ (destino react)")
+    s = sub.add_parser("generar", help="generar código de un módulo o formulario desde plan/ (destino react o apex)")
     s.add_argument("salida")
     s.add_argument("objetivo", help="MÓDULO o FORMULARIO")
-    s.add_argument("--destino", choices=["react"], default="react")
+    s.add_argument("--destino", choices=["react", "apex"], default="react")
     s.add_argument("--cliente", help="configuración del cliente (reservado; hoy la usa planificar)")
-    s.add_argument("--destino-dir", required=True, help="carpeta del destino del cliente, p. ej. clientes/<c>/react")
+    s.add_argument("--destino-dir", required=True, help="carpeta del destino del cliente, p. ej. clientes/<c>/react o clientes/<c>/apex")
     s.set_defaults(func=cmd_generar)
 
     s = sub.add_parser("esquema", help="regenerar el JSON Schema publicado")

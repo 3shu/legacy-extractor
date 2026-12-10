@@ -1,0 +1,36 @@
+-- Puntos de extensión de {{ form }} (módulo {{ modulo }}) en APEX. `legacy-extractor generar --destino apex` crea este
+-- archivo una vez y NUNCA lo sobrescribe: aquí va lo que resuelve la IA o una persona (tareas en
+-- {{ modulo }}/generado/TAREAS_IA.json). Las páginas generadas llaman siempre a estos cuatro ganchos.
+-- Ítems: v('P<página>_<ITEM>') para leer, apex_util.set_session_state para escribir (no hay binds de página dentro de
+-- un paquete). Errores de negocio: raise_application_error(-20xxx, ...). Cada regla lleva `-- Origen: <id>`.
+-- p_operacion: INSERT, UPDATE o DELETE (el :REQUEST del botón).
+create or replace package {{ pkg }} as
+    procedure al_cargar(p_bloque varchar2);
+    function validar(p_bloque varchar2) return varchar2;
+    procedure antes_de_guardar(p_bloque varchar2, p_operacion varchar2);
+    procedure despues_de_guardar(p_bloque varchar2, p_operacion varchar2);
+end {{ pkg }};
+/
+
+create or replace package body {{ pkg }} as
+    procedure al_cargar(p_bloque varchar2) is
+    begin
+        null;
+    end al_cargar;
+
+    function validar(p_bloque varchar2) return varchar2 is
+    begin
+        return null;
+    end validar;
+
+    procedure antes_de_guardar(p_bloque varchar2, p_operacion varchar2) is
+    begin
+        null;
+    end antes_de_guardar;
+
+    procedure despues_de_guardar(p_bloque varchar2, p_operacion varchar2) is
+    begin
+        null;
+    end despues_de_guardar;
+end {{ pkg }};
+/

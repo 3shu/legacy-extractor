@@ -9,6 +9,13 @@ import * as dto from './dto';
 @Controller('api/{{ f.mod }}/{{ f.dir }}')
 export class {{ f.clase }}Controller {
   constructor(private readonly svc: {{ f.clase }}Service) {}
+
+  // Acciones de manual/{{ f.dir }}/reglas.ts (botones, validaciones de ítem).
+  @Post('accion/:nombre')
+  @HttpCode(200)
+  async accion(@Param('nombre') nombre: string, @Body() cuerpo: Record<string, unknown>) {
+    return (await this.svc.accion(nombre, cuerpo ?? {})) ?? {};
+  }
 {% for b in bloques %}
 
   // Origen: BLOQUE:{{ b.bloque }}
@@ -46,8 +53,8 @@ export class {{ f.clase }}Controller {
 
   // Origen: LOV:{{ lv.lov }}
   @Get('lov/{{ lv.seg }}')
-  lov{{ lv.ident }}() {
-    return this.svc.lov{{ lv.ident }}();
+  lov{{ lv.ident }}(@Query() q: Record<string, string | undefined>) {
+    return this.svc.lov{{ lv.ident }}(q);
   }
 {%- endfor %}
 }

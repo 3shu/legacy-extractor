@@ -1,12 +1,12 @@
 // Generado por legacy-extractor (generar --destino react). NO EDITAR: se reescribe en cada ejecución.
 // Pantalla de un formulario: un listado paginado por bloque de datos + modal para alta, cambio y borrado
 // (convenciones: Listado + modal). Maestro-detalle: el detalle se consulta con la fila elegida del maestro.
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { type ColumnDef } from '@tanstack/react-table'
 import { Plus, Save, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
-import { describeError, json, pedir } from '@/lib/api'
+import { ApiError, describeError, json, pedir } from '@/lib/api'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
@@ -15,10 +15,14 @@ import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
 import { ThemeSwitch } from '@/components/theme-switch'
 import { ListadoRegistros } from '@/components/listado-registros'
-import { aEdicion, aRegistro, faltaObligatorio, filtrosDe, GUARDADO, valoresIniciales } from './logica'
-import type { Bloque, Campo, Definicion, Fila, ReglasWeb } from './tipos'
+import { aEdicion, aRegistro, avisosDe, bindsDe, faltaObligatorio, filtrosDe, GUARDADO, valoresIniciales } from './logica'
+import type { Bloque, Campo, Definicion, Fila, Lov, Parametro, ReglasWeb } from './tipos'
+
+/** 409 sin código ORA: regla de manual/ (la alerta del Forms); su mensaje va tal cual. */
+const deNegocio = (err: unknown) => err instanceof ApiError && err.status === 409 && !err.code
 
 function mostrarError(err: unknown) {
+  if (deNegocio(err)) return toast.error((err as ApiError).original)
   const { title, original } = describeError(err)
   toast.error(title, { description: original })
 }
@@ -28,10 +32,19 @@ const tipoInput = (c: Campo) =>
 
 type Abierto = { bloque: Bloque; fila: Fila | null }
 
+const etiqueta = (reglas: ReglasWeb, c: Campo) => reglas.etiquetas?.[c.item] ?? c.etiqueta
+
 export function PantallaGenerada({ definicion, reglas }: { definicion: Definicion; reglas: ReglasWeb }) {
   // Parámetros de la pantalla: se aplican al pulsar Enter o al salir del campo (como KEY-NEXT-ITEM).
   const [borrador, setBorrador] = useState<Record<string, string>>({})
   const [params, setParams] = useState<Record<string, string>>({})
+  /** Al aplicar, cada criterio con valor pasa por su regla de manual/ (p. ej. LPAD del KEY-NEXT-ITEM). */
+  function aplicar() {
+    const n = { ...borrador }
+    for (const [p, fn] of Object.entries(reglas.parametros ?? {})) if (fn && n[p]) n[p] = fn(n[p])
+    setBorrador(n)
+    setParams(n)
+  }
   const [seleccion, setSeleccion] = useState<Record<string, Fila | undefined>>({})
   const [abierto, setAbierto] = useState<Abierto | null>(null)
 
@@ -58,22 +71,12 @@ export function PantallaGenerada({ definicion, reglas }: { definicion: Definicio
         {definicion.parametros.length > 0 && (
           <div className='flex flex-wrap gap-4'>
             {definicion.parametros.map((p) => (
-              <div key={p.param} className='grid gap-2'>
-                <Label htmlFor={`p-${p.param}`}>{p.etiqueta}</Label>
-                <Input
-                  id={`p-${p.param}`}
-                  maxLength={p.longitud ?? undefined}
-                  value={borrador[p.param] ?? ''}
-                  onChange={(e) => setBorrador({ ...borrador, [p.param]: e.target.value })}
-                  onBlur={() => setParams(borrador)}
-                  onKeyDown={(e) => e.key === 'Enter' && setParams(borrador)}
-                />
-              </div>
+              <CampoParametro key={p.param} p={p} borrador={borrador} onCambiar={setBorrador} onAplicar={aplicar} />
             ))}
           </div>
         )}
         {definicion.bloques.map((b) => (
-          <SeccionBloque key={b.bloque} b={b} params={params} seleccion={seleccion} onAbrir={abrir} />
+          <SeccionBloque key={b.bloque} b={b} params={params} seleccion={seleccion} reglas={reglas} onAbrir={abrir} />
         ))}
       </Main>
       {abierto && (
@@ -81,6 +84,7 @@ export function PantallaGenerada({ definicion, reglas }: { definicion: Definicio
           key={`${abierto.bloque.bloque}-${String(abierto.fila?.rowid_ ?? 'nuevo')}`}
           abierto={abierto}
           seleccion={seleccion}
+          params={params}
           reglas={reglas}
           titulo={definicion.titulo}
           onCerrar={() => setAbierto(null)}
@@ -90,15 +94,77 @@ export function PantallaGenerada({ definicion, reglas }: { definicion: Definicio
   )
 }
 
+/** Columna de la LOV que devuelve su valor a `clave` (la que se escribe en el campo). */
+const columnaDe = (lov: Lov | undefined, clave: string) => lov && Object.entries(lov.retorno).find(([, k]) => k === clave)?.[0]
+
+/** Al elegir un valor de la LOV se copian las demás columnas de retorno (como Forms). */
+function conRetorno(valores: Record<string, string>, lov: Lov | undefined, filas: Fila[] | undefined, clave: string) {
+  const col = columnaDe(lov, clave)
+  const elegida = col ? filas?.find((x) => String(x[col]) === valores[clave]) : undefined
+  if (lov && elegida) for (const [c, k] of Object.entries(lov.retorno)) valores[k] = String(elegida[c] ?? '')
+  return valores
+}
+
+function OpcionesLov({ id, filas, col }: { id: string; filas: Fila[]; col: string }) {
+  return (
+    <datalist id={id}>
+      {filas.map((x, n) => (
+        <option key={n} value={String(x[col] ?? '')}>
+          {Object.entries(x).filter(([k]) => k !== col).map(([, v]) => String(v ?? '')).join(' · ')}
+        </option>
+      ))}
+    </datalist>
+  )
+}
+
+/** Criterio de la pantalla; con LOV, sus binds salen de los demás criterios tal como se están escribiendo. */
+function CampoParametro({
+  p,
+  borrador,
+  onCambiar,
+  onAplicar,
+}: {
+  p: Parametro
+  borrador: Record<string, string>
+  onCambiar: (b: Record<string, string>) => void
+  onAplicar: () => void
+}) {
+  const binds = p.lov ? bindsDe(p.lov.binds, borrador, {}) : null
+  const lov = useQuery({
+    queryKey: [p.lov?.ruta, binds],
+    queryFn: () => pedir<Fila[]>(`${p.lov!.ruta}?${new URLSearchParams(binds ?? {})}`),
+    enabled: p.lov !== null && binds !== null,
+  })
+  const id = `p-${p.param}`
+  const col = columnaDe(p.lov ?? undefined, p.param)
+  return (
+    <div className='grid gap-2'>
+      <Label htmlFor={id}>{p.etiqueta}</Label>
+      <Input
+        id={id}
+        maxLength={p.longitud ?? undefined}
+        list={lov.data && col ? `${id}-lov` : undefined}
+        value={borrador[p.param] ?? ''}
+        onChange={(e) => onCambiar(conRetorno({ ...borrador, [p.param]: e.target.value }, p.lov ?? undefined, lov.data, p.param))}
+        onBlur={onAplicar}
+        onKeyDown={(e) => e.key === 'Enter' && onAplicar()}
+      />
+      {lov.data && col && <OpcionesLov id={`${id}-lov`} filas={lov.data} col={col} />}
+    </div>
+  )
+}
+
 function SeccionBloque({
   b,
   params,
   seleccion,
+  reglas,
   onAbrir,
 }: {
   b: Bloque
   params: Record<string, string>
   seleccion: Record<string, Fila | undefined>
+  reglas: ReglasWeb
   onAbrir: (b: Bloque, fila: Fila | null) => void
 }) {
   const filtros = filtrosDe(b, params, seleccion)
@@ -107,9 +173,16 @@ function SeccionBloque({
     queryFn: () => pedir<Fila[]>(`${b.ruta}?${new URLSearchParams(filtros ?? {})}`),
     enabled: filtros !== null,
   })
+  // Alertas de un POST-QUERY resuelto en manual/ (la API pone `aviso_` en la fila): una por fila, como Forms.
+  useEffect(() => avisosDe(consulta.data).forEach((m) => toast.error(m)), [consulta.data])
+  // MESSAGE de manual/ cuando la consulta del bloque no trae filas.
+  useEffect(() => {
+    const m = reglas.sinFilas?.[b.bloque]
+    if (m && consulta.data?.length === 0) toast.info(m)
+  }, [consulta.data, reglas, b.bloque])
   const columnas: ColumnDef<Fila>[] = b.campos
     .filter((c) => c.visible)
-    .map((c) => ({ accessorKey: c.clave, header: c.etiqueta, cell: ({ row }) => celda(c, row.original[c.clave]) }))
+    .map((c) => ({ accessorKey: c.clave, header: etiqueta(reglas, c), cell: ({ row }) => celda(c, row.original[c.clave]) }))
   return (
     <section aria-label={b.bloque} className='flex flex-col gap-2'>
       {b.operaciones.insertar && (
@@ -122,7 +195,9 @@ function SeccionBloque({
         </div>
       )}
       {consulta.isError && (
-        <p role='alert' className='text-sm text-destructive'>{describeError(consulta.error).title}</p>
+        <p role='alert' className='text-sm text-destructive'>
+          {deNegocio(consulta.error) ? (consulta.error as ApiError).original : describeError(consulta.error).title}
+        </p>
       )}
       <ListadoRegistros
         datos={consulta.data ?? []}
@@ -144,12 +219,14 @@ function celda(c: Campo, v: unknown) {
 function ModalRegistro({
   abierto,
   seleccion,
+  params,
   reglas,
   titulo,
   onCerrar,
 }: {
   abierto: Abierto
   seleccion: Record<string, Fila | undefined>
+  params: Record<string, string>
   reglas: ReglasWeb
   titulo: string
   onCerrar: () => void
@@ -157,33 +234,39 @@ function ModalRegistro({
   const qc = useQueryClient()
   const { bloque: b, fila } = abierto
   const nuevo = fila === null
-  const [ed, setEd] = useState(() => aEdicion(b.campos, fila ?? valoresIniciales(b, seleccion)))
+  const [ed0] = useState(() => aEdicion(b.campos, fila ?? valoresIniciales(b, seleccion)))
+  const [ed, setEd] = useState(ed0)
   const [ocupado, setOcupado] = useState(false)
   const editable = nuevo ? b.operaciones.insertar : b.operaciones.actualizar
+  // Binds de cada LOV (registro abierto, parámetros, filas elegidas); sin fila del maestro, la LOV va vacía.
+  const pedidos = Object.entries(b.lovs).map(([n, l]) => ({ n, ruta: l.ruta, binds: bindsDe(l.binds, params, seleccion, ed) }))
   const lovs = useQuery({
-    queryKey: [b.ruta, 'lovs'],
+    queryKey: [b.ruta, 'lovs', pedidos],
     queryFn: async () =>
       Object.fromEntries(
-        await Promise.all(Object.entries(b.lovs).map(async ([n, l]) => [n, await pedir<Fila[]>(l.ruta)] as const))
+        await Promise.all(
+          pedidos.map(async (x) => [x.n, x.binds === null ? [] : await pedir<Fila[]>(`${x.ruta}?${new URLSearchParams(x.binds)}`)] as const)
+        )
       ),
-    enabled: Object.keys(b.lovs).length > 0,
+    enabled: pedidos.length > 0,
   })
 
   function cambiar(c: Campo, v: string) {
-    const nuevoEd = { ...ed, [c.clave]: v }
-    // LOV: al elegir un valor se copian las demás columnas de retorno (como Forms).
-    const lov = c.lov ? b.lovs[c.lov] : undefined
-    const col = lov && Object.entries(lov.retorno).find(([, clave]) => clave === c.clave)?.[0]
-    const elegida = col ? lovs.data?.[c.lov!]?.find((x) => String(x[col]) === v) : undefined
-    if (lov && elegida)
-      for (const [colRet, clave] of Object.entries(lov.retorno)) nuevoEd[clave] = String(elegida[colRet] ?? '')
-    setEd(nuevoEd)
+    setEd(conRetorno({ ...ed, [c.clave]: v }, c.lov ? b.lovs[c.lov] : undefined, c.lov ? lovs.data?.[c.lov] : undefined, c.clave))
   }
 
-  async function terminar() {
+  /** mensaje: undefined = el del bloque en manual/ o FRM-40400; null = ninguno. */
+  async function terminar(mensaje?: string | null) {
     await qc.invalidateQueries({ queryKey: [b.ruta] })
-    toast.success(GUARDADO)
+    const m = mensaje !== undefined ? mensaje
+      : reglas.mensajeGuardado && b.bloque in reglas.mensajeGuardado ? reglas.mensajeGuardado[b.bloque] : GUARDADO
+    if (m) toast.success(m)
     onCerrar()
+  }
+
+  async function enviar(registro: Fila) {
+    if (nuevo) await pedir(b.ruta, json('POST', registro))
+    else await pedir(`${b.ruta}/${encodeURIComponent(String(fila.rowid_))}`, json('PUT', registro))
   }
 
   async function guardar() {
@@ -192,13 +275,41 @@ function ModalRegistro({
     if (falta) return toast.error(falta)
     setOcupado(true)
     try {
-      if (nuevo) await pedir(b.ruta, json('POST', registro))
-      else await pedir(`${b.ruta}/${encodeURIComponent(String(fila.rowid_))}`, json('PUT', registro))
+      await enviar(registro)
       await terminar()
     } catch (e) {
       mostrarError(e)
     } finally {
       setOcupado(false)
+    }
+  }
+
+  // Origen: WHEN-BUTTON-PRESSED del botón (manual/).
+  async function pulsar(item: string) {
+    setOcupado(true)
+    try {
+      const r = await reglas.botones![item]!(aRegistro(b.campos, ed))
+      if (r) await enviar(r.guardar)
+      await terminar(r ? r.mensaje : null)
+    } catch (e) {
+      mostrarError(e)
+    } finally {
+      setOcupado(false)
+    }
+  }
+
+  // Origen: WHEN-VALIDATE-ITEM (manual/), al salir del campo si cambió (como Forms).
+  async function validarItem(c: Campo) {
+    const fn = reglas.validarItem?.[c.item]
+    if (!fn || ed[c.clave] === ed0[c.clave]) return
+    try {
+      const r = await fn(ed)
+      if (r) {
+        if (r.mensaje) toast.error(r.mensaje)
+        if (r.valores) setEd((x) => ({ ...x, ...r.valores }))
+      }
+    } catch (e) {
+      mostrarError(e)
     }
   }
 
@@ -230,11 +341,11 @@ function ModalRegistro({
               const colLov = c.lov && Object.entries(b.lovs[c.lov]?.retorno ?? {}).find(([, k]) => k === c.clave)?.[0]
               return (
                 <div key={c.clave} className='grid gap-2'>
-                  <Label htmlFor={id}>{c.etiqueta}</Label>
+                  <Label htmlFor={id}>{etiqueta(reglas, c)}</Label>
                   {c.lista.length ? (
                     <select id={id} disabled={deshabilitado} value={ed[c.clave]}
                       className='h-9 rounded-md border bg-transparent px-3 text-sm'
-                      onChange={(e) => cambiar(c, e.target.value)}>
+                      onChange={(e) => cambiar(c, e.target.value)} onBlur={() => validarItem(c)}>
                       <option value='' />
                       {c.lista.map((x) => (
                         <option key={`${x.valor}`} value={x.valor ?? ''}>{x.etiqueta}</option>
@@ -243,22 +354,19 @@ function ModalRegistro({
                   ) : (
                     <Input id={id} type={tipoInput(c)} disabled={deshabilitado} maxLength={c.longitud ?? undefined}
                       list={lov ? `${id}-lov` : undefined} value={ed[c.clave]}
-                      onChange={(e) => cambiar(c, e.target.value)} />
+                      onChange={(e) => cambiar(c, e.target.value)} onBlur={() => validarItem(c)} />
                   )}
-                  {lov && colLov && (
-                    <datalist id={`${id}-lov`}>
-                      {lov.map((x, n) => (
-                        <option key={n} value={String(x[colLov] ?? '')}>
-                          {Object.entries(x).filter(([k]) => k !== colLov).map(([, v]) => String(v ?? '')).join(' · ')}
-                        </option>
-                      ))}
-                    </datalist>
-                  )}
+                  {lov && colLov && <OpcionesLov id={`${id}-lov`} filas={lov} col={colLov} />}
                 </div>
               )
             })}
         </div>
         <DialogFooter>
+          {!nuevo && b.botones.filter((x) => reglas.botones?.[x.item]).map((x) => (
+            <Button key={x.item} variant='outline' disabled={ocupado} onClick={() => pulsar(x.item)}>
+              {x.etiqueta}
+            </Button>
+          ))}
           {!nuevo && b.operaciones.borrar && (
             <Button variant='destructive' size='icon' aria-label='DELETE_RECORD' title='DELETE_RECORD'
               disabled={ocupado} onClick={borrar}>

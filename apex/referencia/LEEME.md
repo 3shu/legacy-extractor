@@ -55,6 +55,12 @@ Entrada con `APP_DATA`; reporte de órdenes abiertas; la modal de la orden 3 se 
   2026-12-05: app 990 `LX Plantilla` importada en `LX_MIGRA`, su login responde en
   `/ords/r/lx_migra/lx-plantilla/login`). El `id` sale de `deployments/default.json`; sin `checksumSalt`, APEX
   genera uno al importar.
+- **Clave ROWID en una región `form`** (verificado 2026-12-10 con `apex validate` + `apex import`, generador
+  `generar --destino apex`): ítem oculto con `source { formRegion: @<región> column: ROWID dataType: rowid
+  primaryKey: true }`. El listado lo enlaza con `ROWIDTOCHAR(ROWID) AS LX_ROWID`.
+- `apex validate -input aplicacion` funciona **sin conexión** (`sql -S /nolog`): sirve en pruebas automáticas.
+- En un Interactive Report, toda columna necesita `heading` (también las `hidden`); `maxLength` solo existe en
+  ítems de texto (en un `selectList` da `INVALID_PROPERTY`).
 - Una página suelta **no se importa**: `apex import -input <página>.apx` no resuelve las referencias de la app
   (`REFERENCE_NOT_FOUND: @/drawer`) e intenta crear otra aplicación. Siempre se importa la carpeta de la aplicación.
 - La autorización por rol necesita `GRANT SELECT ON SYS.DBA_ROLE_PRIVS TO <esquema de análisis>` (hecho en la BD

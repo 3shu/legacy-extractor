@@ -16,6 +16,9 @@
             <ListItemElement Index="2" Name="Anulada" Value="N"/>
          </Item>
          <Item Name="DESCRAMO" Prompt="Ramo" DatabaseItem="false" CanvasName="CV_PRINCIPAL" ItemType="Text Item" DataType="Char" MaximumLength="40"/>
+         <Item Name="ANULAR" Label="Anular" CanvasName="CV_PRINCIPAL" ItemType="Push Button">
+            <Trigger Name="WHEN-BUTTON-PRESSED" TriggerText=":B02.ESTADO := 'N';&amp;#10;commit;"/>
+         </Item>
          <Trigger Name="POST-QUERY" TriggerText="BEGIN&amp;#10;  SELECT descrip INTO :B02.DESCRAMO FROM ramos WHERE codramo = :B02.NUMPOL;&amp;#10;EXCEPTION&amp;#10;  WHEN NO_DATA_FOUND THEN&amp;#10;    :B02.DESCRAMO := NULL;&amp;#10;END;"/>
          <Trigger Name="WHEN-VALIDATE-RECORD" TriggerText="IF :B02.ESTADO = 'N' AND :B02.NUMPOL IS NULL THEN&amp;#10;  pkg_polizas.valida(:B02.CODCLI);&amp;#10;END IF;"/>
       </Block>

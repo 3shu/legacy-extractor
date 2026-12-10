@@ -1,0 +1,50 @@
+{% import '_macros.j2' as m %}
+page {{ pagina }} (
+    name: {{ titulo }} - {{ bloque }}
+    alias: {{ alias }}
+    title: {{ titulo }}
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    comments {
+        comments: NO EDITAR: generada por legacy-extractor (generar --destino apex), se reescribe en cada ejecución; lo manual va en {{ pkg }} o en páginas {{ base + 50 }}..{{ base + 99 }}. Origen: formulario {{ form }}, bloque {{ bloque }} → listado paginado + modal (página {{ modal }})
+    }
+
+{% call m.ir(region, bloque, sql, campos, modal, pagina ~ '10', 'Origen: BLOQUE:' ~ bloque ~ ' (tabla ' ~ p.tabla ~ ')') %}
+        layout {
+            sequence: 10
+            slot: body
+        }
+{% endcall %}
+{% if ops.insertar %}
+
+    button nuevo (
+        buttonName: CREATE_RECORD
+        label: CREATE_RECORD
+        layout {
+            sequence: 10
+            region: @{{ region }}
+            slot: rightOfInteractiveReportSearchBar
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: {{ modal }}
+                clearCache: {{ modal }}
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+        comments {
+            comments: Alta: abre el formulario vacío (CREATE_RECORD de Forms)
+        }
+    )
+{% endif %}
+
+{{ m.refrescar('refrescar-al-cerrar', region, 10) }}
+)

@@ -33,22 +33,33 @@ Se usan: `informes/<MÓDULO>/datos_informe.json` (alcance, orden), `migracion/ma
 
 1. **Contexto:** modelo del formulario y, si hace falta, su XML; columnas y constraints reales de la BD
    (SQLcl o `DBA_TAB_COLUMNS`). No inventar tablas, columnas ni reglas.
-2. **Plan y trazabilidad primero:** copiar `apex/plantillas/TRAZABILIDAD.md` a `clientes/<c>/apex/<MÓDULO>/`,
-   una fila por id de `legacy-extractor cobertura`, con destino según `equivalencias.md` o `no migrado: <razón>`.
-3. **PL/SQL:** la lógica de triggers y unidades va a `<MOD>_<FORM>_PKG` en `clientes/<c>/apex/<MÓDULO>/sql/`;
-   los paquetes que ya existen en la BD se invocan, no se copian. Cada regla con `-- Origen: <trigger o unidad>`.
-   Compilar con SQLcl hasta 0 errores (`show errors`).
-4. **APEXlang:** todo se escribe en archivos y entra con `apex import`; **nunca se usa el App Builder** ni sus
-   asistentes para crear o cambiar nada. La primera vez, la aplicación nace de `apex/plantillas/aplicacion/`
-   (copiar a `clientes/<c>/apex/aplicacion/`, reemplazar `LX-PLANTILLA` / `LX Plantilla` / `lx-plantilla` por
-   alias y nombre del cliente y el `id` en `deployments/default.json`). Agregar páginas y componentes copiando el patrón de
-   `apex/referencia/apexlang/`; `apex validate -input aplicacion` → corregir → `apex import -input aplicacion`.
-   Máximo **3 ciclos** fallidos por página: después, salida de escape (la página sale de `aplicacion/`; su `.apx` y
-   los errores de `apex validate` van a `PENDIENTES.md`; la fila queda `pendiente`).
-   Tras importar, `apex export -applicationid <id> -exptype APEXLANG` para dejar la fuente en forma canónica.
+2. **Aplicación (primera vez por cliente):** nace de `apex/plantillas/aplicacion/` (copiar a
+   `clientes/<c>/apex/aplicacion/`, reemplazar `LX-PLANTILLA` / `LX Plantilla` / `lx-plantilla` por alias y nombre
+   del cliente y el `id` en `deployments/default.json`). **Nunca se usa el App Builder** ni sus asistentes.
+3. **Generar:** lo mecánico lo escribe el generador.
+
+   ```bash
+   .venv/bin/legacy-extractor clasificar clientes/<c>/salida --cliente clientes/<c>/config
+   .venv/bin/legacy-extractor planificar clientes/<c>/salida --cliente clientes/<c>/config
+   .venv/bin/legacy-extractor generar clientes/<c>/salida <MÓDULO> --destino apex --destino-dir clientes/<c>/apex
+   ```
+
+   Resultado: por bloque, listado (Interactive Report) y modal (región form, clave ROWID) en el rango del módulo
+   (`convenciones.md`), el menú, las LOV sin binds, `clientes/<c>/apex/<MÓDULO>/generado/` (`TRAZABILIDAD_<FORM>.md`
+   prellenada, `TAREAS_IA.json`) y, una sola vez, el paquete manual `<MÓDULO>/sql/<mod>_<form>_manual_pkg.sql` con
+   los ganchos `al_cargar`, `validar`, `antes_de_guardar` y `despues_de_guardar`. Lo generado no se edita: se
+   reescribe en cada ejecución.
+4. **Resolver las tareas:** cada entrada de `TAREAS_IA.json` va al paquete manual (`-- Origen: <id>`; ítems con
+   `v()` y `apex_util.set_session_state`) o, si necesita interfaz propia, a una página manual `<base>+50..99`
+   copiando el patrón de `apex/referencia/apexlang/`. Los paquetes que ya existen en la BD se invocan, no se copian.
+   Por cada id resuelto, una fila en `clientes/<c>/apex/<MÓDULO>/TRAZABILIDAD_<FORM>.md` (a mano). Volver a generar
+   hasta 0 tareas y levantar con `scripts/apex.sh subir <c>` (compila `*/sql/*.sql`, `apex validate`, `apex import`).
+   Máximo **3 ciclos** fallidos por página manual: después, salida de escape (la página sale de `aplicacion/`; su
+   `.apx` y los errores van a `PENDIENTES.md`; la fila queda `pendiente`). `apex export` no se ejecuta sobre
+   `aplicacion/`: lo generado es la fuente.
 5. **Probar:** abrir la página en el navegador y recorrer `PRUEBAS.md` (copiada de `apex/plantillas/PRUEBAS.md`)
    contra el mismo formulario en Forms (VM o cliente), comparando pantalla y estado de la BD.
-6. **Cerrar:** `legacy-extractor cobertura … TRAZABILIDAD.md` en `Faltan (0)` / `Sobran (0)`; `PENDIENTES.md` al día.
+6. **Cerrar:** `legacy-extractor cobertura … <MÓDULO>/generado/TRAZABILIDAD_<FORM>.md` en `Faltan (0)` / `Sobran (0)`; `PENDIENTES.md` al día.
    Nada se da por migrado sin el paso 5.
 
 ## 4. Validar en la BD del cliente

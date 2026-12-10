@@ -25,24 +25,13 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from ...model import ADAPTADOR_DOCUMENTO, Formulario
-from ...plsql.lexer import significativos
-from ..plan import _clave, _familia
+from ..comun import (ErrorGenerar, cargar_planes, conteo, efectivo as _efectivo, filas_manual as _filas_manual,
+                     ident as _ident, md as _md, seg as _seg, tareas, trazabilidad)
+from ..plan import _clave, visible
 
 PLANTILLAS = Path(__file__).resolve().parent.parent / "plantillas" / "react"
 COMUNES_WEB = ("tipos.ts", "logica.ts", "logica.test.ts", "pantalla-generada.tsx")
 FORMATO = "1"
-
-
-class ErrorGenerar(Exception):
-    pass
-
-
-def _seg(nombre: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", nombre.lower()).strip("-")
-
-
-def _ident(nombre: str) -> str:
-    return re.sub(r"\W", "_", nombre)
 
 
 def _clase(nombre: str) -> str:
@@ -55,16 +44,6 @@ def _es_fecha(c: dict) -> bool:
 
 def _es_numero(c: dict) -> bool:
     return (c["tipo_dato"] or "").lower() == "number"
-
-
-def _efectivo(c: dict) -> dict:
-    """Tipo de la columna de la BD si hay instantánea; si no, el del .fmb (SUPUESTO). Longitud: la menor de las dos
-    (Forms no deja escribir más que el ítem y la BD no guarda más que la columna)."""
-    if not c.get("bd"):
-        return c
-    fam = {"numero": "Number", "fecha": "Date", "texto": "Char"}.get(_familia(c["bd"]["tipo_dato"]) or "", c["tipo_dato"])
-    largos = [x for x in (c["bd"]["longitud"], c["longitud"]) if x]
-    return {**c, "tipo_dato": fam, "longitud": min(largos) if fam == "Char" and largos else None}
 
 
 def _decoradores(c: dict) -> tuple[str, str]:
@@ -122,23 +101,34 @@ def _bloque_api(p: dict, f: dict) -> dict:
     }
 
 
-def _definicion_web(plan: dict, f: dict, bloques_api: list[dict]) -> dict:
+def _botones(modelo: Formulario, bloque: str) -> list[dict]:
+    """Botones visibles del bloque con su etiqueta tal cual; su acción la pone manual/ (WHEN-BUTTON-PRESSED)."""
+    b = next((x for x in modelo.bloques if x.nombre.upper() == bloque), None)
+    return [{"item": f"{bloque}.{i.nombre.upper()}", "etiqueta": i.etiqueta or i.nombre}
+            for i in (b.items if b else []) if i.tipo == "boton" and visible(i)]
+
+
+def _definicion_web(plan: dict, f: dict, bloques_api: list[dict], modelo: Formulario) -> dict:
     claves = {c["item"]: (p["bloque"], c["clave"]) for p in plan["pantallas"] for c in p["campos"]}
     claves.update({x["item"]: (x["item"].split(".")[0], x["clave"]) for x in plan["parametros_pantalla"]})
+    filtro = lambda x: {"param": x["param"], "fuente": x["fuente"], "bloque": x["item"].split(".")[0],
+                        "clave": claves.get(x["item"], ("", _clave(x["item"].split(".")[-1])))[1]}
+    lov_web = lambda lv, retorno: {"ruta": f"{f['ruta_api']}/lov/{_seg(lv['lov'])}", "retorno": retorno,
+                                   "binds": [filtro(x) for x in lv["binds"]]}
+    param_de = {x["item"]: x["param"] for x in plan["parametros_pantalla"]}
+    lovs_par = {lv["lov"]: lv for lv in plan["lovs_parametros"]}
     bloques = []
     for p, b in zip(plan["pantallas"], bloques_api):
         lovs = {}
         for lv in p["lovs"]:
             retorno = {col: claves[item][1] for col, item in lv["retorno"].items()
                        if item in claves and claves[item][0] == p["bloque"]}
-            lovs[lv["lov"]] = {"ruta": f"{f['ruta_api']}/lov/{_seg(lv['lov'])}", "retorno": retorno}
+            lovs[lv["lov"]] = lov_web(lv, retorno)
         bloques.append({
             "bloque": p["bloque"],
             "ruta": f"{f['ruta_api']}/{b['seg']}",
             "operaciones": b["ops"],
-            "filtros": [{"param": x["param"], "fuente": x["fuente"], "bloque": x["item"].split(".")[0],
-                         "clave": claves.get(x["item"], ("", _clave(x["item"].split(".")[-1])))[1]}
-                        for x in p["filtros"]],
+            "filtros": [filtro(x) for x in p["filtros"]],
             "campos": [{
                 "clave": c["clave"], "item": c["item"], "etiqueta": c["etiqueta"], "tipoDato": c["tipo_dato"],
                 "longitud": c["longitud"], "obligatorio": c["obligatorio"], "visible": c["visible"],
@@ -148,118 +138,24 @@ def _definicion_web(plan: dict, f: dict, bloques_api: list[dict]) -> dict:
                             if c["copia_valor_de"] and c["copia_valor_de"].upper() in claves else None),
             } for c in map(_efectivo, p["campos"])],
             "lovs": lovs,
+            "botones": _botones(modelo, p["bloque"]),
         })
     return {
         "formulario": plan["formulario"], "titulo": plan["titulo"],
-        "parametros": [{"param": x["param"], "etiqueta": x["etiqueta"], "tipoDato": x["tipo_dato"], "longitud": x["longitud"]}
+        "parametros": [{"param": x["param"], "etiqueta": x["etiqueta"], "tipoDato": x["tipo_dato"], "longitud": x["longitud"],
+                        "lov": lov_web(lovs_par[x["lov"]], {col: param_de[it] for col, it in lovs_par[x["lov"]]["retorno"].items()
+                                                            if it in param_de}) if x.get("lov") else None}
                        for x in plan["parametros_pantalla"]],
         "bloques": bloques,
     }
 
 
-def _tablas(codigo: str) -> list[str]:
-    toks = [t for t in significativos(codigo)]
-    tablas, k = [], 0
-    while k < len(toks):
-        u = toks[k].texto.upper()
-        if u in ("FROM", "JOIN", "UPDATE") or (u == "INTO" and k and toks[k - 1].texto.upper() == "INSERT"):
-            k += 1
-            while k < len(toks) and toks[k].tipo in ("ident", "qident"):
-                nombre = toks[k].texto
-                while k + 2 < len(toks) and toks[k + 1].texto == "." and toks[k + 2].tipo in ("ident", "qident"):
-                    nombre += "." + toks[k + 2].texto
-                    k += 2
-                tablas.append(nombre.upper())
-                k += 1
-                if k < len(toks) and toks[k].tipo == "ident" and toks[k].texto.upper() not in ("WHERE", "SET", "ORDER", "GROUP", "VALUES"):
-                    k += 1  # alias
-                if k < len(toks) and toks[k].texto == ",":
-                    k += 1
-                    continue
-                break
-        else:
-            k += 1
-    return sorted(set(tablas) - {"DUAL"})
-
-
-def _elemento_modelo(f: Formulario, id_: str):
-    from ..plan import _triggers
-
-    tipo, _, resto = id_.partition(":")
-    if tipo == "UNIDAD":
-        return next((u for u in f.unidades_programa if u.nombre.upper() == resto), None)
-    if tipo == "TRIGGER":
-        listas = [f.triggers] + [b.triggers for b in f.bloques] + [i.triggers for b in f.bloques for i in b.items]
-        for ts in listas:
-            for i, t in zip(_triggers(ts), ts):
-                if i.upper() == id_:
-                    return t
-    return None
-
-
-def _tareas(plan: dict, f: Formulario, mod: str, dir_: str, por_padre: dict) -> list[dict]:
-    """Un paquete por pendiente; el código heredado del mismo objeto padre va una sola vez en el módulo."""
-    tareas = []
-    for id_ in plan["pendientes_ia"]:
-        e = plan["elementos"][id_]
-        el = _elemento_modelo(f, id_)
-        tarea = {"id": id_, "formulario": plan["formulario"], "razon": e["razon"]}
-        if el is not None and el.codigo is not None:
-            h = getattr(el, "hereda_de", None)
-            heredado = f"{h.modulo}.{h.objeto}" if h is not None and h.origen_codigo is not None else None
-            if heredado and heredado in por_padre:
-                por_padre[heredado]["tambien_en"].append(f"{plan['formulario']}#{id_}")
-                continue
-            tarea.update({
-                "nombre": el.nombre,
-                "ambito": getattr(el, "ambito", None),
-                "heredado_de": heredado,
-                "lineas": el.codigo.lineas,
-                "codigo": el.codigo.texto,
-                "items": sorted({hz.simbolo.upper().lstrip(":") for hz in el.codigo.hallazgos if hz.categoria == "referencia_item"}),
-                "tablas": _tablas(el.codigo.texto),
-                "rutinas": sorted({hz.simbolo.upper() for hz in el.codigo.hallazgos if hz.categoria == "llamada"}),
-                "builtins": sorted({hz.simbolo.upper() for hz in el.codigo.hallazgos
-                                    if hz.categoria not in ("referencia_item", "llamada", "variable_global", "variable_system")}),
-                "tambien_en": [],
-            })
-            if heredado:
-                por_padre[heredado] = tarea
-        tarea["destino"] = {"api": f"api/src/{mod}/manual/{dir_}/reglas.ts",
-                            "web": f"web/src/features/{mod}/manual/{dir_}/reglas.ts"}
-        tareas.append(tarea)
-    return tareas
-
-
-def _md(s: str) -> str:
-    return " ".join(str(s).split()).replace("|", "¦")
-
-
-def _trazabilidad(plan: dict, f: dict, mod_nombre: str) -> str:
+def _trazabilidad(plan: dict, f: dict, mod_nombre: str, resueltas: dict) -> str:
     api = f"api/src/{f['mod']}/generado/{f['dir']}/{f['dir']}.service.ts"
     web = f"web/src/features/{f['mod']}/generado/{f['dir']}/definicion.ts"
-    man = f"api/src/{f['mod']}/manual/{f['dir']}/reglas.ts"
-    filas = [
-        f"# Trazabilidad Forms → React + NestJS — módulo {mod_nombre}, formulario {plan['formulario']}",
-        "",
-        "Prellenada por `legacy-extractor generar --destino react` (se reescribe en cada ejecución; las decisiones a mano",
-        "van en el TRAZABILIDAD.md del módulo). Rutas relativas a `aplicacion/`. Estado: `generado (<patrón>)`,",
-        "`pendiente-ia` (tarea en `TAREAS_IA.json`) o `pendiente-humano`. Sombra: pendiente hasta tener la BD del cliente.",
-        "",
-        "| Id | Elemento | Destino | Sombra | Estado |",
-        "|---|---|---|---|---|",
-    ]
-    for id_, e in plan["elementos"].items():
-        tipo = id_.split(":")[0]
-        if e["via"] == "generado":
-            destino = f"{e['destino']} (`{api if tipo in ('BLOQUE', 'TRIGGER', 'UNIDAD', 'RELACION', 'LOV', 'GRUPO_REGISTROS') else web}`)"
-            estado = f"generado ({e.get('patron') or 'estructura'})"
-        elif e["via"] == "pendiente_ia":
-            destino, estado = f"`{man}` (TAREAS_IA.json): {e['razon']}", "pendiente-ia"
-        else:
-            destino, estado = e["razon"], "pendiente-humano"
-        filas.append(f"| `{id_}` | {tipo.lower()} | {_md(destino)} | pendiente (sin BD del cliente) | {_md(estado)} |")
-    return "\n".join(filas) + "\n"
+    return trazabilidad(plan, mod_nombre, "react", "React + NestJS", resueltas,
+                        lambda id_: api if id_.split(":")[0] in ("BLOQUE", "TRIGGER", "UNIDAD", "RELACION", "LOV", "GRUPO_REGISTROS") else web,
+                        f"api/src/{f['mod']}/manual/{f['dir']}/reglas.ts", "Rutas relativas a `aplicacion/`.")
 
 
 def _enganchar(app: Path) -> list[str]:
@@ -317,17 +213,7 @@ def generar(salida: Path, objetivo: str, destino: Path) -> dict:
     app = destino / "aplicacion"
     if not (app / "api/src/main.ts").is_file() or not (app / "web/src/main.tsx").is_file():
         raise ErrorGenerar(f"No existe la app en {app}: créela desde react/plantillas/aplicacion/ (skill migrar-react, paso 3)")
-    planes = []
-    for ruta in sorted((salida / "plan").glob("*.json")):
-        p = json.loads(ruta.read_text(encoding="utf-8"))
-        if objetivo.upper() in (p["modulo"].upper(), p["formulario"].upper()):
-            planes.append(p)
-    if not planes:
-        raise ErrorGenerar(f"Ningún plan de {salida / 'plan'} es del módulo o formulario {objetivo} (¿ejecutó `planificar`?)")
-    modulos = {p["modulo"] for p in planes}
-    if len(modulos) > 1:
-        raise ErrorGenerar(f"{objetivo}: planes de varios módulos ({', '.join(sorted(modulos))})")
-    modulo = modulos.pop()
+    modulo, planes = cargar_planes(salida, objetivo)
     mod = _seg(modulo)
     env = Environment(loader=FileSystemLoader(PLANTILLAS), undefined=StrictUndefined, keep_trailing_newline=True,
                       autoescape=False)
@@ -349,18 +235,21 @@ def generar(salida: Path, objetivo: str, destino: Path) -> dict:
         (app / "web/src/generado").mkdir(parents=True, exist_ok=True)
         shutil.copyfile(PLANTILLAS / n, app / "web/src/generado" / n)
 
-    formularios, tareas, creados_manual, por_padre = list(otros), [], [], {}
+    formularios, tareas_ia, creados_manual, por_padre = list(otros), [], [], {}
     for plan in planes:
         dir_ = _seg(plan["formulario"])
         f = {"nombre": plan["formulario"], "titulo": plan["titulo"], "modulo": modulo, "mod": mod, "dir": dir_,
              "clase": _clase(plan["formulario"]), "ruta_api": f"/api/{mod}/{dir_}"}
         bloques = [_bloque_api(p, f) for p in plan["pantallas"]]
         lovs = {}
-        for p in plan["pantallas"]:
-            for lv in p["lovs"]:
-                lovs.setdefault(lv["lov"], {**lv, "ident": _ident(lv["lov"]), "seg": _seg(lv["lov"])})
+        for lv in [lv for p in plan["pantallas"] for lv in p["lovs"]] + plan["lovs_parametros"]:
+            lovs.setdefault(lv["lov"], {**lv, "ident": _ident(lv["lov"]), "seg": _seg(lv["lov"]),
+                                        "binds_ts": "{ " + ", ".join(f"{x['param']}: valor(q.{x['param']})" for x in lv["binds"]) + " }"
+                                        if lv["binds"] else "{}"})
         ctx = {"f": f, "bloques": bloques, "lovs": list(lovs.values())}
-        definicion = _definicion_web(plan, f, bloques)
+        f_modelo = ADAPTADOR_DOCUMENTO.validate_json(
+            (salida / "modelo/formulario" / f"{plan['formulario']}.json").read_text(encoding="utf-8")).artefacto
+        definicion = _definicion_web(plan, f, bloques, f_modelo)
         archivos = {
             f"api/src/{mod}/generado/{dir_}/{dir_}.service.ts": env.get_template("servicio.ts.j2").render(ctx),
             f"api/src/{mod}/generado/{dir_}/{dir_}.controller.ts": env.get_template("controlador.ts.j2").render(ctx),
@@ -396,26 +285,23 @@ def generar(salida: Path, objetivo: str, destino: Path) -> dict:
                 (app / rel).parent.mkdir(parents=True, exist_ok=True)
                 (app / rel).write_text(texto, encoding="utf-8")
                 creados_manual.append(rel)
-        f_modelo = ADAPTADOR_DOCUMENTO.validate_json(
-            (salida / "modelo/formulario" / f"{plan['formulario']}.json").read_text(encoding="utf-8")).artefacto
-        tareas += _tareas(plan, f_modelo, mod, dir_, por_padre)
-        (carpeta_mod / f"TRAZABILIDAD_{plan['formulario']}.md").write_text(_trazabilidad(plan, f, modulo), encoding="utf-8")
-        cuenta = Counter(e["via"] for e in plan["elementos"].values())
-        total = sum(cuenta.values())
+        resueltas = _filas_manual(destino / modulo / f"TRAZABILIDAD_{plan['formulario']}.md")
+        tareas_ia += tareas(plan, f_modelo, por_padre, resueltas,
+                           {"api": f"api/src/{mod}/manual/{dir_}/reglas.ts", "web": f"web/src/features/{mod}/manual/{dir_}/reglas.ts"})
+        (carpeta_mod / f"TRAZABILIDAD_{plan['formulario']}.md").write_text(
+            _trazabilidad(plan, f, modulo, resueltas), encoding="utf-8")
         formularios.append({
             **{k: f[k] for k in ("nombre", "titulo", "mod", "dir", "clase")}, "formulario": plan["formulario"],
-            "ruta_web": f"/{mod}/{dir_}", "ruta_api": f["ruta_api"], "archivos": sorted(archivos),
-            "elementos": {"total": total, **{k: cuenta.get(k, 0) for k in ("generado", "pendiente_ia", "pendiente_humano")}},
-            "pct_generado": round(100 * cuenta.get("generado", 0) / total, 1) if total else 0.0,
+            "ruta_web": f"/{mod}/{dir_}", "ruta_api": f["ruta_api"], "archivos": sorted(archivos), **conteo(plan, resueltas),
             "patrones": dict(sorted(Counter(e["patron"] for e in plan["elementos"].values() if e.get("patron")).items())),
         })
     formularios.sort(key=lambda x: x["formulario"])
     tareas_previas = [t for t in json.loads((carpeta_mod / "TAREAS_IA.json").read_text(encoding="utf-8"))["tareas"]
                       if t["formulario"] in {x["formulario"] for x in otros}] if otros and (carpeta_mod / "TAREAS_IA.json").is_file() else []
     (carpeta_mod / "TAREAS_IA.json").write_text(json.dumps(
-        {"formato_tareas": FORMATO, "modulo": modulo, "destino": "react", "tareas": tareas_previas + tareas},
+        {"formato_tareas": FORMATO, "modulo": modulo, "destino": "react", "tareas": tareas_previas + tareas_ia},
         indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     manifiesto = {"formato_manifiesto_generado": FORMATO, "modulo": modulo, "destino": "react", "formularios": formularios}
     (carpeta_mod / "manifiesto_generado.json").write_text(json.dumps(manifiesto, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     _indices(app, destino)
-    return {**manifiesto, "avisos": _enganchar(app), "manual_creados": creados_manual, "tareas": len(tareas_previas) + len(tareas)}
+    return {**manifiesto, "avisos": _enganchar(app), "manual_creados": creados_manual, "tareas": len(tareas_previas) + len(tareas_ia)}

@@ -359,6 +359,47 @@ del usuario (2026-11-25).
   `manual/`; el código heredado del mismo objeto padre va una vez (`tambien_en`).
 - Sin paquetes PL/SQL (12e). La plantilla se copia a `clientes/<c>/react/aplicacion/` (sin `node_modules`;
   `npm ci --offline` usa la caché local de npm).
+- Ganchos de `manual/` (12d, 2026-12-09). API (`Reglas`): por bloque `despuesDeConsultar`/`antesDeGuardar`, y
+  `acciones` con nombre servidas en `POST api/<mod>/<form>/accion/:nombre` (misma transacción; 404 si no existe).
+  Web (`ReglasWeb`): `validar` (bloque), `validarItem` (BLOQUE.ITEM, al salir si cambió, como WHEN-VALIDATE-ITEM),
+  `botones` (BLOQUE.ITEM; la definición trae los botones visibles con su etiqueta del `.fmb`; devuelven el
+  registro a guardar y el mensaje), `etiquetas` (cabeceras pintadas fuera del ítem) y `mensajeGuardado` (bloque;
+  null = sin mensaje). Un 409 sin código ORA (ConflictException de `manual/`) se muestra tal cual, como la alerta.
+  Una alerta de un POST-QUERY: `despuesDeConsultar` pone `aviso_` (texto o lista) en la fila y la pantalla lo muestra.
+  `parametros` (clave = `param` del criterio): valor con el que se consulta al aplicar el criterio (p. ej. LPAD del
+  KEY-NEXT-ITEM); `sinFilas` (bloque): MESSAGE cuando la consulta no trae filas. `validarItem` sin `mensaje` solo
+  pone valores (cálculos de WHEN-VALIDATE-ITEM).
+- LOV con binds (12d): `planificar` reescribe sus binds como los filtros (`pantalla`, `bloque` = fila elegida,
+  `registro` = campo del registro abierto, sin colapsar espacios); `lov` en los criterios de pantalla y
+  `lovs_parametros`. La API recibe los binds por query string. La Regional: LOV pendientes 1.157 → 611 (423 en
+  ítems de bloques de control que no son criterios, 128 sin ítem que las use, 42 con :GLOBAL/:PARAMETER/:SYSTEM,
+  14 grupos que no son consulta, 4 otros).
+- Fila a mano con estado `pendiente-humano: <razón>`: sale de `TAREAS_IA.json` y cuenta como pendiente-humano.
+- **Destino APEX (2026-12-10, spec `2026-12-10-generar-apex-y-skills-design.md`).** `generar --destino apex
+  --destino-dir clientes/<c>/apex` (`generacion/emisores/apex.py` + `plantillas/apex/`); lo común a los dos emisores
+  en `generacion/comun.py` (golden de React en `tests/golden/generar_react/`). Por pantalla: listado (Interactive
+  Report, `ROWIDTOCHAR(ROWID) AS LX_ROWID`) en `<base>+2k` y modal (región form, clave ROWID verificada en
+  `apex import`) en `<base>+2k+1`; base propuesta = 1000 + 100 × posición alfabética del módulo en `plan/` (o la primera libre),
+  y los números asignados no cambian nunca (`<destino>/paginas_apex.json`); 25 pantallas por módulo como máximo
+  (ErrorGenerar); LOV con nombre `<mod>-<form>-<lov>`; las tareas salen de todos los formularios del módulo; `<base>+50..99` manuales. Un detalle (filtros de un bloque generado) no tiene
+  listado: va como Interactive Report en la modal del maestro, con alta que lleva la clave del maestro. LOV solo
+  sin binds y con un único retorno a un campo con columna. Lo no cubierto (lookups, LOV con binds, criterios y
+  parámetros de pantalla, pantallas filtradas por otra cosa) pasa a pendiente_ia con `sin generador en destino
+  apex`. Paquete manual `<MÓDULO>/sql/<mod>_<form>_manual_pkg.sql` (se crea una vez) con los ganchos `al_cargar`,
+  `validar` (devuelve el texto del error), `antes_de_guardar` y `despues_de_guardar` (`p_operacion` = `:REQUEST`
+  = INSERT/UPDATE/DELETE). `navigation-menu.apx` es del generador. `apex validate` sin conexión en
+  `test_generar_apex.py::test_apex_validate` (se omite sin SQLcl).
+- Skills `migrar-react` y `migrar-apex` (2026-12-10): parten de `planificar` + `generar` y resuelven solo
+  `TAREAS_IA.json`; filas a mano en `<MÓDULO>/TRAZABILIDAD_<FORM>.md`; cierre con `cobertura` sobre
+  `generado/TRAZABILIDAD_<FORM>.md`.
+- Pendiente del extractor: `librerias_adjuntas` del formulario sale vacío aunque el XML trae `<AttachedLibrary>`
+  (CONTFIAN: LIBACSEL, WEBUTIL).
+  El spec generado deja `svc.reglas = {}`: prueba solo el SQL; `manual/` tiene sus propias pruebas.
+- Lo resuelto a mano va en `<destino>/<MÓDULO>/TRAZABILIDAD_<FORM>.md` (filas con el id entre comillas invertidas):
+  `generar` copia esas filas en lugar de la pendiente, las quita de `TAREAS_IA.json` y las cuenta como
+  `resuelto_manual` en el manifiesto.
+- `bloques_estandar` también cubre los triggers **heredados** de ese bloque (p. ej. `TB_CTRL` → `FR_TB`); un
+  trigger propio del formulario en el bloque sigue pendiente.
 
 ## 7. Datos de prueba
 
@@ -529,7 +570,23 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
 - 12a ✔ `convertir` + `todo` de La Regional; herencia y objetos de grupo ausentes. Pirámide pendiente (VM 12.2.1.19).
 - 12b ✔ (pendiente de aprobación) motor de firmas, catálogo base/acselx, `clasificar`.
 - 12c ✔ (pendiente de aprobación) `planificar` + `generar --destino react`; piloto FIANZAS de La Regional.
-- 12d–12f: pendientes.
+- 12d en curso (2026-12-09): ganchos nuevos de `manual/` en el emisor React, trazabilidad a mano por formulario y
+  `bloques_estandar` para triggers heredados. FIRMFIAN, PLANFIAN y CONTFIAN resueltos (`cobertura` 0/0 en los tres; api 64
+  pruebas Jest y web 31 vitest en verde; sombra y navegador pendientes sin BD de La Regional; el PL/SQL de las
+  POST-QUERY de CONTFIAN sin compilar en BD). FIANZAS: 128 → 59 tareas. CONTFIAN: la generación del contrato Word
+  (OLE) pasa a pendiente-humano por decisión del usuario. En PLANFIAN, LOV8, ON-CHECK-DELETE-MASTER de B02 y 8 alertas quedan "no migrado" con su razón (sin uso o
+  inalcanzables, comprobado en el código del formulario y de LIBACSEL). HOJAFIAN resuelto (59 filas a mano:
+  B01.POST-QUERY e ítem de resumen NCUMULO en la API; LPAD del R.I.F., mensaje sin registro mercantil, CODACREEDOR y
+  TASAFIANZA en la web; PRE-INSERT de bloques sin inserción, FR_IMPRIMIR/FR_BORRA, RP2RRO, LOV sin ítem y alertas
+  sin uso → "no migrado" con razón). Los CALL_FORM a MANTCLB y ACREE quedan como diferencia en
+  `FIANZAS/PENDIENTES.md`. FIANZAS: 0 tareas, `cobertura` 0/0 en los 4; api 66 Jest y web 33 vitest en verde.
+  Siguen `verificar` y adaptar la skill `migrar-react` a `TAREAS_IA.json`.
+- 2026-12-10 (pendiente de aprobación): skills `migrar-react`/`migrar-apex` sobre lo generado y segundo destino
+  `generar --destino apex` (adelanta la parte «segundo destino» de 12f). Piloto formstoreact (MOD_CATEGORIES_FORM,
+  MOD_CUSTOMERS_FORM, MOD_ORDERS): `apex validate` + `apex import` sin errores con `scripts/apex.sh subir`; las
+  páginas hechas a mano quedaron en `clientes/formstoreact/apex_a_mano/`. FIANZAS (React) regenerado: 0 tareas y
+  `cobertura` 0/0 en los 4 formularios. Siguen `verificar` y `aprender`.
+- 12e–12f: pendientes (de 12f falta `patrones proponer/promover`).
 
 ## 9. Estado actual
 

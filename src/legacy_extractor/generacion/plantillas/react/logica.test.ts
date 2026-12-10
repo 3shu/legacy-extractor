@@ -1,6 +1,6 @@
 // Generado por legacy-extractor (generar --destino react). NO EDITAR: se reescribe en cada ejecución.
 import { describe, expect, it } from 'vitest'
-import { aEdicion, aRegistro, faltaObligatorio, FALTA_OBLIGATORIO, filtrosDe, valoresIniciales } from './logica'
+import { aEdicion, aRegistro, avisosDe, bindsDe, faltaObligatorio, FALTA_OBLIGATORIO, filtrosDe, valoresIniciales } from './logica'
 import type { Bloque, Campo } from './tipos'
 
 const campo = (clave: string, o: Partial<Campo> = {}): Campo => ({
@@ -9,10 +9,27 @@ const campo = (clave: string, o: Partial<Campo> = {}): Campo => ({
 })
 const bloque = (o: Partial<Bloque> = {}): Bloque => ({
   bloque: 'D', ruta: '/r', operaciones: { insertar: true, actualizar: true, borrar: true }, filtros: [], campos: [],
-  lovs: {}, ...o,
+  lovs: {}, botones: [], ...o,
 })
 
 describe('lógica de las pantallas generadas', () => {
+  it('binds de una LOV: registro abierto, parámetro y fila del maestro', () => {
+    const binds = [
+      { param: 'b02_cod', fuente: 'registro' as const, bloque: 'B02', clave: 'cod' },
+      { param: 'b01_pol', fuente: 'pantalla' as const, bloque: 'B01', clave: 'pol' },
+      { param: 'm_id', fuente: 'bloque' as const, bloque: 'M', clave: 'id' },
+    ]
+    expect(bindsDe(binds, {}, {}, { cod: 'X' })).toBeNull()
+    expect(bindsDe(binds, { b01_pol: '7' }, { M: { id: 3 } }, { cod: 'X' })).toEqual({ b02_cod: 'X', b01_pol: '7', m_id: '3' })
+    expect(bindsDe(binds.slice(1, 2), {}, {})).toEqual({ b01_pol: '' })
+  })
+
+  it('avisos de la consulta: uno por fila con aviso_', () => {
+    expect(avisosDe([{ aviso_: 'No Registrado' }, { a: 1 }, { aviso_: 'No Registrado' }])).toEqual(['No Registrado', 'No Registrado'])
+    expect(avisosDe(undefined)).toEqual([])
+    expect(avisosDe([{ aviso_: ['A', 'B'] }])).toEqual(['A', 'B'])
+  })
+
   it('filtros: sin fila del maestro o sin parámetro no se consulta', () => {
     const b = bloque({
       filtros: [

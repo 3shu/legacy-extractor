@@ -3,7 +3,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import oracledb from 'oracledb';
 import { OracleService } from '../../../oracle.service';
-import { reglas } from '../../manual/{{ f.dir }}/reglas';
+import { reglas as reglasManual } from '../../manual/{{ f.dir }}/reglas';
 import type * as dto from './dto';
 
 type Fila = Record<string, unknown>;
@@ -19,7 +19,11 @@ export type Ganchos = {
     rowid: string | null,
   ) => Promise<void>;
 };
-export type Reglas = Partial<Record<{% for b in bloques %}'{{ b.bloque }}'{{ ' | ' if not loop.last }}{% endfor %}, Ganchos>>;
+/** Acción con nombre (botones, validaciones al salir de un campo): POST accion/<nombre>; devuelve lo que la web necesite. */
+export type Accion = (c: oracledb.Connection, cuerpo: Fila) => Promise<unknown>;
+export type Reglas = Partial<Record<{% for b in bloques %}'{{ b.bloque }}'{{ ' | ' if not loop.last }}{% endfor %}, Ganchos>> & {
+  acciones?: Record<string, Accion>;
+};
 
 const valor = (v: string | undefined) => (v === undefined || v === '' ? null : v);
 /** 'aaaa-mm-dd' (o ISO) → Date local, como el DATE de Forms sin hora. */
@@ -33,6 +37,16 @@ const fecha = (v: unknown): Date | null => {
 @Injectable()
 export class {{ f.clase }}Service {
   constructor(private readonly db: OracleService) {}
+
+  /** manual/{{ f.dir }}/reglas.ts; las pruebas del SQL generado lo dejan vacío. */
+  reglas: Reglas = reglasManual;
+
+  /** Acción de manual/{{ f.dir }}/reglas.ts, en una transacción (COMMIT si termina bien). 404 si no existe. */
+  accion(nombre: string, cuerpo: Fila): Promise<unknown> {
+    const fn = Object.hasOwn(this.reglas.acciones ?? {}, nombre) ? this.reglas.acciones![nombre] : undefined;
+    if (!fn) throw new NotFoundException(`Acción ${nombre} no definida en manual/{{ f.dir }}/reglas.ts`);
+    return this.db.run((c) => fn(c, cuerpo));
+  }
 {% for b in bloques %}
 
   // Generado: listado ({{ b.arquetipo }}) · Origen: BLOQUE:{{ b.bloque }}
@@ -59,7 +73,7 @@ export class {{ f.clase }}Service {
 {%- endfor %}
       }
 {%- endfor %}
-      await reglas['{{ b.bloque }}']?.despuesDeConsultar?.(c, filas, q);
+      await this.reglas['{{ b.bloque }}']?.despuesDeConsultar?.(c, filas, q);
       return filas;
     });
   }
@@ -68,7 +82,7 @@ export class {{ f.clase }}Service {
   // Generado: alta · Origen: BLOQUE:{{ b.bloque }} (COMMIT_FORM de un registro nuevo)
   create{{ b.ident }}(d: dto.{{ b.dto }}): Promise<void> {
     return this.db.run(async (c) => {
-      await reglas['{{ b.bloque }}']?.antesDeGuardar?.(c, 'insertar', d as unknown as Fila, null);
+      await this.reglas['{{ b.bloque }}']?.antesDeGuardar?.(c, 'insertar', d as unknown as Fila, null);
       await c.execute({{ b.insert_sql | tojson }}, {{ b.binds_registro }});
     });
   }
@@ -78,7 +92,7 @@ export class {{ f.clase }}Service {
   // Generado: cambio por ROWID (como Forms) · Origen: BLOQUE:{{ b.bloque }}
   update{{ b.ident }}(rowid: string, d: dto.{{ b.dto }}): Promise<void> {
     return this.db.run(async (c) => {
-      await reglas['{{ b.bloque }}']?.antesDeGuardar?.(c, 'actualizar', d as unknown as Fila, rowid);
+      await this.reglas['{{ b.bloque }}']?.antesDeGuardar?.(c, 'actualizar', d as unknown as Fila, rowid);
       const r = await c.execute({{ b.update_sql | tojson }}, { ...{{ b.binds_registro }}, rowid_: rowid });
       if (!r.rowsAffected) throw new NotFoundException();
     });
@@ -89,7 +103,7 @@ export class {{ f.clase }}Service {
   // Generado: borrado por ROWID · Origen: BLOQUE:{{ b.bloque }}{% if b.relaciones %} (FK de la BD: ORA-02292 → 409){% endif %}
   delete{{ b.ident }}(rowid: string): Promise<void> {
     return this.db.run(async (c) => {
-      await reglas['{{ b.bloque }}']?.antesDeGuardar?.(c, 'borrar', null, rowid);
+      await this.reglas['{{ b.bloque }}']?.antesDeGuardar?.(c, 'borrar', null, rowid);
       const r = await c.execute({{ b.delete_sql | tojson }}, { rowid_: rowid });
       if (!r.rowsAffected) throw new NotFoundException();
     });
@@ -99,9 +113,9 @@ export class {{ f.clase }}Service {
 {%- for lv in lovs %}
 
   // Generado: lista de valores · Origen: LOV:{{ lv.lov }}, GRUPO_REGISTROS:{{ lv.grupo }}
-  lov{{ lv.ident }}(): Promise<Fila[]> {
+  lov{{ lv.ident }}(q: Filtros): Promise<Fila[]> {
     return this.db.run(async (c) => {
-      const r = await c.execute<unknown[]>({{ lv.consulta | tojson }}, {}, { outFormat: oracledb.OUT_FORMAT_ARRAY });
+      const r = await c.execute<unknown[]>({{ lv.consulta | tojson }}, {{ lv.binds_ts }}, { outFormat: oracledb.OUT_FORMAT_ARRAY });
       return (r.rows ?? []).map((x) => ({ {% for col in lv.columnas %}{{ col | tojson }}: x[{{ loop.index0 }}]{{ ', ' if not loop.last }}{% endfor %} }));
     });
   }
