@@ -615,7 +615,7 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
   (se añadieron en el piloto 2 `Origen:` que faltaban). formstoreact APEX: `apex validate` ok; CATEGORIES y
   CUSTOMERS en 0 diferencias tras pasar su trazabilidad a `TRAZABILIDAD_<FORM>.md` contra lo generado (los 8 botones
   de cada uno → paginación del listado, `nuevo`, `borrar`/`guardar` del modal; la antigua, de las páginas a mano,
-  queda en `apex_a_mano/`); MOD_ORDERS: 35 (31 pendiente-ia, 4 pendiente-humano, sin resolver). Patrón `limpiar_e_ir_a_bloque@1` (base/aprendidos) promovido desde HOJAFIAN y ampliado a
+  queda en `apex_a_mano/`); MOD_ORDERS: 35 (31 pendiente-ia, 4 pendiente-humano, sin resolver). Patrón `limpiar_e_ir_a_bloque` (base/aprendidos; @2 tras la revisión: exige al menos una sentencia) promovido desde HOJAFIAN y ampliado a
   mano: La Regional 13.937 → 13.944 triggers reconocidos (68,2 %).
 - 12e pendiente. Hallazgo: `generar` ignora sin avisar una fila a mano con el id en minúsculas.
 
