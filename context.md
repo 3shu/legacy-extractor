@@ -623,9 +623,10 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
 
 - **Pasos 12d/12f (2026-12-10, rama `paso-12c`, pendiente de aprobación):** `verificar`, `patrones proponer` y
   `patrones promover` (ver §6 y §8). Pruebas Python: 237 pasan; `test_bd_viva_coincide_con_fixtures` falla con la BD
-  levantada (motivo abajo, previo). Siguiente: 12e (extracción a paquete). Hallazgo: el emisor APEX pone como
-  etiqueta de los botones el built-in (`CREATE_RECORD`, `DELETE_RECORD`, `COMMIT_FORM`) en lugar del texto del Forms
-  (`ADD NEW`, `DELETE`, `SAVE`).
+  levantada (motivo abajo, previo). Siguiente: 12e (extracción a paquete).
+- **Etiquetas de botones APEX (2026-12-10):** `nuevo`/`borrar`/`guardar` llevan el texto del botón del Forms cuyo
+  WHEN-BUTTON-PRESSED *empieza* por CREATE_RECORD / DELETE_RECORD / COMMIT_FORM (del bloque; si no, el texto común
+  del formulario; si no hay uno solo, el nombre del built-in). formstoreact: ADD NEW / DELETE / SAVE en las 7 páginas.
 
 - **BD de La Regional importada (2026-12-09, local):** el único `.dmp` es un `exp` clásico V10.01 (BD origen 10.2,
   WE8MSWIN1252, export por usuario de un esquema de configuración de 2007) → esquema `CNFACSEL` en tablespace

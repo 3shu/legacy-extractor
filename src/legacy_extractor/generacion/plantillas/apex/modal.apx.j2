@@ -154,7 +154,7 @@ page {{ pagina }} (
 
     button borrar (
         buttonName: DELETE
-        label: DELETE_RECORD
+        label: {{ botones.borrar }}
         layout {
             sequence: 20
             region: @botones
@@ -179,7 +179,7 @@ page {{ pagina }} (
 
     button guardar (
         buttonName: UPDATE
-        label: COMMIT_FORM
+        label: {{ botones.guardar }}
         layout {
             sequence: 30
             region: @botones
@@ -204,7 +204,7 @@ page {{ pagina }} (
 
     button guardar-alta (
         buttonName: INSERT
-        label: COMMIT_FORM
+        label: {{ botones.guardar }}
         layout {
             sequence: 40
             region: @botones
@@ -229,7 +229,7 @@ page {{ pagina }} (
 
     button nuevo-{{ d.region }} (
         buttonName: CREATE_RECORD_{{ d.bloque | upper | replace('-', '_') }}
-        label: CREATE_RECORD
+        label: {{ d.botones.nuevo }}
         layout {
             sequence: {{ 10 + loop.index0 }}
             region: @{{ d.region }}

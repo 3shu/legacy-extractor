@@ -74,8 +74,6 @@ Las flechas punteadas son conexiones opcionales.
 
 - **Las formas exactas casi no se repiten:** `proponer` da la forma tal cual; para que un patrón rinda, una persona
   amplía la firma antes de `promover`.
-- **Etiquetas de botones en APEX:** el emisor pone el built-in (`CREATE_RECORD`, `COMMIT_FORM`) en lugar del texto
-  del Forms.
 - **APEX cubre menos que React:** lookups POST-QUERY, LOV con binds o con varios retornos y criterios/parámetros de
   pantalla salen como tareas para la IA (`sin generador en destino apex`). Un módulo admite 25 pantallas generadas.
 

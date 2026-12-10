@@ -20,7 +20,8 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-from ...model import ADAPTADOR_DOCUMENTO
+from ...model import ADAPTADOR_DOCUMENTO, Formulario
+from ...plsql.lexer import significativos
 from ..comun import ErrorGenerar, cargar_planes, conteo, efectivo, filas_manual, seg, tareas, trazabilidad
 
 PLANTILLAS = Path(__file__).resolve().parent.parent / "plantillas" / "apex"
@@ -43,6 +44,33 @@ def _alias(*partes: str) -> str:
 def _txt(s) -> str:
     """Un valor de APEXlang va en una sola línea."""
     return " ".join(str(s).split())
+
+
+_ACCIONES = {"nuevo": "CREATE_RECORD", "borrar": "DELETE_RECORD", "guardar": "COMMIT_FORM"}
+
+
+def _accion_boton(codigo: str) -> str | None:
+    """nuevo / borrar / guardar si el WHEN-BUTTON-PRESSED empieza llamando a ese built-in (DELETE_RECORD; COMMIT_FORM es
+    borrar). Un botón que guarda como paso previo de otra cosa (BEGIN IF … COMMIT_FORM …) no cuenta."""
+    toks = significativos(codigo)
+    primero = toks[0].texto.upper() if toks else ""
+    return next((a for a in ("borrar", "nuevo", "guardar") if _ACCIONES[a] == primero), None)
+
+
+def _etiquetas_botones(f: Formulario) -> dict[str, dict[str, str]]:
+    """bloque → {nuevo, borrar, guardar: texto}: el del botón del Forms con esa acción en el bloque; si no hay, el texto
+    de los botones del formulario con esa acción si es uno solo; si no, el nombre del built-in (nunca uno inventado)."""
+    por_bloque: dict[str, dict[str, str]] = {}
+    del_form: dict[str, list[str]] = {a: [] for a in _ACCIONES}
+    for b in f.bloques:
+        propias = por_bloque.setdefault(b.nombre, {})
+        for i in b.items:
+            for t in i.triggers:
+                if t.nombre.upper() == "WHEN-BUTTON-PRESSED" and t.codigo and i.etiqueta and (a := _accion_boton(t.codigo.texto)):
+                    propias.setdefault(a, _txt(i.etiqueta))
+                    del_form[a].append(_txt(i.etiqueta))
+    return {b: {a: propias.get(a) or (del_form[a][0] if len(set(del_form[a])) == 1 else _ACCIONES[a]) for a in _ACCIONES}
+            for b, propias in por_bloque.items()}
 
 
 def _sql(s: str) -> str:
@@ -238,13 +266,16 @@ def generar(salida: Path, objetivo: str, destino: Path) -> dict:
         for b, p in ok.items():
             por_col = {c["columna"]: c["nombre"] for c in campos[b]}
             item_modal.update({c["item"]: por_col[c["columna"]] for c in p["campos"] if c["columna"] in por_col})
+        f_etiquetas = _etiquetas_botones(ADAPTADOR_DOCUMENTO.validate_json(
+            (salida / "modelo/formulario" / f"{form}.json").read_text(encoding="utf-8")).artefacto)
         menu = None
         for b, p in ok.items():
             pag = paginas[(form, b)]
             es_detalle = bool(p["filtros"])
             comun = {"form": form, "titulo": _txt(plan["titulo"]), "p": p, "bloque": b, "region": seg(b),
                      "campos": campos[b], "modal": modal_de[b], "pkg": pkg, "base": base,
-                     "mod_form": _alias(modulo, form), "ops": p["operaciones"]}
+                     "mod_form": _alias(modulo, form), "ops": p["operaciones"],
+                     "botones": f_etiquetas.get(b, dict(_ACCIONES))}
             regiones = []
             for d in detalles[b]:
                 pd = ok[d]
@@ -252,7 +283,8 @@ def generar(salida: Path, objetivo: str, destino: Path) -> dict:
                 for x in pd["filtros"]:
                     where = re.sub(rf":{x['param']}\b", ":" + item_modal[x["item"]], where)
                 regiones.append({"bloque": d, "region": seg(d), "sql": _select(pd, campos[d], where), "campos": campos[d],
-                                 "modal": modal_de[d], "ops": pd["operaciones"], "map_id": f"{modal_de[b]}2{len(regiones)}",
+                                 "modal": modal_de[d], "ops": pd["operaciones"],
+                                 "botones": f_etiquetas.get(d, dict(_ACCIONES)), "map_id": f"{modal_de[b]}2{len(regiones)}",
                                  "alta": [(f"P{modal_de[d]}_{_nombre(col)}", item_modal[it])
                                           for col, it in _pares_filtro(pd["where"], pd["filtros"])
                                           if any(c["columna"] == col for c in campos[d])]})

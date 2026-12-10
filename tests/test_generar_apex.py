@@ -260,3 +260,31 @@ def test_tareas_heredadas_iguales_por_formulario(tmp_path):
     assert "HIJO2#" in todo
     _generar(salida, destino, "HIJO")
     assert tareas.read_text(encoding="utf-8") == todo
+
+
+def test_etiquetas_de_botones_del_forms():
+    """Los botones generados llevan el texto del botón del Forms que hace esa acción (no el nombre del built-in)."""
+    from legacy_extractor.generacion.emisores.apex import _etiquetas_botones
+    from legacy_extractor.model import Bloque, Codigo, Formulario, Item, Origen, Trigger
+
+    o = Origen(fuente="xml_oficial", archivo="x.xml")
+
+    def boton(nombre, etiqueta, codigo):
+        t = Trigger(nombre="WHEN-BUTTON-PRESSED", nivel="item", ambito=nombre, origen=o, confianza="alta",
+                    codigo=Codigo(texto=codigo, lineas=1))
+        return Item(nombre=nombre, tipo="boton", etiqueta=etiqueta, origen=o, confianza="alta", triggers=[t])
+
+    f = Formulario(id="formulario:F", nombre="F", origen=o, confianza="alta", bloques=[
+        Bloque(nombre="A", origen=o, confianza="alta", items=[
+            boton("ADD_BTN", "ADD NEW", "CREATE_RECORD;"), boton("DEL", "DELETE", "DELETE_RECORD; COMMIT_FORM;"),
+            boton("SAVE", "SAVE", "commit_form;")]),
+        Bloque(nombre="B", origen=o, confianza="alta", items=[]),
+        Bloque(nombre="C", origen=o, confianza="alta", items=[boton("N1", "Nuevo", "CREATE_RECORD;"),
+            boton("PAY", "PAY", "BEGIN IF :SYSTEM.FORM_STATUS = 'CHANGED' THEN COMMIT_FORM; END IF; pagar; END;"),
+            boton("S2", "SAVE", "COMMIT_FORM; IF FORM_SUCCESS THEN MESSAGE('ok'); END IF;")])])
+    e = _etiquetas_botones(f)
+    assert e["A"] == {"nuevo": "ADD NEW", "borrar": "DELETE", "guardar": "SAVE"}
+    # B sin botones: el texto si es el mismo en todo el formulario (borrar, guardar = dos "SAVE"); CREATE_RECORD tiene
+    # dos textos distintos → nombre del built-in
+    assert e["B"] == {"nuevo": "CREATE_RECORD", "borrar": "DELETE", "guardar": "SAVE"}
+    assert e["C"]["nuevo"] == "Nuevo" and e["C"]["guardar"] == "SAVE"  # PAY guarda como paso previo: no cuenta
