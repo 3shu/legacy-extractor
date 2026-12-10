@@ -85,8 +85,8 @@ Comprobaciones por formulario. Cada fallo es una diferencia, con su id o ruta:
    sobran son diferencias.
 2. **Tareas cerradas:** ninguna tarea de ese formulario en `TAREAS_IA.json`, y ninguna fila de la trazabilidad
    completa en `pendiente-ia`.
-3. **Pendientes humanos:** las filas en `pendiente-humano` se listan aparte. **Abierto (decide Mario):**
-   ¿cuentan como diferencia (el módulo no está terminado) o solo como aviso?
+3. **Pendientes humanos:** cada fila en `pendiente-humano` de la trazabilidad completa es una diferencia
+   (decisión de Mario, 2026-12-10: «0 diferencias» significa «terminado»). También se listan aparte.
 4. **Archivos del manifiesto:** cada entrada de `archivos` existe bajo `<dir>/aplicacion/`. En APEX también
    existe `paquete_manual` bajo `<dir>/`.
 5. **Filas resueltas a mano** (estado `migrado` en el archivo a mano):
