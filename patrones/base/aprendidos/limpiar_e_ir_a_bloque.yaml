@@ -1,5 +1,5 @@
 id: limpiar_e_ir_a_bloque
-version: 1
+version: 2
 estado: verificado
 categoria: mecanico
 descripcion: Secuencia de ítems a NULL, CLEAR_BLOCK y GO_BLOCK (limpiar y cambiar de bloque)
@@ -12,7 +12,10 @@ aplica_a:
   - formulario
   - bloque
   - item
-firma: '[+ [? {destino:bind} := NULL ; ?] [? CLEAR_BLOCK [? ( {modo} ) ?] ; ?] [? GO_BLOCK ( {bloque:cadena} ) ; ?] +]'
+firma:
+- '{primero:bind} := NULL ; [* [? {destino:bind} := NULL ; ?] [? CLEAR_BLOCK [? ( {modo} ) ?] ; ?] [? GO_BLOCK ( {bloque:cadena} ) ; ?] *]'
+- CLEAR_BLOCK [? ( {modo0} ) ?] ; [* [? {destino:bind} := NULL ; ?] [? CLEAR_BLOCK [? ( {modo} ) ?] ; ?] [? GO_BLOCK ( {bloque:cadena} ) ; ?] *]
+- GO_BLOCK ( {bloque0:cadena} ) ; [* [? {destino:bind} := NULL ; ?] [? CLEAR_BLOCK [? ( {modo} ) ?] ; ?] [? GO_BLOCK ( {bloque:cadena} ) ; ?] *]
 destinos:
   react: Vaciar los campos y cambiar de bloque en la pantalla
   apex: 'Acción dinámica: limpiar ítems y navegar a la región'
