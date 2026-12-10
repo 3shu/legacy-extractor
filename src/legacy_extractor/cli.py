@@ -294,6 +294,19 @@ def cmd_patrones_proponer(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_patrones_promover(a: argparse.Namespace) -> int:
+    from .patrones.aprender import ErrorPromover, promover
+
+    try:
+        ruta = promover(a.cid, a.capa, Path(a.catalogo), a.grupo)
+    except ErrorPromover as e:
+        print(f"No se promovió (el catálogo no cambió): {e}", file=sys.stderr)
+        return 1
+    print(f"Promovido: {ruta}")
+    print("Siguiente: .venv/bin/pytest -q tests/test_patrones.py y legacy-extractor clasificar <salida>")
+    return 0
+
+
 def construir_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="legacy-extractor",
@@ -385,6 +398,12 @@ def construir_parser() -> argparse.ArgumentParser:
     s.add_argument("--destino-dir", required=True, help="clientes/<c>/react o clientes/<c>/apex")
     s.add_argument("--catalogo", default=catalogo_defecto)
     s.set_defaults(func=cmd_patrones_proponer)
+    s = psub.add_parser("promover", help="pasar un candidato revisado al catálogo (es la aprobación humana)")
+    s.add_argument("cid", help="carpeta del candidato en patrones/candidatos/")
+    s.add_argument("--capa", choices=["base", "acselx"], required=True)
+    s.add_argument("--grupo", help="subcarpeta de la capa (por defecto la del patrón reemplazado o aprendidos)")
+    s.add_argument("--catalogo", default=catalogo_defecto)
+    s.set_defaults(func=cmd_patrones_promover)
 
     s = sub.add_parser("esquema", help="regenerar el JSON Schema publicado")
     s.add_argument("--salida", help=f"por defecto schema/canonical-{SCHEMA_VERSION}.schema.json")

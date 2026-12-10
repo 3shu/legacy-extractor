@@ -5,9 +5,13 @@ import shutil
 from collections import Counter
 from pathlib import Path
 
+import pytest
 import yaml
 
-from legacy_extractor.patrones.aprender import _aplica_a, entrada_sintetica, firma_desde_forma, proponer
+from legacy_extractor.cli import main
+from legacy_extractor.patrones.catalogo import cargar
+
+from legacy_extractor.patrones.aprender import ErrorPromover, _aplica_a, entrada_sintetica, firma_desde_forma, promover, proponer
 from legacy_extractor.patrones.firma import coincidir, compilar, forma
 
 CODIGO = "BEGIN IF :B01.X IS NULL THEN MESSAGE('Falta'); RAISE FORM_TRIGGER_FAILURE; END IF; v := 3; END;"
@@ -69,3 +73,57 @@ def test_proponer_sin_trazabilidad(tmp_path):
     (destino / "MOD_SINT_GEN/TRAZABILIDAD_SINT_GEN.md").unlink()
     assert proponer(salida, destino, catalogo) == []
     assert [p.name for p in (catalogo / "candidatos").iterdir()] == ["LEEME.md"]
+
+
+def _completar(catalogo: Path, cid: str, id_: str) -> None:
+    ruta = catalogo / "candidatos" / cid / f"{cid}.yaml"
+    d = yaml.safe_load(ruta.read_text(encoding="utf-8"))
+    d.update(id=id_, descripcion="Botón que asigna un ítem", destinos={"react": "Acción del botón", "apex": "Proceso del botón"})
+    ruta.write_text(yaml.safe_dump(d, sort_keys=False, allow_unicode=True), encoding="utf-8")
+
+
+def _arbol(catalogo: Path) -> dict:
+    return {str(p.relative_to(catalogo)): p.read_bytes() for p in sorted(catalogo.rglob("*"))
+            if p.is_file() and "candidatos" not in p.parts}
+
+
+def test_promover(tmp_path, capsys):
+    salida, destino, catalogo = _caso(tmp_path)
+    cid = proponer(salida, destino, catalogo)[0]["cid"]
+    antes = _arbol(catalogo)
+    with pytest.raises(ErrorPromover, match="PENDIENTE"):
+        promover(cid, "base", catalogo)
+    assert _arbol(catalogo) == antes
+    _completar(catalogo, cid, "valida_obligatorio")
+    ruta = promover(cid, "base", catalogo)
+    assert ruta == catalogo / "base/aprendidos/valida_obligatorio.yaml"
+    y = yaml.safe_load(ruta.read_text(encoding="utf-8"))
+    assert (y["estado"], y["version"], "evidencia" in y) == ("verificado", 1, False)
+    assert not (catalogo / "candidatos" / cid).exists()
+    esperado = json.loads((catalogo / "pruebas/valida_obligatorio/esperado.json").read_text(encoding="utf-8"))
+    assert esperado["patron"] == "valida_obligatorio@1"
+    assert any(p.id == "valida_obligatorio" for p in cargar(catalogo))
+    assert main(["clasificar", str(salida), "--catalogo", str(catalogo)]) == 0
+    assert "valida_obligatorio@1" in (salida / "clasificacion/SINT_GEN.json").read_text(encoding="utf-8")
+
+
+def test_promover_reemplaza_sube_version(tmp_path):
+    salida, destino, catalogo = _caso(tmp_path)
+    for version in (1, 2):
+        cid = proponer(salida, destino, catalogo)[0]["cid"]
+        _completar(catalogo, cid, "valida_obligatorio")
+        ruta = promover(cid, "base", catalogo)
+        assert yaml.safe_load(ruta.read_text(encoding="utf-8"))["version"] == version
+    assert len(list(catalogo.rglob("valida_obligatorio.yaml"))) == 1
+    assert json.loads((catalogo / "pruebas/valida_obligatorio/esperado.json").read_text())["patron"] == "valida_obligatorio@2"
+
+
+def test_promover_caso_roto_no_toca_nada(tmp_path):
+    salida, destino, catalogo = _caso(tmp_path)
+    cid = proponer(salida, destino, catalogo)[0]["cid"]
+    _completar(catalogo, cid, "valida_obligatorio")
+    (catalogo / "candidatos" / cid / "pruebas/entrada.pls").write_text("BEGIN NULL; NULL; NULL; END;\n", encoding="utf-8")
+    antes = _arbol(catalogo)
+    with pytest.raises(ErrorPromover, match="entrada.pls"):
+        promover(cid, "base", catalogo)
+    assert _arbol(catalogo) == antes and (catalogo / "candidatos" / cid).exists()

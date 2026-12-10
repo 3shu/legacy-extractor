@@ -9,13 +9,18 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import shutil
 import sys
+import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
 import yaml
 
+from ..model import Bloque, Codigo, Formulario, Item, Origen, Trigger, UnidadPrograma
+from ..plsql.analyzer import analizar
+from .catalogo import ErrorCatalogo, Patron, cargar
 from .firma import ErrorFirma, coincidir, compilar, forma
 
 # token de la forma → (prefijo en la firma, sufijo de tipo, texto sintético con {n})
@@ -141,3 +146,99 @@ def proponer(salida: Path, destino_dir: Path, catalogo: Path) -> list[dict]:
         (c / "pruebas/esperado.json").write_text(json.dumps({**esperado, "patron": f"{cid}@1"}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         hechos.append({"cid": cid, "forma": fo, **evidencia})
     return hechos
+
+
+# ---------------------------------------------------------------------------- casos de prueba y promover
+
+_ORIGEN_PRUEBA = Origen(fuente="xml_oficial", archivo="x.xml")
+
+
+def _elemento_prueba(esperado: dict, texto: str) -> Trigger | UnidadPrograma:
+    codigo = Codigo(texto=texto, lineas=texto.count("\n") + 1, hallazgos=analizar(texto))
+    if esperado["elemento"].startswith("unidad:"):
+        return UnidadPrograma(nombre="U", tipo=esperado["elemento"].split(":")[1], codigo=codigo, origen=_ORIGEN_PRUEBA, confianza="alta")
+    return Trigger(nombre=esperado["elemento"], nivel=esperado["nivel"], ambito=esperado.get("ambito", "F"), codigo=codigo,
+                   origen=_ORIGEN_PRUEBA, confianza="alta")
+
+
+def _formulario_prueba(texto: str) -> Formulario:
+    """Formulario cuyos ítems (no de base de datos) son los :BLOQUE.ITEM del texto."""
+    bloques: dict[str, set[str]] = {}
+    for b, i in re.findall(r":(\w+)\.(\w+)", texto.upper()):
+        bloques.setdefault(b, set()).add(i)
+    return Formulario(id="formulario:F", nombre="F", origen=_ORIGEN_PRUEBA, confianza="alta", bloques=[
+        Bloque(nombre=b, origen=_ORIGEN_PRUEBA, confianza="alta",
+               items=[Item(nombre=i, tipo="texto", es_base_datos=False, origen=_ORIGEN_PRUEBA, confianza="alta") for i in sorted(its)])
+        for b, its in sorted(bloques.items()) if b not in ("GLOBAL", "SYSTEM", "PARAMETER")])
+
+
+def probar_caso(carpeta: Path, patrones: list[Patron]) -> str | None:
+    """None si entrada.pls da el patrón de esperado.json (buscando en todos) y no_coincide.pls no; si no, el motivo."""
+    from .clasificar import _Contexto, clasificar_elemento
+
+    esperado = json.loads((carpeta / "esperado.json").read_text(encoding="utf-8"))
+    entrada = (carpeta / "entrada.pls").read_text(encoding="utf-8")
+    ctx = _Contexto(_formulario_prueba(entrada), frozenset())
+    r = clasificar_elemento(_elemento_prueba(esperado, entrada), esperado["nivel"], patrones, ctx)
+    if r.get("patron") != esperado["patron"]:
+        return f"{carpeta.name}: entrada.pls da {r.get('patron') or r.get('razon')}, se esperaba {esperado['patron']}"
+    if (otro := carpeta / "no_coincide.pls").exists():
+        texto = otro.read_text(encoding="utf-8")
+        if clasificar_elemento(_elemento_prueba(esperado, texto), esperado["nivel"], patrones, ctx).get("patron") == esperado["patron"]:
+            return f"{carpeta.name}: no_coincide.pls también da {esperado['patron']}"
+    return None
+
+
+class ErrorPromover(Exception):
+    """El candidato no puede pasar al catálogo; no se ha movido nada."""
+
+
+def _aplicar(catalogo: Path, cid: str, doc: dict, capa: str, grupo: str, anterior: Path | None) -> Path:
+    c = catalogo / "candidatos" / cid
+    destino = catalogo / capa / grupo / f"{doc['id']}.yaml"
+    if anterior is not None:
+        anterior.unlink()
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=1000), encoding="utf-8")
+    pruebas = catalogo / "pruebas" / doc["id"]
+    shutil.rmtree(pruebas, ignore_errors=True)
+    shutil.copytree(c / "pruebas", pruebas)
+    esperado = json.loads((pruebas / "esperado.json").read_text(encoding="utf-8"))
+    esperado["patron"] = f"{doc['id']}@{doc['version']}"
+    (pruebas / "esperado.json").write_text(json.dumps(esperado, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    shutil.rmtree(c)
+    return destino
+
+
+def promover(cid: str, capa: str, catalogo: Path, grupo: str | None = None) -> Path:
+    """Pasa el candidato al catálogo (estado verificado) si su YAML es válido, sin PENDIENTE y todos los casos pasan."""
+    ruta = catalogo / "candidatos" / cid / f"{cid}.yaml"
+    if not ruta.is_file():
+        raise ErrorPromover(f"No existe {ruta}")
+    if capa not in ("base", "acselx"):
+        raise ErrorPromover("capa debe ser base o acselx")
+    doc = yaml.safe_load(ruta.read_text(encoding="utf-8"))
+    textos = [str(doc.get("descripcion", ""))] + [str(v) for v in (doc.get("destinos") or {}).values()]
+    if not doc.get("destinos") or any("PENDIENTE" in t for t in textos):
+        raise ErrorPromover(f"{ruta}: quedan textos PENDIENTE en descripcion o destinos")
+    anterior = next(iter(sorted((catalogo / capa).rglob(f"{doc.get('id')}.yaml"))), None)
+    if anterior is not None:
+        doc["version"] = yaml.safe_load(anterior.read_text(encoding="utf-8"))["version"] + 1
+        grupo = grupo or anterior.parent.relative_to(catalogo / capa).as_posix()
+    else:
+        doc["version"] = 1
+    doc["estado"] = "verificado"
+    doc.pop("evidencia", None)
+    grupo = grupo or "aprendidos"
+    with tempfile.TemporaryDirectory() as tmp:  # se prueba en una copia: si algo falla, el catálogo no cambia
+        copia = Path(tmp) / "patrones"
+        shutil.copytree(catalogo, copia)
+        try:
+            _aplicar(copia, cid, doc, capa, grupo, None if anterior is None else copia / anterior.relative_to(catalogo))
+            patrones = cargar(copia)
+        except (ErrorCatalogo, KeyError, TypeError) as e:
+            raise ErrorPromover(f"{ruta}: {e}") from None
+        for caso in sorted((copia / "pruebas").iterdir()):
+            if motivo := probar_caso(caso, patrones):
+                raise ErrorPromover(motivo)
+    return _aplicar(catalogo, cid, doc, capa, grupo, anterior)
