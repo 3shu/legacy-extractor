@@ -401,6 +401,30 @@ del usuario (2026-11-25).
 - `bloques_estandar` también cubre los triggers **heredados** de ese bloque (p. ej. `TB_CTRL` → `FR_TB`); un
   trigger propio del formulario en el bloque sigue pendiente.
 
+### Verificar y aprender (pasos 12d y 12f, 2026-12-10)
+
+Diseño `docs/superpowers/specs/2026-12-10-verificar-aprender-design.md`; plan
+`docs/superpowers/plans/2026-12-10-verificar-aprender.md`.
+- `verificar <salida> <MÓD> --destino react|apex --destino-dir <dir> [--build]` (`verificar.py`): por formulario
+  del manifiesto, cobertura 0/0 sobre `generado/TRAZABILIDAD_<FORM>.md`, tareas cerradas (un pendiente con fila y
+  tarea cuenta una vez), **`pendiente-humano` es diferencia** (decisión de Mario: «0 diferencias» = terminado),
+  archivos del manifiesto (y `paquete_manual` en APEX), filas `migrado` a mano que citan `manual` con su
+  `Origen: <id>` en `manual/` o en el `*_manual_pkg.sql` (varios ids por línea; se quita `.:;` final), rutas citadas
+  (spans sin espacios con `/` y sin `...`) existentes, `no migrado` con razón, y sombra leída de
+  `RESULTADOS_SOMBRA_<FORM>.md` (si falta: «sin sombra», no es diferencia). APEX: `apex validate` si hay SQLcl;
+  React: `npm run build` con `--build`; si no, «omitido». Escribe `<MÓD>/VERIFICACION.md` + `.json`; salida 0/1/2.
+- `patrones proponer <salida> --destino-dir <dir>` (`patrones/aprender.py`): filas `migrado` de
+  `<MÓD>/TRAZABILIDAD_<FORM>.md` (no el `TRAZABILIDAD.md` antiguo) que `clasificar` deja en `no_reconocido` →
+  forma normalizada → cuenta esa forma en todo el cliente → `patrones/candidatos/<c_hash>/` (en `.gitignore`): firma
+  exacta desde la forma, `entrada.pls` sintético, `descripcion`/`destinos` en `PENDIENTE`, solo triggers con prefijo
+  estándar (`WHEN-`, `KEY-`, `PRE-`, `POST-`, `ON-`), `evidencia` solo con cifras. Nada del cliente llega a git.
+- `patrones promover <cid> --capa base|acselx [--grupo]`: es la aprobación humana. Prueba en una copia del catálogo
+  (YAML válido, sin `PENDIENTE`, **todos** los casos de `pruebas/` en verde) y solo entonces escribe
+  `<capa>/<grupo>/<id>.yaml` (grupo por defecto `aprendidos` o el del patrón reemplazado; versión +1 si reemplaza),
+  `pruebas/<id>/` y borra el candidato. `probar_caso` (en `aprender.py`) es también lo que usa `test_patrones`.
+- Lección: las formas exactas casi no se repiten (FIANZAS: 18 candidatos, 17 en un solo formulario); el valor está
+  en que una persona amplíe la firma antes de promover.
+
 ## 7. Datos de prueba
 
 | Origen | Uso | Licencia |
@@ -586,9 +610,20 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
   MOD_CUSTOMERS_FORM, MOD_ORDERS): `apex validate` + `apex import` sin errores con `scripts/apex.sh subir`; las
   páginas hechas a mano quedaron en `clientes/formstoreact/apex_a_mano/`. FIANZAS (React) regenerado: 0 tareas y
   `cobertura` 0/0 en los 4 formularios. Siguen `verificar` y `aprender`.
-- 12e–12f: pendientes (de 12f falta `patrones proponer/promover`).
+- 12d/12f ✔ (2026-12-10, pendiente de aprobación): `verificar` y `patrones proponer|promover`. FIANZAS: 32 diferencias,
+  todas `pendiente-humano` (31 CONTFIAN WebUtil/contrato Word, 1 HOJAFIAN reporte), `npm run build` api y web ok
+  (se añadieron en el piloto 2 `Origen:` que faltaban). formstoreact APEX: `apex validate` ok; 8/8/35 diferencias
+  (lo resuelto a mano de CATEGORIES/CUSTOMERS está en el `TRAZABILIDAD.md` antiguo, que `generar` no incorpora;
+  MOD_ORDERS sin resolver). Patrón `limpiar_e_ir_a_bloque@1` (base/aprendidos) promovido desde HOJAFIAN y ampliado a
+  mano: La Regional 13.937 → 13.944 triggers reconocidos (68,2 %).
+- 12e pendiente. Hallazgo: `generar` ignora sin avisar una fila a mano con el id en minúsculas.
 
 ## 9. Estado actual
+
+- **Pasos 12d/12f (2026-12-10, rama `paso-12c`, pendiente de aprobación):** `verificar`, `patrones proponer` y
+  `patrones promover` (ver §6 y §8). Pruebas Python: 237 pasan; `test_bd_viva_coincide_con_fixtures` falla con la BD
+  levantada (motivo abajo, previo). Siguiente: 12e (extracción a paquete) o pasar la trazabilidad de formstoreact al
+  formato por formulario.
 
 - **BD de La Regional importada (2026-12-09, local):** el único `.dmp` es un `exp` clásico V10.01 (BD origen 10.2,
   WE8MSWIN1252, export por usuario de un esquema de configuración de 2007) → esquema `CNFACSEL` en tablespace

@@ -20,6 +20,9 @@ python3.13 -m venv .venv && .venv/bin/pip install -e ".[test]"
 .venv/bin/legacy-extractor db-extraer --salida <carpeta> --esquemas A,B   # instantánea <ESQ>.lxbd.json (LX_DB_* en .env)
 docker compose --env-file .env -f docker/compose.yaml up -d             # BD Oracle local (1522) + ORDS/APEX (8080)
 .venv/bin/legacy-extractor cobertura <salida>/modelo/formulario/<F>.json <TRAZABILIDAD.md>   # trazabilidad completa
+.venv/bin/legacy-extractor verificar <salida> <MÓD> --destino react|apex --destino-dir clientes/<c>/<destino> [--build]
+.venv/bin/legacy-extractor patrones proponer <salida> --destino-dir clientes/<c>/<destino>   # candidatos en patrones/candidatos/
+.venv/bin/legacy-extractor patrones promover <cid> --capa base|acselx                        # aprobación humana → catálogo
 docker/apex/instalar_apex.sh <apex_26.2.zip>                           # instala APEX + workspace LX_MIGRA (idempotente)
 # App React + NestJS local (referencia o cliente): ver docs/guia-react-local.md
 scripts/apex.sh  subir <cliente> | bajar | estado   # APEX de clientes/<cliente>/apex (uno a la vez)
@@ -61,6 +64,8 @@ Piezas implementadas hasta ahora:
 - Paso 12c (planificar y generar): `generacion/plan.py` + subcomando `planificar <salida> [--cliente]` → `<salida>/plan/<FORM>.json` (neutral; estado por id de `cobertura`: generado / pendiente_ia / pendiente_humano; `clientes/<c>/config/generacion.yaml` con `bloques_estandar` y `bloques_humano`). `generacion/emisores/react.py` + `generacion/plantillas/react/` + subcomando `generar <salida> <MÓDULO|FORM> --destino react --destino-dir clientes/<c>/react`: reescribe todo `generado/` y crea `manual/<form>/reglas.ts` solo si falta (nunca se sobrescribe). Fixture `tests/fixtures/generacion/`; pruebas `test_planificar`, `test_generar`. Detalle en `context.md` §6.
 
 - Destino APEX: `generacion/comun.py` (lo común a los emisores; golden React en `tests/golden/generar_react/`) + `generacion/emisores/apex.py` + `generacion/plantillas/apex/*.j2` + `generar … --destino apex --destino-dir clientes/<c>/apex`: listado + modal por bloque (clave ROWID), menú y LOV reescritos siempre; `<MÓDULO>/sql/<mod>_<form>_manual_pkg.sql` y páginas `<base>+50..99` nunca se tocan. Prueba `test_generar_apex` (`apex validate` real si hay SQLcl en `LX_SQLCL`). Las skills `migrar-react`/`migrar-apex` parten de `planificar` + `generar` y resuelven solo `TAREAS_IA.json`.
+
+- Pasos 12d/12f (verificar y aprender): `verificar.py` (cobertura, tareas, `pendiente-humano` = diferencia, archivos del manifiesto, `Origen: <id>` en `manual/`, rutas citadas, sombra leída; `VERIFICACION.md/.json`, salida 0/1/2) y `patrones/aprender.py` (`proponer`: forma normalizada de lo resuelto a mano → candidato con firma y caso sintéticos, nada del cliente; `promover`: prueba en copia del catálogo con todos los casos y mueve a `<capa>/aprendidos/`; `probar_caso` lo usa `test_patrones`). Detalle en `context.md` §6.
 
 - Paso 11 (migración a APEX con skills): `cobertura.py` + subcomando `cobertura <modelo.json> <TRAZABILIDAD.md>` (ids del formulario/menú vs primera celda entre comillas invertidas; 0/1/2). `apex/` es el motor (guía, `referencia/` con equivalencias, convenciones, seguridad y la app 900 exportada en APEXlang + `LEEME.md` con lo aprendido del lenguaje, `plantillas/`); `react/` reservado; skill `.claude/skills/migrar-apex`. Entorno: `docs/guia-apex-local.md` (APEX 26.2 en `lx-oracle`, que usa la imagen **completa** `gvenzl/oracle-free:23`; ORDS en `lx-ords`; SQLcl en `/Users/3shumac/Documents/apps/oracle/sqlcl/bin/sql`). `tests/test_motor_apex.py` comprueba archivos, frontmatter y rutas citadas por la skill y la guía.
 

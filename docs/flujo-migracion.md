@@ -1,7 +1,7 @@
 # Flujo de migración: de Oracle Forms a APEX / React
 
 Recorrido completo de un cliente, desde los binarios `.fmb` hasta la app levantada en local. Estado al
-2026-12-10 (rama `paso-12c`). Lo que aún no existe va marcado **(no existe)**.
+2026-12-10 (rama `paso-12c`). 
 
 ```mermaid
 flowchart TD
@@ -28,7 +28,7 @@ flowchart TD
     subgraph R["Rama React + NestJS"]
         R4["4 · generar --destino react<br/>react/&lt;MÓD&gt;/generado/ · TAREAS_IA.json<br/>manual/&lt;form&gt;/reglas.ts"]
         R5["5 · migrar-react (skill IA)<br/>solo TAREAS_IA.json → manual/&lt;form&gt;/reglas.ts"]
-        R6["6 · verificar<br/>cobertura · sombra (0 diferencias) · navegador"]
+        R6["6 · verificar<br/>VERIFICACION.md · sombra · navegador"]
         R7["scripts/react.sh subir &lt;cliente&gt;"]
         R4 --> R5 --> R6 --> R7
     end
@@ -36,7 +36,7 @@ flowchart TD
     subgraph AP["Rama APEX 26.2"]
         P4["4 · generar --destino apex<br/>páginas listado + modal · TAREAS_IA.json<br/>&lt;mod&gt;_&lt;form&gt;_manual_pkg.sql"]
         P5["5 · migrar-apex (skill IA)<br/>manual_pkg · páginas base+50..99"]
-        P6["6 · verificar<br/>cobertura · apex validate/import · navegador"]
+        P6["6 · verificar<br/>VERIFICACION.md · apex validate · navegador"]
         P7["scripts/apex.sh subir &lt;cliente&gt;"]
         P4 --> P5 --> P6 --> P7
     end
@@ -45,11 +45,11 @@ flowchart TD
     A3 --> P4
     R6 --> H["Revisión humana<br/>contra el Forms de la VM"]
     P6 --> H
-    H -.-> L["aprender: candidatos → catálogo<br/>(no existe)"]
-    L -.-> A2
+    H --> L["aprender: patrones proponer → revisión → promover"]
+    L --> A2
 ```
 
-Las flechas punteadas son conexiones que aún no existen o que son opcionales.
+Las flechas punteadas son conexiones opcionales.
 
 ## Pasos
 
@@ -66,14 +66,16 @@ Las flechas punteadas son conexiones que aún no existen o que son opcionales.
 | 4A | Generar APEX | Mac | `legacy-extractor generar <salida> <MÓD> --destino apex --destino-dir clientes/<c>/apex` | `plan/` | páginas listado + modal, menú, LOV, `generado/`, `TAREAS_IA.json`, `<MÓD>/sql/<mod>_<form>_manual_pkg.sql` | hecho (piloto formstoreact importado) |
 | 5R | Completar React | Claude Code | skill `migrar-react <c> <MÓD> [<FORM>]` | `generado/TAREAS_IA.json` (+ modelo, BD) | `manual/<form>/reglas.ts`, `<MÓD>/TRAZABILIDAD_<FORM>.md`, vuelve a `generar` hasta 0 tareas | hecho |
 | 5A | Completar APEX | Claude Code | skill `migrar-apex <c> <MÓD> [<FORM>]` | `generado/TAREAS_IA.json` (+ modelo, BD) | `<mod>_<form>_manual_pkg.sql`, páginas `<base>+50..99`, `<MÓD>/TRAZABILIDAD_<FORM>.md`, vuelve a `generar` hasta 0 tareas | hecho |
-| 6 | Verificar | Mac | `legacy-extractor cobertura <FORM>.json <TRAZABILIDAD.md>`; sombra (React); navegador | app + trazabilidad | `Faltan (0)`, `Sobran (0)`, `PRUEBAS.md` | en parte: no hay un subcomando `verificar` |
+| 6 | Verificar | Mac | `legacy-extractor verificar <salida> <MÓD> --destino react\|apex --destino-dir clientes/<c>/<destino> [--build]`; sombra; navegador | manifiesto, trazabilidades, `manual/`, sombra | `<MÓD>/VERIFICACION.md` + `.json`, 0 sin diferencias | hecho (12d) |
 | 7 | Levantar | Mac | `scripts/react.sh subir <c>` / `scripts/apex.sh subir <c>` (`bajar` para detener) | `clientes/<c>/react` o `apex` | app en local | hecho |
-| — | Aprender | — | candidatos → catálogo con aprobación | revisión humana | patrones nuevos | **no existe** |
+| 8 | Aprender | Mac | `legacy-extractor patrones proponer <salida> --destino-dir …`; revisión humana; `patrones promover <cid> --capa base\|acselx` | `TRAZABILIDAD_<FORM>.md` a mano + `clasificacion/` | `patrones/candidatos/` → `patrones/<capa>/aprendidos/` + `pruebas/<id>/` | hecho (12f) |
 
 ## Huecos conocidos
 
-- **No hay `verificar` ni `aprender`:** están propuestos en
-  `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md`.
+- **Las formas exactas casi no se repiten:** `proponer` da la forma tal cual; para que un patrón rinda, una persona
+  amplía la firma antes de `promover`.
+- **formstoreact (APEX)** guarda lo resuelto a mano en el `TRAZABILIDAD.md` antiguo, que `generar` no incorpora:
+  `verificar` lo muestra como pendiente.
 - **APEX cubre menos que React:** lookups POST-QUERY, LOV con binds o con varios retornos y criterios/parámetros de
   pantalla salen como tareas para la IA (`sin generador en destino apex`). Un módulo admite 25 pantallas generadas.
 
