@@ -275,7 +275,7 @@ def _procedimiento(id_: str, nombre: str, params: list[dict], codigo: str, usa_m
     return cabecera, "\n".join([origen, cabecera + " IS", *decl, bloque.rstrip()])
 
 
-def _unidad(id_: str, texto: str, usa_mensaje: bool) -> str:
+def texto_unidad(id_: str, texto: str, usa_mensaje: bool) -> str:
     """La unidad tal cual; si usa el mensaje, su variable va tras el primer IS/AS de nivel superior."""
     if usa_mensaje:
         toks, nivel = tokenizar(texto), 0
@@ -326,7 +326,7 @@ def extraer(f: Formulario, plan: dict, bd: dict[str, str]) -> Extraccion:
             continue
         secuencia = any(h.simbolo.upper() == "SECUENCIA" for h in el.codigo.hallazgos)
         if es_unidad:
-            cuerpos_u.append(_unidad(id_, traducido, usa))
+            cuerpos_u.append(texto_unidad(id_, traducido, usa))
             x.elementos[id_] = {"paquete": {"nombre": paquete, "procedimiento": el.nombre.upper(), "parametros": [],
                                             "error": -20000, "secuencia": secuencia, "privada": True}}
             continue
