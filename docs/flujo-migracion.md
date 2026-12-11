@@ -1,94 +1,197 @@
 # Flujo de migración: de Oracle Forms a APEX / React
 
-Recorrido completo de un cliente, desde los binarios `.fmb` hasta la app levantada en local. Estado al
-2026-12-10 (rama `paso-12c`). 
+Paso a paso de un cliente, desde los `.fmb` hasta la app revisada. Comandos desde la raíz de `legacy-extractor`
+(Mac) con `C=clientes/<cliente>`, `S=$C/salida` y `<MÓD>` = módulo de `$C/config/modulos.yaml`.
 
-```mermaid
-flowchart TD
-    F[".fmb / .mmb / .olb / .pll / .rdf<br/>clientes/&lt;c&gt;/fuentes/"]
-    BDC[("BD del cliente<br/>.dmp importado en lx-oracle")]
-
-    subgraph VM["VM con Oracle Forms (ssh forms-vm)"]
-        C0["0 · convertir<br/>convert/convertir.py<br/>frmf2xml · frmcmp_batch script=YES"]
-    end
-
-    subgraph MAC["Mac · legacy-extractor (determinista, sin IA)"]
-        CV["convertidos/<br/>*_fmb.xml · *.pld"]
-        DB["db-extraer<br/>convertidos/bd/&lt;ESQ&gt;.lxbd.json"]
-        A1["1 · todo / analizar<br/>salida/modelo · grafo · docs · migracion · informes"]
-        A2["2 · clasificar<br/>salida/clasificacion/ (catálogo patrones/)"]
-        A3["3 · planificar<br/>salida/plan/&lt;FORM&gt;.json<br/>generado · pendiente_ia · pendiente_humano"]
-    end
-
-    F --> C0 --> CV --> A1
-    BDC --> DB --> A1
-    A1 --> A2 --> A3
-    A1 -.-> INF["informe-migracion (skill)<br/>alcance, riesgos, estimación"]
-
-    subgraph R["Rama React + NestJS"]
-        R4["4 · generar --destino react<br/>react/&lt;MÓD&gt;/generado/ · TAREAS_IA.json<br/>manual/&lt;form&gt;/reglas.ts"]
-        R5["5 · migrar-react (skill IA)<br/>solo TAREAS_IA.json → manual/&lt;form&gt;/reglas.ts"]
-        R6["6 · verificar<br/>VERIFICACION.md · sombra · navegador"]
-        R7["scripts/react.sh subir &lt;cliente&gt;"]
-        R4 --> R5 --> R6 --> R7
-    end
-
-    subgraph AP["Rama APEX 26.2"]
-        P4["4 · generar --destino apex<br/>páginas listado + modal · TAREAS_IA.json<br/>&lt;mod&gt;_&lt;form&gt;_manual_pkg.sql"]
-        P5["5 · migrar-apex (skill IA)<br/>manual_pkg · páginas base+50..99"]
-        P6["6 · verificar<br/>VERIFICACION.md · apex validate · navegador"]
-        P7["scripts/apex.sh subir &lt;cliente&gt;"]
-        P4 --> P5 --> P6 --> P7
-    end
-
-    A3 --> R4
-    A3 --> P4
-    R6 --> H["Revisión humana<br/>contra el Forms de la VM"]
-    P6 --> H
-    H --> L["aprender: patrones proponer → revisión → promover"]
-    L --> A2
+```
+convertir ─► analizar ─► [informe] ─► clasificar ─► planificar ─► generar ─► completar (IA) ─► verificar ─► revisión humana
+   VM          Mac       Claude Code      Mac           Mac          Mac        Claude Code        Mac        Mac + VM
+                                          ▲                                                                     │
+                                          └──────── aprender (candidatos → catálogo, con aprobación humana) ◄───┘
 ```
 
-Las flechas punteadas son conexiones opcionales.
+| # | Paso | Dónde |
+|---|---|---|
+| 0 | Preparar fuentes | Mac |
+| 1 | Convertir | **VM** (`ssh forms-vm-oracle`) |
+| 2 | Traer lo convertido + instantánea de BD | Mac |
+| 3 | Analizar | Mac |
+| 3b | Informe de migración (opcional, recomendado) | Mac, Claude Code |
+| 4 | Clasificar | Mac |
+| 5 | Planificar | Mac |
+| 6 | Crear la app destino (una vez por cliente) | Mac |
+| 7 | Generar | Mac |
+| 8 | Completar (IA) | Mac, Claude Code |
+| 9 | Verificar | Mac |
+| 10 | Levantar | Mac |
+| 11 | Revisión humana | Mac (app nueva) + **VM** (Forms original) |
+| 12 | Aprender | Mac |
 
-## Pasos
+## 0. Preparar fuentes (Mac)
 
-| # | Paso | Dónde | Comando / pieza | Entra | Sale | Estado |
-|---|---|---|---|---|---|---|
-| 0 | Convertir | VM Forms | `convert/convertir.py` (`legacy-extractor convertir`) | `.fmb/.mmb/.olb/.pll` | XML de frmf2xml, `.pld` en `convertidos/` | hecho (`.rdf` sin Reports en la VM) |
-| — | BD | Mac | `docs/guia-bd-cliente-local.md`, `legacy-extractor db-extraer` | `.dmp` del cliente | esquema en `lx-oracle`, `<ESQ>.lxbd.json` | hecho |
-| 1 | Analizar | Mac | `legacy-extractor todo --entrada … --salida … --modulos …` | `convertidos/` (+ instantánea BD) | `modelo/`, `grafo/`, `docs/`, `migracion/`, `informes/` | hecho |
-| 1b | Validar | Mac | `legacy-extractor validar-modelo <salida>` | `modelo/` | ok / errores | hecho |
-| 1c | Informe | Mac | skill `informe-migracion` | `informes/<MÓD>/` | informe para el cliente | hecho |
-| 2 | Clasificar | Mac | `legacy-extractor clasificar <salida> [--cliente]` | `modelo/` + `patrones/` | `clasificacion/` | hecho (12b) |
-| 3 | Planificar | Mac | `legacy-extractor planificar <salida> --cliente clientes/<c>/config` | `modelo/` + `clasificacion/` | `plan/<FORM>.json` | hecho (12c, rama `paso-12c`) |
-| 4R | Generar React | Mac | `legacy-extractor generar <salida> <MÓD> --destino react --destino-dir clientes/<c>/react` | `plan/` | `generado/`, `TAREAS_IA.json`, `manual/` | hecho (12c) |
-| 4A | Generar APEX | Mac | `legacy-extractor generar <salida> <MÓD> --destino apex --destino-dir clientes/<c>/apex` | `plan/` | páginas listado + modal, menú, LOV, `generado/`, `TAREAS_IA.json`, `<MÓD>/sql/<mod>_<form>_manual_pkg.sql` | hecho (piloto formstoreact importado) |
-| 5R | Completar React | Claude Code | skill `migrar-react <c> <MÓD> [<FORM>]` | `generado/TAREAS_IA.json` (+ modelo, BD) | `manual/<form>/reglas.ts`, `<MÓD>/TRAZABILIDAD_<FORM>.md`, vuelve a `generar` hasta 0 tareas | hecho |
-| 5A | Completar APEX | Claude Code | skill `migrar-apex <c> <MÓD> [<FORM>]` | `generado/TAREAS_IA.json` (+ modelo, BD) | `<mod>_<form>_manual_pkg.sql`, páginas `<base>+50..99`, `<MÓD>/TRAZABILIDAD_<FORM>.md`, vuelve a `generar` hasta 0 tareas | hecho |
-| 6 | Verificar | Mac | `legacy-extractor verificar <salida> <MÓD> --destino react\|apex --destino-dir clientes/<c>/<destino> [--build]`; sombra; navegador | manifiesto, trazabilidades, `manual/`, sombra | `<MÓD>/VERIFICACION.md` + `.json`, 0 sin diferencias | hecho (12d) |
-| 7 | Levantar | Mac | `scripts/react.sh subir <c>` / `scripts/apex.sh subir <c>` (`bajar` para detener) | `clientes/<c>/react` o `apex` | app en local | hecho |
-| 8 | Aprender | Mac | `legacy-extractor patrones proponer <salida> --destino-dir …`; revisión humana; `patrones promover <cid> --capa base\|acselx` | `TRAZABILIDAD_<FORM>.md` a mano + `clasificacion/` | `patrones/candidatos/` → `patrones/<capa>/aprendidos/` + `pruebas/<id>/` | hecho (12f) |
+Dejar en `$C/fuentes/` solo lo que se migra: `forms/*.fmb`, `librerias/*.pll` y `.olb` adjuntas, `menus/*.mmb`
+(`reportes/*.rdf` si hay Reports). Copias, nunca los originales del cliente.
+Definir los módulos en `$C/config/modulos.yaml` y los bloques especiales en `$C/config/generacion.yaml`.
 
-### Extracción a paquetes de BD (paso 12e, opcional)
+## 1. Convertir (VM)
 
-Con `extraer_paquetes: true` en `clientes/<c>/config/generacion.yaml`, `planificar` saca a `plan/paquetes/LX_<FORM>.pks/.pkb`
-los triggers y unidades que solo trabajan con datos (SQL estático, llamadas a la BD, ítems como parámetros;
-`MESSAGE` + `RAISE FORM_TRIGGER_FAILURE` → `RAISE_APPLICATION_ERROR(-20000, …)`); cada elemento del plan dice
-`paquete` o `paquete_descartado: <regla>`. `generar` copia el paquete a `<MÓD>/sql/` y pasa la firma a
-`TAREAS_IA.json`; la skill solo conecta la llamada. `sombra/lx_paquetes.py <salida> <FORM>` lo compila en `lx-oracle`
-y compara caso a caso con el código original (`plan/paquetes/RESULTADOS_PAQUETE_<FORM>.md`, salida = diferencias).
-Viene desactivado: crear `LX_<FORM>` en el esquema de un cliente lo aprueba su DBA.
+Binarios → texto: `.fmb/.mmb/.olb` → XML (frmf2xml), `.pll` → `.pld` (frmcmp_batch). Reanudable por sha256.
+
+Se ejecuta como usuario **`oracle`** (dueño de Forms en la VM; `mario` no tiene permiso sobre las herramientas).
+No usar `sudo`: borra `FORMS_INSTANCE` y deja `convertidos/` con dueño root.
+
+```bash
+# Mac: copiar el conversor y las fuentes
+ssh forms-vm-oracle 'rm -rf /u01/lx/<cliente> && mkdir -p /u01/lx/<cliente>'
+scp -r convert $C/fuentes forms-vm-oracle:/u01/lx/<cliente>/
+# VM (como oracle)
+ssh forms-vm-oracle
+cd /u01/lx/<cliente>
+export FORMS_INSTANCE=/u01/app/oracle/config/forms_builder_19
+FORMS_PATH=$PWD/fuentes/librerias ./convert/convertir.sh --entrada fuentes --salida convertidos --dry-run
+FORMS_PATH=$PWD/fuentes/librerias ./convert/convertir.sh --entrada fuentes --salida convertidos
+```
+
+Verificado el 2026-12-11 con FIANZAS de La Regional: 8 ok, 0 con problemas.
+
+Revisar `convertidos/manifest_conversion.json` y `convertidos/logs/`. Los `.rdf` no se convierten en esta VM
+(no tiene Reports). Detalle: [VM_ORACLE_FORMS.md](VM_ORACLE_FORMS.md).
+
+## 2. Traer lo convertido + instantánea de BD (Mac)
+
+```bash
+scp -r forms-vm-oracle:/u01/lx/<cliente>/convertidos $C/
+mkdir -p $C/convertidos/bd && cp $C/fuentes/bd/*.lxbd.json $C/convertidos/bd/
+```
+
+La instantánea `<ESQ>.lxbd.json` describe tablas, columnas y paquetes. Si no existe, se saca de la BD con
+`.venv/bin/legacy-extractor db-extraer --salida $C/convertidos/bd --esquemas <ESQ>` (`LX_DB_*` en `.env`; importar
+el volcado: [guia-bd-cliente-local.md](guia-bd-cliente-local.md)).
+
+## 3. Analizar (Mac)
+
+Modelo canónico JSON + grafo, documentación, propuesta de migración e informes. Determinista, con caché.
+
+```bash
+.venv/bin/legacy-extractor todo --entrada $C/convertidos --salida $S --modulos $C/config/modulos.yaml
+.venv/bin/legacy-extractor validar-modelo $S
+```
+
+Sale: `$S/modelo/`, `grafo/`, `docs/`, `migracion/`, `informes/`.
+
+### 3b. Informe de migración (Mac, Claude Code) — opcional, recomendado
+
+Es el informe de alcance, riesgos y estimación de horas para el cliente. Conviene hacerlo antes de
+seguir, porque sus preguntas abiertas (componentes que faltan en la entrada, librerías estándar,
+roles) pueden cambiar el alcance y la estimación.
+
+```
+/informe-migracion $S <MÓDULO>     # → $C/informes/INFORME_<MÓDULO>.md
+/informe-migracion $S CLIENTE      # → $C/informes/INFORME_CLIENTE.md (todos los módulos)
+```
+
+La skill solo lee `$S/informes/` y escribe fuera de `$S`, porque cada ejecución de `todo` borra y
+reescribe esa carpeta. Las horas salen de `data/estimacion.yaml` (SUPUESTO: sin calibrar).
+
+## 4. Clasificar (Mac)
+
+Cada trigger y unidad del formulario se compara con el catálogo `patrones/` (base → acselx → cliente).
+
+```bash
+.venv/bin/legacy-extractor clasificar $S --cliente $C/config
+```
+
+Sale: `$S/clasificacion/` (`<FORM>.json`, `RESUMEN.md`).
+
+## 5. Planificar (Mac)
+
+Plan neutral por formulario: cada elemento queda `generado`, `pendiente_ia` o `pendiente_humano`.
+
+```bash
+.venv/bin/legacy-extractor planificar $S --cliente $C/config
+```
+
+Sale: `$S/plan/<FORM>.json` (y `plan/paquetes/` si `extraer_paquetes: true`; ver abajo).
+
+## 6. Crear la app destino (Mac, una vez por cliente)
+
+`generar` necesita que exista `$C/react/aplicacion/` o `$C/apex/aplicacion/`. La crea el paso 2 de la skill
+(`migrar-react` / `migrar-apex`) a partir de `react/plantillas/aplicacion/` o `apex/plantillas/aplicacion/`.
+
+## 7. Generar (Mac)
+
+Código desde el plan (solo patrones verificados y metadatos del modelo); lo no reconocido va a `TAREAS_IA.json`.
+
+```bash
+.venv/bin/legacy-extractor generar $S <MÓD> --destino react --cliente $C/config --destino-dir $C/react
+.venv/bin/legacy-extractor generar $S <MÓD> --destino apex  --cliente $C/config --destino-dir $C/apex
+```
+
+Reescribe siempre `generado/`; nunca toca lo manual (`manual/<form>/reglas.ts` en React;
+`<mod>_<form>_manual_pkg.sql` y páginas `<base>+50..99` en APEX).
+
+## 8. Completar con IA (Mac, Claude Code)
+
+La skill resuelve solo las tareas de `TAREAS_IA.json`, escribe `TRAZABILIDAD_<FORM>.md` y vuelve a `generar` hasta
+0 tareas.
+
+```
+/migrar-react <cliente> <MÓD> [<FORM>]
+/migrar-apex  <cliente> <MÓD> [<FORM>]
+```
+
+## 9. Verificar (Mac)
+
+Cobertura del plan, tareas cerradas, trazabilidad, archivos del manifiesto y sombra leída.
+
+```bash
+.venv/bin/legacy-extractor verificar $S <MÓD> --destino react --destino-dir $C/react [--build]
+.venv/bin/legacy-extractor cobertura $S/modelo/formulario/<FORM>.json $C/react/<MÓD>/TRAZABILIDAD_<FORM>.md
+```
+
+Sale: `<MÓD>/VERIFICACION.md` y `.json`. Código de salida 0 = sin diferencias, 1 = diferencias, 2 = error.
+
+## 10. Levantar (Mac)
+
+Requiere la BD local `lx-oracle` (`colima start`; `docker compose --env-file .env -f docker/compose.yaml up -d`).
+
+```bash
+scripts/react.sh subir <cliente>    # o: scripts/apex.sh subir <cliente>
+scripts/react.sh bajar              # al terminar
+```
+
+Detalle: [guia-react-local.md](guia-react-local.md), [guia-apex-local.md](guia-apex-local.md).
+
+## 11. Revisión humana (Mac + VM)
+
+- **Sombra** (Mac): `<MÓD>/sombra/sombra_<form>.py` ejecuta el mismo caso por PL/SQL (camino legado) y por la API;
+  debe dar 0 diferencias. La escribe la skill del paso 8.
+- **Navegador** (Mac): recorrer `<MÓD>/PRUEBAS.md` en la app nueva.
+- **Forms original** (VM): abrir el mismo formulario en el runtime ([guia-forms-runtime.md](guia-forms-runtime.md))
+  y comparar.
+
+## 12. Aprender (Mac)
+
+Lo resuelto a mano que se repite se convierte en patrón; la próxima vez lo genera `generar`, sin IA.
+
+```bash
+.venv/bin/legacy-extractor patrones proponer $S --destino-dir $C/react     # → patrones/candidatos/<cid>/
+# revisión humana del candidato (ampliar la firma si hace falta)
+.venv/bin/legacy-extractor patrones promover <cid> --capa base|acselx      # → patrones/<capa>/aprendidos/
+```
+
+Luego se repite desde el paso 4.
+
+## Extracción a paquetes de BD (opcional)
+
+Con `extraer_paquetes: true` en `generacion.yaml`, `planificar` saca a `plan/paquetes/LX_<FORM>.pks/.pkb` la lógica
+que solo trabaja con datos; `generar` la copia a `<MÓD>/sql/` y `scripts/apex.sh` la compila.
+`.venv/bin/python sombra/lx_paquetes.py $S <FORM>` comprueba la equivalencia en `lx-oracle`. Viene desactivado:
+crear `LX_<FORM>` en el esquema del cliente lo aprueba su DBA.
 
 ## Huecos conocidos
 
-- **Las formas exactas casi no se repiten:** `proponer` da la forma tal cual; para que un patrón rinda, una persona
-  amplía la firma antes de `promover`.
-- **APEX cubre menos que React:** lookups POST-QUERY, LOV con binds o con varios retornos y criterios/parámetros de
-  pantalla salen como tareas para la IA (`sin generador en destino apex`). Un módulo admite 25 pantallas generadas.
-
-## Más detalle
-
-- Comandos con tiempos reales (La Regional): `docs/guia-levantar-local.md` §3.
-- Entornos: `docs/guia-apex-local.md`, `docs/guia-react-local.md`, `docs/VM_ORACLE_FORMS.md`.
-- Diseño del pipeline híbrido: `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md`.
+- `.rdf` (Reports): sin conversión en la VM actual.
+- APEX cubre menos que React: lookups POST-QUERY, LOV con binds o varios retornos y parámetros de pantalla salen
+  como tareas para la IA.
+- Las formas exactas casi no se repiten: para que un patrón rinda, una persona amplía la firma antes de `promover`.
