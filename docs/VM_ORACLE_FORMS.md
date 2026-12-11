@@ -10,27 +10,26 @@ archivo: solo biblioteca estándar, compatible con Python 3.6.
 |---|---|
 | Hipervisor | UTM en la Mac (emulación x86_64) |
 | Sistema | Oracle Linux 8.9 x86_64 |
-| Oracle | Forms 12.2.1.4 **Standalone Forms Builder** (sin WebLogic, sin Reports, sin BD) |
-| JDK | 8u202 en `/u01/app/oracle/product/jdk8` |
-| `ORACLE_HOME` | `/u01/app/oracle/product/fmw` |
-| Instancia de Forms | `/u01/app/oracle/config/forms_builder` |
+| Oracle | Forms 12.2.1.19 **Standalone Forms Builder** (sin WebLogic, sin Reports, sin BD); hasta 2026-12-11 fue 12.2.1.4 |
+| JDK | 8u513 en `/u01/app/oracle/product/jdk1.8.0_513` (el runtime de Forms usa aparte 8u202 en `jdk8`) |
+| `ORACLE_HOME` | `/u01/app/oracle/product/fmw19` |
+| Instancia de Forms | `/u01/app/oracle/config/forms_builder_19` |
+| `_JAVA_OPTIONS` | `-XX:UseAVX=0 -XX:-TieredCompilation` (en `.bashrc`; sin esto la JVM da SIGILL en la emulación) |
 | Python | `/usr/bin/python3` 3.6.8 (el del sistema) |
 | Paquetes extra | `motif` (`libXm.so.4`) y `libXp` (`libXp.so.6`), del repositorio `ol8_appstream` |
 
 Con esta VM se verificaron frmf2xml (.fmb/.mmb/.olb → XML), frmxml2f (XML → binario, para
 fixtures) y frmcmp_batch (.pll → .pld).
 
-**Forms 12.2.1.19 (2026-12-11).** Segundo Oracle Home para módulos guardados con 12.2.1.19, que
-frmf2xml 12.2.1.4 no abre ("Failed to load fmb"). Standalone Forms Builder en
-`/u01/app/oracle/product/fmw19`, JDK 8u513 en `/u01/app/oracle/product/jdk1.8.0_513`, instancia
-`/u01/app/oracle/config/forms_builder_19`. `.bashrc` sigue en 12.2.1.4; para usar 12.2.1.19:
-`source /u01/app/oracle/config/forms_builder_19/env.sh` (fija `ORACLE_HOME`, `JAVA_HOME`,
-`FORMS_BUILDER_HOME` y `_JAVA_OPTIONS`). Instalación, en silencio y sin GUI:
+**Forms 12.2.1.19 (2026-12-11).** Reemplazó a 12.2.1.4, que no abre los módulos guardados con
+12.2.1.19 ("Failed to load fmb"); 12.2.1.4 se desinstaló con `oui/bin/deinstall.sh -silent`.
+`.bashrc` y `.bash_profile` de `oracle` ya cargan 12.2.1.19; `forms_builder_19/env.sh` hace lo
+mismo para una sesión que no los lea. Instalación, en silencio y sin GUI:
 
 ```bash
 export _JAVA_OPTIONS="-XX:UseAVX=0 -XX:-TieredCompilation"   # sin esto la JVM 8u513 da SIGILL en UTM
 ./fmw_12.2.1.19.0_fr_linux64.bin -silent -responseFile forms19.rsp \
-  -invPtrLoc /u01/app/oracle/product/fmw/oraInst.loc \
+  -invPtrLoc /u01/app/oracle/product/fmw_runtime/oraInst.loc \
   -jreLoc /u01/app/oracle/product/jdk1.8.0_513 -ignoreSysPrereqs
 # forms19.rsp: ORACLE_HOME=.../fmw19, INSTALL_TYPE=Standalone Forms Builder, DECLINE_SECURITY_UPDATES=true
 /u01/app/oracle/product/fmw19/forms/common/bin/config_builder.sh autoconfig \
