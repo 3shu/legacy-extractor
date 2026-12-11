@@ -147,3 +147,6 @@ sintéticos en `tests/`. Tampoco compara efectos de DML (filas modificadas): sol
 - Exigir SQL para extraer (excluye `ORDER_ITEMS.QUANTITY.WHEN-VALIDATE-ITEM` de ORDERS).
 - Prueba de equivalencia en `sombra/` y no como subcomando del extractor (necesita DDL y red).
 - `verificar` no lee `RESULTADOS_PAQUETE_*.md` en esta vuelta.
+- Revisión final (2026-12-11): toda escritura es `IN OUT` (no `OUT`, §3.2), porque una escritura condicional que no
+  ocurre dejaría el ítem en NULL; RETURN/GOTO/EXIT entre MESSAGE y RAISE descartan (`mensaje_sin_raise`). Si el
+  procedimiento falla, los cambios previos a los ítems no vuelven (Forms los conservaba): lo dicen las skills.

@@ -21,6 +21,8 @@ MAX_IDENT = 30
 _RAISE_APP = "RAISE_APPLICATION_ERROR(-20000, v_lx_mensaje)"
 _ABREN = {"BEGIN", "IF", "LOOP", "CASE"}
 _CORTAN = {"ELSE", "ELSIF", "WHEN", "EXCEPTION"}
+# Saltos que pueden evitar el RAISE en cualquier nivel: el MESSAGE se mostraría y el trigger acabaría bien.
+_SALTAN = {"RETURN", "GOTO", "EXIT"}
 
 
 def nombre_corto(nombre: str) -> str:
@@ -67,6 +69,8 @@ def _raise_en_mismo_nivel(sig: list[Token], desde: int) -> bool:
     for j in range(desde, len(sig)):
         p = _palabra(sig[j])
         tras_end = j > 0 and _palabra(sig[j - 1]) == "END"
+        if p in _SALTAN:
+            return False
         if p == "END":
             if nivel == 0:
                 return False
@@ -223,7 +227,9 @@ def _parametros(el, f: Formulario, plan: dict) -> list[dict]:
     for ref, acc in accesos.items():
         bloque, _, item = ref.rpartition(".")
         nombre = f"p_{item}" if cortos.count(item) == 1 else f"p_{bloque}_{item}"
-        modo = {frozenset({"lectura"}): "IN", frozenset({"escritura"}): "OUT"}.get(frozenset(acc), "IN OUT")
+        # Toda escritura es IN OUT: con OUT, una escritura que no ocurre (condicional) dejaría el ítem en NULL,
+        # y Forms lo conserva (revisión final 12e; desvía de la spec §3.2, que pedía OUT si solo se escribe).
+        modo = "IN" if acc == {"lectura"} else "IN OUT"
         it = items.get(ref)
         tabla, columna = campos.get(ref, (None, None))
         res.append({"nombre": nombre_corto(nombre).lower(), "item": ref, "modo": modo,

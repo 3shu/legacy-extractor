@@ -118,7 +118,8 @@ def test_cargar_bd():
 
 def test_modos():
     p = {x["item"]: x for x in _extraccion().elementos["TRIGGER:B01.CODIGO.WHEN-VALIDATE-ITEM"]["paquete"]["parametros"]}
-    assert (p["B01.CODIGO"]["modo"], p["B01.PRECIO"]["modo"], p["B01.TOTAL"]["modo"]) == ("IN OUT", "OUT", "IN OUT")
+    assert (p["B01.CODIGO"]["modo"], p["B01.PRECIO"]["modo"], p["B01.TOTAL"]["modo"]) == ("IN OUT", "IN OUT", "IN OUT")
+    assert len(p) == 3  # :B01.TOTAL leído y escrito: un solo parámetro
     assert {k: p["B01.CODIGO"][k] for k in ("nombre", "tipo", "tabla", "columna")} == \
         {"nombre": "p_codigo", "tipo": "NUMBER", "tabla": "LX_PRODUCTOS", "columna": "CODIGO"}
 
@@ -213,3 +214,16 @@ def test_compila_en_lx_oracle():
         cur.execute(texto.rstrip().removesuffix("/").rstrip())
     cur.execute("SELECT type, line, text FROM all_errors WHERE owner = 'LX_SINT' AND name = 'LX_SINT_PKG' ORDER BY 1, 2")
     assert cur.fetchall() == []
+
+
+def test_return_goto_exit_cortan_el_mensaje():
+    assert traducir_errores("MESSAGE('a'); IF x THEN RETURN; END IF; RAISE FORM_TRIGGER_FAILURE;") is None
+    assert traducir_errores("MESSAGE('a'); RETURN; RAISE FORM_TRIGGER_FAILURE;") is None
+    assert traducir_errores("LOOP MESSAGE('a'); EXIT; RAISE FORM_TRIGGER_FAILURE; END LOOP;") is None
+    assert traducir_errores("MESSAGE('a'); GOTO fin; RAISE FORM_TRIGGER_FAILURE;") is None
+
+
+def test_escritura_condicional_conserva_el_item():
+    # Forms conserva el valor del ítem si la escritura no ocurre: toda escritura es IN OUT, nunca OUT.
+    ps = [p for v in _extraccion().elementos.values() if "paquete" in v for p in v["paquete"]["parametros"]]
+    assert ps and all(p["modo"] in ("IN", "IN OUT") for p in ps)

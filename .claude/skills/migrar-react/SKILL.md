@@ -71,6 +71,10 @@ Salida en `clientes/<cliente>/react/` (ver convenciones): `aplicacion/` (la úni
    `parametros` (modo IN/OUT/IN OUT); ORA-20000 se muestra como error con su texto. El paquete ya está en
    `<MÓDULO>/sql/` (`LX_<FORM>.pks/.pkb`, copiado por `generar`). Fila de trazabilidad: `<id>` → la llamada.
    Una tarea con `paquete.privada` (unidad privada del paquete) no lleva llamada: fila `migrado` → el paquete.
+   El paquete hay que instalarlo en el esquema de la BD de la app antes de conectar la llamada (SQLcl como
+   dueño del esquema: `@<MÓDULO>/sql/LX_<FORM>.pks` y `.pkb`, sin errores en `user_errors`); `react.sh` no lo instala.
+   Si el procedimiento falla (ORA-20000 u otro), sus parámetros no vuelven: los ítems que el original había
+   cambiado antes del RAISE quedan como estaban (Forms los conservaba); anotarlo en la fila si importa.
 5. **Volver a generar** hasta `0 tareas`: `generar` copia las filas a mano en `generado/TRAZABILIDAD_<FORM>.md` y
    las quita de `TAREAS_IA.json`. En `api/` y `web/`: `npm run build && npm test` en verde (Jest de cada regla de
    `manual/`).

@@ -70,6 +70,8 @@ Salida en `clientes/<cliente>/apex/` (ver convenciones): `aplicacion/` (APEXlang
    `parametros` (modo IN/OUT/IN OUT); ORA-20000 se muestra como error con su texto. El paquete ya está en
    `<MÓDULO>/sql/` (`LX_<FORM>.pks/.pkb`, copiado por `generar`). Fila de trazabilidad: `<id>` → la llamada.
    Una tarea con `paquete.privada` (unidad privada del paquete) no lleva llamada: fila `migrado` → el paquete.
+   Si el procedimiento falla (ORA-20000 u otro), sus parámetros no vuelven: los ítems que el original había
+   cambiado antes del RAISE quedan como estaban (Forms los conservaba); anotarlo en la fila si importa.
    **Máximo 3 ciclos fallidos de `apex validate` por página manual**; después, salida de escape: la página se quita
    de `aplicacion/`, el `.apx` y los errores van a `PENDIENTES.md` y la fila queda `pendiente`. No se arma en el
    App Builder. `apex export` no se ejecuta sobre `aplicacion/` (lo generado es la fuente); para comparar, se
