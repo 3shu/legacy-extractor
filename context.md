@@ -833,7 +833,9 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
     (`version_herramienta` del manifiesto dice "12.2.1" para 12.2.1.4 y 12.2.1.19: no las distingue). `todo`: 3 archivos,
     0 errores, 4 artefactos válidos. `clasificar` (sin `--cliente`): triggers 55,2 % reconocidos (13,3 % de las líneas),
     unidades 6,1 % (5,3 %). `/u01/lx/piramide` borrado en la VM.
-  - Sin probar: frmcmp_batch 12.2.1.19 (.pll → .pld).
+  - frmcmp_batch 12.2.1.19 vía `convertir.py`: `libacsel.pll` de La Regional → `.pld` idéntico byte a byte al de 12.2.1.4.
+  - Decisión (Mario): si 12.2.1.19 funciona, conviene dejar una sola versión en la VM. Pendiente: retirar el home
+    12.2.1.4 (`fmw` + `forms_builder`) y apuntar `.bashrc` a 12.2.1.19; el runtime (`fmw_runtime`, 12.2.1.4) es aparte.
 
 - **Paso 12b (2026-12-09): motor de firmas, catálogo y `clasificar`** (pendiente de aprobación).
   - `src/legacy_extractor/patrones/` (firma, catalogo, clasificar), subcomando `clasificar`, catálogo en

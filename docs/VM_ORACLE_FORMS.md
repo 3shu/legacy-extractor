@@ -38,7 +38,7 @@ export _JAVA_OPTIONS="-XX:UseAVX=0 -XX:-TieredCompilation"   # sin esto la JVM 8
 ```
 
 frmf2xml 12.2.1.19 sobre los 6 `.fmb` de `../muestras-xml` da XML idénticos a los de 12.2.1.4
-salvo `<Module version="122011900">`. frmcmp_batch 12.2.1.19 sin probar. **No tiene rwconverter**: los `.rdf` deben convertirse
+salvo `<Module version="122011900">`. frmcmp_batch 12.2.1.19 (`libacsel.pll` de La Regional): `.pld` idéntico. **No tiene rwconverter**: los `.rdf` deben convertirse
 en una instalación con Oracle Reports 12.2.1.x (la del cliente). Reports 14c no existe
 (ver `context.md` §5).
 
