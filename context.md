@@ -49,6 +49,7 @@ cliente solo recibe el resultado. Uso comercial: migración por módulos para as
 | APEX local (paso 11) | APEX 26.2.0 en FREEPDB1 de `lx-oracle`; ORDS 26.3.2 en `lx-ords` (`http://localhost:8080/ords/`); workspace `LX_MIGRA` (APP_DATA); SQLcl 26.3.2 en `/Users/3shumac/Documents/apps/oracle/sqlcl/bin/sql`. Guía: `docs/guia-apex-local.md`; instalación: `docker/apex/instalar_apex.sh` |
 | Repositorio WebLogic | Contenedor `lx-formsrepo` (`gvenzl/oracle-free:23` completa), volumen `lx-formsrepo-data`, puerto 1523. Fuera de `docker/compose.yaml`; **borrar su volumen rompe el dominio de la VM** (`docs/guia-forms-runtime.md`) |
 | VM del usuario | `ssh forms-vm` (192.168.64.3), Oracle Linux 8.9 x86_64 en UTM (emulación), Forms 12.2.1.4 Standalone Forms Builder. Sin base de datos ni Reports (ver §7) |
+| Forms 12.2.1.19 en la VM | Standalone Forms Builder en `/u01/app/oracle/product/fmw19`, JDK 8u513, instancia `/u01/app/oracle/config/forms_builder_19`; activar con `source …/forms_builder_19/env.sh` (`.bashrc` sigue en 12.2.1.4). Ver `docs/VM_ORACLE_FORMS.md` |
 | Acceso de Claude Code a la VM | `ssh forms-vm-oracle` (usuario `oracle`, llave dedicada, sin sudo). Variables de Forms cargadas en `~/.bashrc` |
 
 ```bash
@@ -803,7 +804,7 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
     (casi todos de 1 formulario). Detalle menor: el aviso de fusión de MANTRAPRO muestra `manrapro_fmb.xml` dos veces
     porque `mantrapro_fmb.xml` (idéntico) salió de la caché con el origen del primero.
   - Pirámide: los 3 `.fmb` guardados con Forms **12.2.1.19** → frmf2xml 12.2.1.4 da "Failed to load fmb" (no es por
-    librerías: se probó con FORMS_PATH de La Regional); el lector binario tampoco los lee. Pendiente: actualizar la VM.
+    librerías: se probó con FORMS_PATH de La Regional); el lector binario tampoco los lee. Resuelto el 2026-12-11 con Forms 12.2.1.19 en la VM (ver abajo).
   - Salidas en `clientes/<cliente>/convertidos` y `clientes/<cliente>/salida`; `/u01/lx/<cliente>` borrado en la VM.
 
 - **2026-12-09 (cont.): corrección del extractor, alcance y módulos de La Regional** (aprobado por Mario).
@@ -817,6 +818,18 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
     artefactos válidos. Herencia: 3.067 resueltos desde el padre, 92 vacíos en el padre, 3 sin resolver. 4
     formularios marcados por objetos de grupo ausentes (AUTORIZA, CARGAMAS, LOGPOLIZA, MOPINTMA). `comparar` con
     una segunda ejecución sin caché: sin diferencias. 16 módulos de negocio; 44 formularios en SIN_ASIGNAR.
+
+- **2026-12-11: Forms 12.2.1.19 en la VM** (aprobado por Mario).
+  - Instalado en silencio un segundo Oracle Home (`fmw19`, Standalone Forms Builder, JDK 8u513) junto al 12.2.1.4,
+    que queda intacto; instancia con `config_builder.sh autoconfig formBuilderInstance=…`. Primer intento: SIGILL de
+    la JVM 8u513 bajo emulación → se repitió con `_JAVA_OPTIONS="-XX:UseAVX=0 -XX:-TieredCompilation"` (ya conocido
+    del runtime). Quedan 13 GB libres en la VM.
+  - frmf2xml 12.2.1.19: los 3 `.fmb` de Pirámide convierten (antes "Failed to load fmb"); con los 6 de formstoreact
+    el XML es idéntico al de 12.2.1.4 salvo `version="122011900"`. `todo` sobre los 3 de Pirámide: 0 errores,
+    confianza alta, `validar-modelo` OK; herencia sin resolver de `FRMACSEL`/`STDACSEL` (faltan sus `.fmb`/`.olb`).
+  - La Regional, módulo FIANZAS (CONTFIAN, FIRMFIAN, HOJAFIAN, PLANFIAN, guardados con 12.2.1.4, `FORMS_PATH` =
+    `fuentes/librerias`): frmf2xml 12.2.1.19 sin avisos y XML idéntico al de `convertidos/` salvo `version`.
+  - Sin probar: frmcmp_batch 12.2.1.19 (.pll → .pld) y `convertir.py` con `env.sh` de 12.2.1.19.
 
 - **Paso 12b (2026-12-09): motor de firmas, catálogo y `clasificar`** (pendiente de aprobación).
   - `src/legacy_extractor/patrones/` (firma, catalogo, clasificar), subcomando `clasificar`, catálogo en

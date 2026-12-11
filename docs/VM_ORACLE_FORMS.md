@@ -18,7 +18,27 @@ archivo: solo biblioteca estándar, compatible con Python 3.6.
 | Paquetes extra | `motif` (`libXm.so.4`) y `libXp` (`libXp.so.6`), del repositorio `ol8_appstream` |
 
 Con esta VM se verificaron frmf2xml (.fmb/.mmb/.olb → XML), frmxml2f (XML → binario, para
-fixtures) y frmcmp_batch (.pll → .pld). **No tiene rwconverter**: los `.rdf` deben convertirse
+fixtures) y frmcmp_batch (.pll → .pld).
+
+**Forms 12.2.1.19 (2026-12-11).** Segundo Oracle Home para módulos guardados con 12.2.1.19, que
+frmf2xml 12.2.1.4 no abre ("Failed to load fmb"). Standalone Forms Builder en
+`/u01/app/oracle/product/fmw19`, JDK 8u513 en `/u01/app/oracle/product/jdk1.8.0_513`, instancia
+`/u01/app/oracle/config/forms_builder_19`. `.bashrc` sigue en 12.2.1.4; para usar 12.2.1.19:
+`source /u01/app/oracle/config/forms_builder_19/env.sh` (fija `ORACLE_HOME`, `JAVA_HOME`,
+`FORMS_BUILDER_HOME` y `_JAVA_OPTIONS`). Instalación, en silencio y sin GUI:
+
+```bash
+export _JAVA_OPTIONS="-XX:UseAVX=0 -XX:-TieredCompilation"   # sin esto la JVM 8u513 da SIGILL en UTM
+./fmw_12.2.1.19.0_fr_linux64.bin -silent -responseFile forms19.rsp \
+  -invPtrLoc /u01/app/oracle/product/fmw/oraInst.loc \
+  -jreLoc /u01/app/oracle/product/jdk1.8.0_513 -ignoreSysPrereqs
+# forms19.rsp: ORACLE_HOME=.../fmw19, INSTALL_TYPE=Standalone Forms Builder, DECLINE_SECURITY_UPDATES=true
+/u01/app/oracle/product/fmw19/forms/common/bin/config_builder.sh autoconfig \
+  formBuilderInstance=/u01/app/oracle/config/forms_builder_19
+```
+
+frmf2xml 12.2.1.19 sobre los 6 `.fmb` de `../muestras-xml` da XML idénticos a los de 12.2.1.4
+salvo `<Module version="122011900">`. frmcmp_batch 12.2.1.19 sin probar. **No tiene rwconverter**: los `.rdf` deben convertirse
 en una instalación con Oracle Reports 12.2.1.x (la del cliente). Reports 14c no existe
 (ver `context.md` §5).
 
