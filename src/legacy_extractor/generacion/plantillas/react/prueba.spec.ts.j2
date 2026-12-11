@@ -1,0 +1,59 @@
+// Generado por legacy-extractor (generar --destino react). NO EDITAR: se reescribe en cada ejecución.
+// Comprueba el SQL generado con una conexión falsa (sin BD).
+import { NotFoundException } from '@nestjs/common';
+import { {{ f.clase }}Service } from './{{ f.dir }}.service';
+
+function fakeDb(rowsAffected = 1) {
+  const llamadas: { sql: string; binds: Record<string, unknown> }[] = [];
+  const conn = {
+    execute: jest.fn(async (sql: string, binds?: Record<string, unknown>) => {
+      llamadas.push({ sql, binds: binds ?? {} });
+      return { rows: [], rowsAffected, outBinds: {} };
+    }),
+  };
+  const db = { run: (fn: (c: unknown) => Promise<unknown>) => fn(conn) };
+  const svc = new {{ f.clase }}Service(db as never);
+  svc.reglas = {}; // solo el SQL generado; manual/ tiene sus propias pruebas
+  return { svc, llamadas };
+}
+
+describe('{{ f.nombre }} (generado)', () => {
+  it('acción que manual/ no define: 404', () => {
+    expect(() => fakeDb().svc.accion('no-existe', {})).toThrow(NotFoundException);
+  });
+{%- for b in bloques %}
+  it('{{ b.bloque }}: consulta {{ b.tabla }} sin calificar el esquema, con ROWID y sus filtros', async () => {
+    const { svc, llamadas } = fakeDb();
+    await svc.list{{ b.ident }}({});
+    expect(llamadas[0].sql).toContain('FROM {{ b.tabla }}');
+    expect(llamadas[0].sql).not.toMatch(/\w\.{{ b.tabla }}\b/);
+    expect(llamadas[0].sql).toContain('ROWIDTOCHAR(ROWID)');
+    expect(Object.keys(llamadas[0].binds).sort()).toEqual({{ b.filtros | sort | list | tojson }});
+  });
+{%- if b.ops.insertar %}
+  it('{{ b.bloque }}: alta con las columnas del bloque', async () => {
+    const { svc, llamadas } = fakeDb();
+    await svc.create{{ b.ident }}({} as never);
+    expect(llamadas[0].sql).toBe({{ b.insert_sql | tojson }});
+    expect(Object.keys(llamadas[0].binds).sort()).toEqual({{ b.claves_bd | sort | list | tojson }});
+  });
+{%- endif %}
+{%- if b.ops.actualizar %}
+  it('{{ b.bloque }}: cambio por ROWID; 404 si ya no existe', async () => {
+    const { svc, llamadas } = fakeDb();
+    await svc.update{{ b.ident }}('AAA', {} as never);
+    expect(llamadas[0].sql).toMatch(/WHERE ROWID = CHARTOROWID\(:rowid_\)$/);
+    expect(llamadas[0].binds.rowid_).toBe('AAA');
+    await expect(fakeDb(0).svc.update{{ b.ident }}('AAA', {} as never)).rejects.toBeInstanceOf(NotFoundException);
+  });
+{%- endif %}
+{%- if b.ops.borrar %}
+  it('{{ b.bloque }}: borrado por ROWID; 404 si ya no existe', async () => {
+    const { svc, llamadas } = fakeDb();
+    await svc.delete{{ b.ident }}('AAA');
+    expect(llamadas[0].sql).toBe({{ b.delete_sql | tojson }});
+    await expect(fakeDb(0).svc.delete{{ b.ident }}('AAA')).rejects.toBeInstanceOf(NotFoundException);
+  });
+{%- endif %}
+{%- endfor %}
+});

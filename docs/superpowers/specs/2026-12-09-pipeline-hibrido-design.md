@@ -405,3 +405,21 @@ líneas. Unidades de programa: 3.521; reconocidas 52,0 %, 37,6 % de las líneas.
 corto: el código que queda para la persona o la IA es el largo (formas no reconocidas en
 `<salida>/clasificacion/RESUMEN.md`). "Delegación" = el trigger solo llama rutinas: se genera la llamada, pero la
 lógica está en la rutina (unidad, librería o paquete), que se clasifica aparte.
+
+### 12.2 Resultado del paso 12c (piloto FIANZAS de La Regional, React + NestJS)
+
+Módulo elegido: FIANZAS, pequeño (4 formularios) y con los tres arquetipos que el emisor cubre: crud_tabla
+(FIRMFIAN), maestro_detalle (PLANFIAN, CONTFIAN) y mixto (HOJAFIAN, 7 bloques); además trae WebUtil (CONTFIAN),
+que ejercita el camino a decisión humana.
+
+| Formulario | Ids | Generado | Pendiente IA | Pendiente humano |
+|---|---:|---:|---:|---:|
+| CONTFIAN | 120 | 50,8 % | 30,8 % | 18,3 % (WebUtil) |
+| FIRMFIAN | 65 | 73,8 % | 26,2 % | 0 % |
+| HOJAFIAN | 181 | 66,3 % | 33,1 % | 0,6 % (reporte) |
+| PLANFIAN | 89 | 80,9 % | 19,1 % | 0 % |
+| Total | 455 | 66,2 % | 28,8 % | 5,1 % |
+
+Diferencias con §4.2/§4.3: los lookups guardan el PL/SQL original con binds renombrados (no tabla/clave/destino);
+`validaciones`/`acciones` no se planifican todavía (van a `TAREAS_IA.json`); la trazabilidad generada es por
+formulario (`TRAZABILIDAD_<FORM>.md`) y la del módulo sigue siendo la de la skill.

@@ -1,0 +1,36 @@
+{
+  "formato_manifiesto_generado": "1",
+  "modulo": "MOD_SINT_LOV",
+  "destino": "react",
+  "formularios": [
+    {
+      "nombre": "SINT_LOV",
+      "titulo": "Pólizas por producto",
+      "mod": "mod-sint-lov",
+      "dir": "sint-lov",
+      "clase": "SintLov",
+      "formulario": "SINT_LOV",
+      "ruta_web": "/mod-sint-lov/sint-lov",
+      "ruta_api": "/api/mod-sint-lov/sint-lov",
+      "archivos": [
+        "api/src/mod-sint-lov/generado/sint-lov/dto.ts",
+        "api/src/mod-sint-lov/generado/sint-lov/sint-lov.controller.ts",
+        "api/src/mod-sint-lov/generado/sint-lov/sint-lov.service.ts",
+        "api/src/mod-sint-lov/generado/sint-lov/sint-lov.spec.ts",
+        "web/src/features/mod-sint-lov/generado/sint-lov/definicion.test.ts",
+        "web/src/features/mod-sint-lov/generado/sint-lov/definicion.ts",
+        "web/src/features/mod-sint-lov/generado/sint-lov/sint-lov.tsx",
+        "web/src/routes/_app/mod-sint-lov/sint-lov.tsx"
+      ],
+      "elementos": {
+        "total": 13,
+        "generado": 13,
+        "pendiente_ia": 0,
+        "pendiente_humano": 0,
+        "resuelto_manual": 0
+      },
+      "pct_generado": 100.0,
+      "patrones": {}
+    }
+  ]
+}

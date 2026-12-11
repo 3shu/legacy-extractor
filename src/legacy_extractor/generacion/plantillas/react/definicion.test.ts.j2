@@ -1,0 +1,16 @@
+// Generado por legacy-extractor (generar --destino react). NO EDITAR: se reescribe en cada ejecución.
+import { describe, expect, it } from 'vitest'
+{% if bloques | selectattr('obligatorios') | list %}import { faltaObligatorio } from '@/generado/logica'
+{% endif %}import { definicion } from './definicion'
+
+describe('{{ f.nombre }} (generado)', () => {
+  it('bloques y rutas de la API', () =>
+    expect(definicion.bloques.map((b) => b.ruta)).toEqual({{ rutas | tojson }}))
+{%- for b in bloques if b.obligatorios %}
+  it('{{ b.bloque }}: obligatorios del .fmb (FRM-40202)', () => {
+    const b = definicion.bloques.find((x) => x.bloque === '{{ b.bloque }}')!
+    expect(b.campos.filter((c) => c.bd && c.obligatorio).map((c) => c.clave)).toEqual({{ b.obligatorios | tojson }})
+    expect(faltaObligatorio(b.campos, {})).not.toBeNull()
+  })
+{%- endfor %}
+})

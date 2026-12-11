@@ -27,7 +27,7 @@ lx = "legacy_extractor.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-legacy_extractor = ["data/*.yaml", "templates/*.j2"]
+legacy_extractor = ["data/*.yaml", "templates/*.j2", "generacion/plantillas/react/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

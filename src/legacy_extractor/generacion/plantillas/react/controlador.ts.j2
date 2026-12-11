@@ -1,0 +1,60 @@
+// Generado por legacy-extractor (generar --destino react). NO EDITAR: se reescribe en cada ejecución.
+import { Body, Controller, Delete, Get, HttpCode, Param, Post, Put, Query } from '@nestjs/common';
+import { ApiTags } from '@nestjs/swagger';
+import { {{ f.clase }}Service } from './{{ f.dir }}.service';
+import * as dto from './dto';
+
+/** {{ f.nombre }} (módulo {{ f.modulo }}). Errores ORA de negocio y de restricciones → 409 por el filtro global. */
+@ApiTags('{{ f.mod }}')
+@Controller('api/{{ f.mod }}/{{ f.dir }}')
+export class {{ f.clase }}Controller {
+  constructor(private readonly svc: {{ f.clase }}Service) {}
+
+  // Acciones de manual/{{ f.dir }}/reglas.ts (botones, validaciones de ítem).
+  @Post('accion/:nombre')
+  @HttpCode(200)
+  async accion(@Param('nombre') nombre: string, @Body() cuerpo: Record<string, unknown>) {
+    return (await this.svc.accion(nombre, cuerpo ?? {})) ?? {};
+  }
+{% for b in bloques %}
+
+  // Origen: BLOQUE:{{ b.bloque }}
+  @Get('{{ b.seg }}')
+  list{{ b.ident }}(@Query() q: Record<string, string | undefined>) {
+    return this.svc.list{{ b.ident }}(q);
+  }
+{%- if b.ops.insertar %}
+
+  @Post('{{ b.seg }}')
+  @HttpCode(201)
+  async create{{ b.ident }}(@Body() d: dto.{{ b.dto }}) {
+    await this.svc.create{{ b.ident }}(d);
+    return d;
+  }
+{%- endif %}
+{%- if b.ops.actualizar %}
+
+  @Put('{{ b.seg }}/:rowid')
+  async update{{ b.ident }}(@Param('rowid') rowid: string, @Body() d: dto.{{ b.dto }}) {
+    await this.svc.update{{ b.ident }}(rowid, d);
+    return d;
+  }
+{%- endif %}
+{%- if b.ops.borrar %}
+
+  @Delete('{{ b.seg }}/:rowid')
+  @HttpCode(204)
+  delete{{ b.ident }}(@Param('rowid') rowid: string) {
+    return this.svc.delete{{ b.ident }}(rowid);
+  }
+{%- endif %}
+{%- endfor %}
+{%- for lv in lovs %}
+
+  // Origen: LOV:{{ lv.lov }}
+  @Get('lov/{{ lv.seg }}')
+  lov{{ lv.ident }}(@Query() q: Record<string, string | undefined>) {
+    return this.svc.lov{{ lv.ident }}(q);
+  }
+{%- endfor %}
+}

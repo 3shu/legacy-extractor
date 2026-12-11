@@ -1,0 +1,38 @@
+{
+  "formato_manifiesto_generado": "1",
+  "modulo": "MOD_SINT_GEN",
+  "destino": "react",
+  "formularios": [
+    {
+      "nombre": "SINT_GEN",
+      "titulo": "Clientes y pólizas",
+      "mod": "mod-sint-gen",
+      "dir": "sint-gen",
+      "clase": "SintGen",
+      "formulario": "SINT_GEN",
+      "ruta_web": "/mod-sint-gen/sint-gen",
+      "ruta_api": "/api/mod-sint-gen/sint-gen",
+      "archivos": [
+        "api/src/mod-sint-gen/generado/sint-gen/dto.ts",
+        "api/src/mod-sint-gen/generado/sint-gen/sint-gen.controller.ts",
+        "api/src/mod-sint-gen/generado/sint-gen/sint-gen.service.ts",
+        "api/src/mod-sint-gen/generado/sint-gen/sint-gen.spec.ts",
+        "web/src/features/mod-sint-gen/generado/sint-gen/definicion.test.ts",
+        "web/src/features/mod-sint-gen/generado/sint-gen/definicion.ts",
+        "web/src/features/mod-sint-gen/generado/sint-gen/sint-gen.tsx",
+        "web/src/routes/_app/mod-sint-gen/sint-gen.tsx"
+      ],
+      "elementos": {
+        "total": 15,
+        "generado": 12,
+        "pendiente_ia": 3,
+        "pendiente_humano": 0,
+        "resuelto_manual": 0
+      },
+      "pct_generado": 80.0,
+      "patrones": {
+        "lookup_descripcion@1": 1
+      }
+    }
+  ]
+}

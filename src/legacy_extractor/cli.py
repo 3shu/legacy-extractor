@@ -228,6 +228,85 @@ def cmd_clasificar(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_planificar(a: argparse.Namespace) -> int:
+    from .generacion.plan import planificar
+
+    try:
+        hechos = planificar(Path(a.salida), Path(a.cliente) if a.cliente else None)
+    except (FileNotFoundError, ValueError) as e:
+        print(e, file=sys.stderr)
+        return 2
+    print(f"{len(hechos)} planes en {Path(a.salida) / 'plan'}")
+    return 0
+
+
+def cmd_generar(a: argparse.Namespace) -> int:
+    from .generacion.comun import ErrorGenerar
+
+    if a.destino == "apex":
+        from .generacion.emisores.apex import generar
+    else:
+        from .generacion.emisores.react import generar
+    try:
+        r = generar(Path(a.salida), a.objetivo, Path(a.destino_dir))
+    except ErrorGenerar as e:
+        print(e, file=sys.stderr)
+        return 2
+    print(f"Módulo {r['modulo']} → {Path(a.destino_dir) / r['modulo'] / 'generado'}")
+    for x in r["formularios"]:
+        e = x["elementos"]
+        print(f"  {x['formulario']}: {e['total']} elementos, generado {e['generado']} ({x['pct_generado']} %), "
+              f"pendiente-ia {e['pendiente_ia']}, pendiente-humano {e['pendiente_humano']}, "
+              f"resuelto a mano {e['resuelto_manual']}")
+    print(f"Tareas para la IA: {r['tareas']}. manual/ creados ahora: {len(r['manual_creados'])}")
+    for aviso in r["avisos"]:
+        print(f"AVISO: {aviso}", file=sys.stderr)
+    return 0
+
+
+def cmd_verificar(a: argparse.Namespace) -> int:
+    from .verificar import ErrorVerificar, verificar
+
+    try:
+        r = verificar(Path(a.salida), a.modulo, a.destino, Path(a.destino_dir), a.build)
+    except ErrorVerificar as e:
+        print(e, file=sys.stderr)
+        return 2
+    for nombre, f in r["formularios"].items():
+        print(f"  {nombre}: {len(f['diferencias'])} diferencias (sombra: {f['sombra']})")
+    for k, v in r["modulo_comprobaciones"].items():
+        print(f"  {k}: {v}")
+    print(f"Diferencias: {r['total_diferencias']}. Informe: {Path(a.destino_dir) / a.modulo / 'VERIFICACION.md'}")
+    return 1 if r["total_diferencias"] else 0
+
+
+def cmd_patrones_proponer(a: argparse.Namespace) -> int:
+    from .patrones.aprender import proponer
+
+    if not (Path(a.salida) / "clasificacion").is_dir():
+        print(f"No existe {Path(a.salida) / 'clasificacion'}: ejecute antes `clasificar`", file=sys.stderr)
+        return 2
+    r = proponer(Path(a.salida), Path(a.destino_dir), Path(a.catalogo))
+    print("| candidato | forma | formularios | elementos | líneas | a mano |")
+    for c in r:
+        print(f"| {c['cid']} | {c['forma'][:60]} | {c['formularios']} | {c['elementos']} | {c['lineas']} | {c['resueltos_a_mano']} |")
+    print(f"{len(r)} candidatos en {Path(a.catalogo) / 'candidatos'}")
+    return 0
+
+
+def cmd_patrones_promover(a: argparse.Namespace) -> int:
+    from .patrones.aprender import ErrorPromover, promover
+
+    try:
+        ruta = promover(a.cid, a.capa, Path(a.catalogo), a.grupo)
+    except ErrorPromover as e:
+        print(f"No se promovió (el catálogo no cambió): {e}", file=sys.stderr)
+        return 1
+    print(f"Promovido: {ruta}")
+    print("Siguiente: .venv/bin/pytest -q tests/test_patrones.py y legacy-extractor clasificar <salida>")
+    return 0
+
+
 def construir_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="legacy-extractor",
@@ -289,6 +368,42 @@ def construir_parser() -> argparse.ArgumentParser:
                    help="carpeta del catálogo (base/, acselx/); por defecto patrones/ del proyecto")
     s.add_argument("--cliente", help="configuración del cliente (patrones/ y desactivar.yaml), p. ej. clientes/<c>/config")
     s.set_defaults(func=cmd_clasificar)
+
+    s = sub.add_parser("planificar", help="plan neutral por formulario (modelo + clasificación) en <salida>/plan/")
+    s.add_argument("salida")
+    s.add_argument("--cliente", help="configuración del cliente (generacion.yaml), p. ej. clientes/<c>/config")
+    s.set_defaults(func=cmd_planificar)
+
+    s = sub.add_parser("generar", help="generar código de un módulo o formulario desde plan/ (destino react o apex)")
+    s.add_argument("salida")
+    s.add_argument("objetivo", help="MÓDULO o FORMULARIO")
+    s.add_argument("--destino", choices=["react", "apex"], default="react")
+    s.add_argument("--cliente", help="configuración del cliente (reservado; hoy la usa planificar)")
+    s.add_argument("--destino-dir", required=True, help="carpeta del destino del cliente, p. ej. clientes/<c>/react o clientes/<c>/apex")
+    s.set_defaults(func=cmd_generar)
+
+    s = sub.add_parser("verificar", help="comprobar que lo generado + lo resuelto a mano cubre el plan de un módulo")
+    s.add_argument("salida")
+    s.add_argument("modulo", help="MÓDULO (carpeta de <destino-dir>)")
+    s.add_argument("--destino", choices=["react", "apex"], required=True)
+    s.add_argument("--destino-dir", required=True, help="clientes/<c>/react o clientes/<c>/apex")
+    s.add_argument("--build", action="store_true", help="React: ejecutar npm run build en api/ y web/")
+    s.set_defaults(func=cmd_verificar)
+
+    s = sub.add_parser("patrones", help="aprender: proponer candidatos a patrón y promoverlos al catálogo")
+    psub = s.add_subparsers(dest="accion", required=True, metavar="ACCIÓN")
+    catalogo_defecto = str(Path(__file__).resolve().parents[2] / "patrones")
+    s = psub.add_parser("proponer", help="candidatos desde lo resuelto a mano (TRAZABILIDAD_<FORM>.md) en patrones/candidatos/")
+    s.add_argument("salida")
+    s.add_argument("--destino-dir", required=True, help="clientes/<c>/react o clientes/<c>/apex")
+    s.add_argument("--catalogo", default=catalogo_defecto)
+    s.set_defaults(func=cmd_patrones_proponer)
+    s = psub.add_parser("promover", help="pasar un candidato revisado al catálogo (es la aprobación humana)")
+    s.add_argument("cid", help="carpeta del candidato en patrones/candidatos/")
+    s.add_argument("--capa", choices=["base", "acselx"], required=True)
+    s.add_argument("--grupo", help="subcarpeta de la capa (por defecto la del patrón reemplazado o aprendidos)")
+    s.add_argument("--catalogo", default=catalogo_defecto)
+    s.set_defaults(func=cmd_patrones_promover)
 
     s = sub.add_parser("esquema", help="regenerar el JSON Schema publicado")
     s.add_argument("--salida", help=f"por defecto schema/canonical-{SCHEMA_VERSION}.schema.json")

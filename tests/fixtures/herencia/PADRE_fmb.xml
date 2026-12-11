@@ -5,6 +5,7 @@
          <Item Name="BTN_ULTIMO" ItemType="Push Button">
             <Trigger Name="WHEN-BUTTON-PRESSED" TriggerText="LAST_RECORD;"/>
          </Item>
+         <Trigger Name="WHEN-BUTTON-PRESSED" TriggerText="P_COMUN;"/>
       </Block>
       <ProgramUnit Name="P_COMUN" ProgramUnitType="Procedure" ProgramUnitText="PROCEDURE P_COMUN IS&amp;#10;BEGIN&amp;#10;  NULL;&amp;#10;END;"/>
       <Trigger Name="KEY-PRVBLK" DirtyInfo="true"/>

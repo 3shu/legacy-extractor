@@ -134,7 +134,8 @@ def _llama_rutina(b: Bloque) -> bool:
 
 def arquetipo_bloque(b: Bloque, f: Formulario) -> str:
     fd = b.fuente_datos
-    if fd is not None and fd.tipo in ("tabla", "vista", "from_query", "procedimiento"):
+    # Sin nombre de tabla no hay datos aunque DatabaseBlock sea true (valor por defecto en bloques de botones).
+    if fd is not None and fd.tipo in ("tabla", "vista", "from_query", "procedimiento") and (fd.nombre or fd.texto):
         if any(r.bloque_maestro == b.nombre or r.bloque_detalle == b.nombre for r in f.relaciones):
             return "maestro_detalle"
         if not (b.permite_insercion or b.permite_actualizacion or b.permite_borrado):

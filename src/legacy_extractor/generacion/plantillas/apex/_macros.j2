@@ -1,0 +1,112 @@
+{% macro ir(region_id, nombre, sql, campos, modal, map_id, origen) %}
+    region {{ region_id }} (
+        name: {{ nombre }}
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                {{ sql }}
+                ```
+        }
+{{ caller() }}
+        appearance {
+            template: @/interactive-report
+            templateOptions: #DEFAULT#
+        }
+        link {
+            linkColumn: customTarget
+            target: {
+                page: {{ modal }}
+                clearCache: {{ modal }}
+                items: {
+                    P{{ modal }}_ROWID: \#LX_ROWID#\
+                }
+            }
+            linkIcon: <span role="img" aria-label="Edit" class="fa fa-edit" title="Edit"></span>
+        }
+        pagination {
+            type: rowRangesXToYOfZ
+        }
+        messages {
+            whenNoDataFound: No data found.
+        }
+        comments {
+            comments: {{ origen }}
+        }
+        advanced {
+            savedReportMappingIdentifier: {{ map_id }}
+        }
+
+        column LX_ROWID (
+            type: hidden
+            heading {
+                heading: LX_ROWID
+            }
+            layout {
+                sequence: 0
+            }
+            source {
+                dataType: varchar2
+            }
+        )
+{% for c in campos %}
+
+        column {{ c.columna }} (
+            type: {{ 'hidden' if c.tipo == 'hidden' else 'plainText' }}
+            heading {
+                heading: {{ c.etiqueta }}
+            }
+            layout {
+                sequence: {{ loop.index }}
+            }
+            source {
+                dataType: {{ c.dt }}
+            }
+        )
+{% endfor %}
+
+        savedReport primary (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 15
+            }
+{% for c in campos if c.tipo != 'hidden' %}
+
+            displayColumn {{ c.columna }} (
+                sequence: {{ loop.index }}
+            )
+{% endfor %}
+
+        )
+
+    )
+{% endmacro %}
+
+{% macro refrescar(nombre, region_id, seq) %}
+    dynamicAction {{ nombre }} (
+        name: Refrescar {{ region_id }} al cerrar el formulario
+        execution {
+            sequence: {{ seq }}
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: region
+            region: @{{ region_id }}
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @{{ region_id }}
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+{% endmacro %}
