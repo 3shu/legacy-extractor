@@ -357,7 +357,7 @@ del usuario (2026-11-25).
   como texto accesible: único texto que no sale del formulario.
 - `TAREAS_IA.json`: un paquete por pendiente_ia con código, ítems, tablas (lexer), rutinas, built-ins y destino en
   `manual/`; el código heredado del mismo objeto padre va una vez (`tambien_en`).
-- Sin paquetes PL/SQL (12e). La plantilla se copia a `clientes/<c>/react/aplicacion/` (sin `node_modules`;
+- PL/SQL: solo el paquete `LX_<FORM>` de 12e (copiado a `<MÓD>/sql/`). La plantilla se copia a `clientes/<c>/react/aplicacion/` (sin `node_modules`;
   `npm ci --offline` usa la caché local de npm).
 - Ganchos de `manual/` (12d, 2026-12-09). API (`Reglas`): por bloque `despuesDeConsultar`/`antesDeGuardar`, y
   `acciones` con nombre servidas en `POST api/<mod>/<form>/accion/:nombre` (misma transacción; 404 si no existe).
@@ -424,6 +424,34 @@ Diseño `docs/superpowers/specs/2026-12-10-verificar-aprender-design.md`; plan
   `pruebas/<id>/` y borra el candidato. `probar_caso` (en `aprender.py`) es también lo que usa `test_patrones`.
 - Lección: las formas exactas casi no se repiten (FIANZAS: 18 candidatos, 17 en un solo formulario); el valor está
   en que una persona amplíe la firma antes de promover.
+
+### Extracción a paquetes (paso 12e, 2026-12-11)
+
+Diseño `docs/superpowers/specs/2026-12-11-extraccion-paquetes-design.md`; plan
+`docs/superpowers/plans/2026-12-11-extraccion-paquetes.md`.
+- `generacion/paquetes.py` (sin red): candidatos = `TRIGGER:`/`UNIDAD:` en `pendiente_ia` con código. Reglas en orden
+  (la primera que se cumple va a `paquete_descartado`): `unidad:<tipo>` (unidades que no son procedimiento/función),
+  `consulta:<S>` (solo SELECT/INSERT/UPDATE/DELETE/MERGE/SECUENCIA), `control_errores:<S>` (solo RAISE, WHEN OTHERS,
+  RAISE_APPLICATION_ERROR), `mensaje:<S>` (solo MESSAGE), `categoria:<cat>` (cualquier otra: `:GLOBAL`, `:SYSTEM`,
+  navegación, transacción…), `unidad_con_items`, `llamada:<S>` (resuelta si el nombre o su prefijo está en la
+  instantánea de BD o es una unidad extraída; unidades hasta punto fijo), `sin_sql`, `mensaje_sin_raise` y, tras
+  traducir, `builtin:<N>` (red de seguridad). La regla de `:SYSTEM` antes que `COMMIT_FORM` gana por orden de
+  aparición (ORDERS `CTRL.TOTALS_BTN` → `categoria:variable_system`).
+- Error (opción b): `MESSAGE(x)` → `v_lx_mensaje := x` (primer argumento) solo si un `RAISE FORM_TRIGGER_FAILURE`
+  le sigue en la misma secuencia de sentencias (BEGIN/IF/LOOP/CASE suben el nivel; ELSE/ELSIF/WHEN/EXCEPTION o el
+  END del bloque cortan); RAISE → `RAISE_APPLICATION_ERROR(-20000, v_lx_mensaje)`. Sobre tokens: cadenas y
+  comentarios intactos.
+- Firma: `p_<item>` (o `p_<bloque>_<item>` si se repite), modo por unión de accesos (argumento de rutina = IN OUT),
+  tipo NUMBER/DATE/VARCHAR2 del ítem; `tabla`/`columna` del campo del plan. Procedimiento `<BLOQUE>_<ITEM>_<EVENTO>`,
+  > 30 → 25 + `_` + 4 hex de sha1. `DECLARE` → sus declaraciones tras `IS` (el BEGIN principal es el último del nivel
+  superior). Unidades: privadas, texto tal cual, antes de los triggers (`"privada": true`, sin llamada desde el
+  destino). Si `LX_<FORM>` ya está en la instantánea con otro texto (normalizado: mayúsculas, sin espacios, sin
+  `CREATE OR REPLACE` ni `/`), aviso y no se genera; con el mismo texto (reinstalado y reextraído) se genera igual.
+- `sombra/lx_paquetes.py`: casos = producto cartesiano (≤ 20) de 3 valores distintos de la columna + NULL (o
+  NULL/0/1, NULL/'A', NULL/fecha); camino legado = original traducido + `bind_items` con las unidades privadas
+  declaradas en el bloque; error comparado por (código, primera línea); secuencia → OUT por nulidad.
+  `RAISE_APPLICATION_ERROR` pasó a `lx_sombra._DE_LA_BD` (es PL/SQL de la BD).
+- Techo conocido (`ponytail:` en `extraer`): unidades en orden del modelo, sin declaraciones adelantadas.
 
 ## 7. Datos de prueba
 
@@ -617,10 +645,24 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
   de cada uno → paginación del listado, `nuevo`, `borrar`/`guardar` del modal; la antigua, de las páginas a mano,
   queda en `apex_a_mano/`); MOD_ORDERS: 35 (31 pendiente-ia, 4 pendiente-humano, sin resolver). Patrón `limpiar_e_ir_a_bloque` (base/aprendidos; @2 tras la revisión: exige al menos una sentencia) promovido desde HOJAFIAN y ampliado a
   mano: La Regional 13.937 → 13.944 triggers reconocidos (68,2 %).
-- 12e en curso (2026-12-11): diseño `docs/superpowers/specs/2026-12-11-extraccion-paquetes-design.md` (opción b del error, enfoque 2), piloto formstoreact ORDERS. Hallazgo: `generar` ignora sin avisar una fila a mano con el id en minúsculas.
+- 12e (2026-12-11, pendiente de aprobación): diseño `docs/superpowers/specs/2026-12-11-extraccion-paquetes-design.md`
+  (opción b del error, enfoque 2). Piloto formstoreact ORDERS: `LX_ORDERS` con ORDERS.PRE-INSERT, ORDER_ITEMS.PRE-INSERT
+  y ORDER_ITEMS.PRODUCT_ID_FK.WHEN-VALIDATE-ITEM; QUANTITY.WHEN-VALIDATE-ITEM → `sin_sql`, CTRL.TOTALS_BTN →
+  `categoria:variable_system`. `lx_paquetes.py` en `APP_DATA`: 22 casos, 0 diferencias. APEX: las 3 tareas conectadas
+  en `mod_orders_orders_manual_pkg` (PRE-INSERT en `antes_de_guardar`, WHEN-VALIDATE-ITEM en `validar`, solo si el
+  producto cambia), `scripts/apex.sh subir` sin errores, `verificar` MOD_ORDERS 35 → 32 (31 → 28 tareas); sin prueba
+  en navegador. La Regional (solo medición, copia temporal de la configuración): 12.969 triggers/unidades en
+  `pendiente_ia` → 1.018 extraídos (920 triggers, 98 unidades) en 281 paquetes; descartes: `categoria` 9.086
+  (navegación 2.547, interfaz_dinamica 1.911, desconocido 1.870, variable_global 1.126, variable_system 997…),
+  `llamada` 1.340 (ALERTA 242, FR_CONFIRMAR 186, FR_COMMIT_FORM 107…), `sin_sql` 893, `unidad_con_items` 340,
+  `mensaje` 130, `control_errores` 39, `mensaje_sin_raise` 14, `unidad` 14, `consulta` 3; 92 sin código. Sin compilar.
+  Hallazgo previo: `generar` ignora sin avisar una fila a mano con el id en minúsculas.
 
 ## 9. Estado actual
 
+- **Paso 12e (rama `paso-12c`, 2026-12-11, pendiente de aprobación):** extracción a paquetes `LX_<FORM>` (§6, §8).
+  Pruebas Python: 271 pasan; `test_bd_viva_coincide_con_fixtures` falla con la BD levantada (motivo previo, y ahora
+  también por `LX_PRODUCTOS`, `LX_SEQ`, `PKG_LX` y `LX_SINT_PKG` en `LX_SINT` y `LX_ORDERS` en `APP_DATA`).
 - **Pasos 12b–12f (rama `paso-12c`, aprobados 2026-12-11):** `verificar`, `patrones proponer` y
   `patrones promover` (ver §6 y §8). Pruebas Python: 237 pasan; `test_bd_viva_coincide_con_fixtures` falla con la BD
   levantada (motivo abajo, previo). Siguiente: 12e (extracción a paquete).

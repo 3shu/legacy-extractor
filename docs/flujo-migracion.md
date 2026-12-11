@@ -70,6 +70,16 @@ Las flechas punteadas son conexiones opcionales.
 | 7 | Levantar | Mac | `scripts/react.sh subir <c>` / `scripts/apex.sh subir <c>` (`bajar` para detener) | `clientes/<c>/react` o `apex` | app en local | hecho |
 | 8 | Aprender | Mac | `legacy-extractor patrones proponer <salida> --destino-dir …`; revisión humana; `patrones promover <cid> --capa base\|acselx` | `TRAZABILIDAD_<FORM>.md` a mano + `clasificacion/` | `patrones/candidatos/` → `patrones/<capa>/aprendidos/` + `pruebas/<id>/` | hecho (12f) |
 
+### Extracción a paquetes de BD (paso 12e, opcional)
+
+Con `extraer_paquetes: true` en `clientes/<c>/config/generacion.yaml`, `planificar` saca a `plan/paquetes/LX_<FORM>.pks/.pkb`
+los triggers y unidades que solo trabajan con datos (SQL estático, llamadas a la BD, ítems como parámetros;
+`MESSAGE` + `RAISE FORM_TRIGGER_FAILURE` → `RAISE_APPLICATION_ERROR(-20000, …)`); cada elemento del plan dice
+`paquete` o `paquete_descartado: <regla>`. `generar` copia el paquete a `<MÓD>/sql/` y pasa la firma a
+`TAREAS_IA.json`; la skill solo conecta la llamada. `sombra/lx_paquetes.py <salida> <FORM>` lo compila en `lx-oracle`
+y compara caso a caso con el código original (`plan/paquetes/RESULTADOS_PAQUETE_<FORM>.md`, salida = diferencias).
+Viene desactivado: crear `LX_<FORM>` en el esquema de un cliente lo aprueba su DBA.
+
 ## Huecos conocidos
 
 - **Las formas exactas casi no se repiten:** `proponer` da la forma tal cual; para que un patrón rinda, una persona
