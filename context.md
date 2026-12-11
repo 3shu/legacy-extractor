@@ -829,7 +829,11 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
     confianza alta, `validar-modelo` OK; herencia sin resolver de `FRMACSEL`/`STDACSEL` (faltan sus `.fmb`/`.olb`).
   - La Regional, módulo FIANZAS (CONTFIAN, FIRMFIAN, HOJAFIAN, PLANFIAN, guardados con 12.2.1.4, `FORMS_PATH` =
     `fuentes/librerias`): frmf2xml 12.2.1.19 sin avisos y XML idéntico al de `convertidos/` salvo `version`.
-  - Sin probar: frmcmp_batch 12.2.1.19 (.pll → .pld) y `convertir.py` con `env.sh` de 12.2.1.19.
+  - Pirámide completo con `convertir.py` + `env.sh` de 12.2.1.19: 3 ok, 0 con problemas → `clientes/piramide/convertidos`
+    (`version_herramienta` del manifiesto dice "12.2.1" para 12.2.1.4 y 12.2.1.19: no las distingue). `todo`: 3 archivos,
+    0 errores, 4 artefactos válidos. `clasificar` (sin `--cliente`): triggers 55,2 % reconocidos (13,3 % de las líneas),
+    unidades 6,1 % (5,3 %). `/u01/lx/piramide` borrado en la VM.
+  - Sin probar: frmcmp_batch 12.2.1.19 (.pll → .pld).
 
 - **Paso 12b (2026-12-09): motor de firmas, catálogo y `clasificar`** (pendiente de aprobación).
   - `src/legacy_extractor/patrones/` (firma, catalogo, clasificar), subcomando `clasificar`, catálogo en
