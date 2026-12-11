@@ -6,6 +6,7 @@
     {
       "nombre": "SINT_LOV",
       "titulo": "Pólizas por producto",
+      "modulo": "MOD_SINT_LOV",
       "mod": "mod-sint-lov",
       "dir": "sint-lov",
       "clase": "SintLov",

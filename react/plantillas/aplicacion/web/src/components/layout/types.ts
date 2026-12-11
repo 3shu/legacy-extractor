@@ -19,7 +19,7 @@ type NavCollapsible = BaseNavItem & {
 type NavItem = NavCollapsible | NavLink
 
 type NavGroup = {
-  /** Sin título: el menú muestra solo las opciones del menú de Forms (sin MOD_*). */
+  /** Nombre del módulo (modulos.yaml del cliente); nunca los MOD_* propuestos por el análisis. */
   title?: string
   items: NavItem[]
 }

@@ -176,11 +176,13 @@ def _enganchar(app: Path) -> list[str]:
     if "menuGenerado" not in s:
         nuevo = s.replace("import { type SidebarData } from '../types'",
                           "import { type SidebarData } from '../types'\nimport { menuGenerado } from './generado'", 1)
-        nuevo = nuevo.replace("navGroups: [],", "navGroups: [{ items: menuGenerado }],", 1)
+        nuevo = nuevo.replace("navGroups: [],", "navGroups: menuGenerado,", 1)
         if nuevo.count("menuGenerado") == 2:
             menu.write_text(nuevo, encoding="utf-8")
         else:
             avisos.append(f"{menu}: agregue `menuGenerado` (./generado) a navGroups")
+    elif "navGroups: [{ items: menuGenerado }]," in s:  # enganche anterior (un solo grupo sin título)
+        menu.write_text(s.replace("navGroups: [{ items: menuGenerado }],", "navGroups: menuGenerado,", 1), encoding="utf-8")
     return avisos
 
 
@@ -188,7 +190,8 @@ def _indices(app: Path, destino: Path) -> None:
     """generado.module.ts y el menú generado, con todos los formularios generados del cliente."""
     forms = []
     for m in sorted(destino.glob("*/generado/manifiesto_generado.json")):
-        forms += json.loads(m.read_text(encoding="utf-8"))["formularios"]
+        man = json.loads(m.read_text(encoding="utf-8"))
+        forms += [{**x, "modulo": man["modulo"]} for x in man["formularios"]]
     forms.sort(key=lambda x: (x["mod"], x["dir"]))
     imp = [f"import {{ {x['clase']}Controller }} from './{x['mod']}/generado/{x['dir']}/{x['dir']}.controller';\n"
            f"import {{ {x['clase']}Service }} from './{x['mod']}/generado/{x['dir']}/{x['dir']}.service';" for x in forms]
@@ -199,14 +202,25 @@ def _indices(app: Path, destino: Path) -> None:
         f"  controllers: [{', '.join(x['clase'] + 'Controller' for x in forms)}],\n"
         f"  providers: [{', '.join(x['clase'] + 'Service' for x in forms)}],\n"
         "})\nexport class GeneradoModule {}\n", encoding="utf-8")
-    items = "".join(f"  // Origen: FORMULARIO:{x['formulario']} (título de la ventana)\n"
-                    f"  {{ title: {json.dumps(x['titulo'], ensure_ascii=False)}, url: '/{x['mod']}/{x['dir']}' }},\n" for x in forms)
+    def opcion(x: dict, sangria: str) -> str:
+        return (f"{sangria}// Origen: FORMULARIO:{x['formulario']} (título de la ventana)\n"
+                f"{sangria}{{ title: {json.dumps(x['titulo'], ensure_ascii=False)}, url: '/{x['mod']}/{x['dir']}' }},\n")
+
+    grupos = ""
+    for modulo in sorted({x["modulo"] for x in forms}):
+        del_mod = sorted((x for x in forms if x["modulo"] == modulo), key=lambda x: (x.get("submodulo") or "", x["formulario"]))
+        items = "".join(opcion(x, "      ") for x in del_mod if not x.get("submodulo"))
+        for sub in sorted({x["submodulo"] for x in del_mod if x.get("submodulo")}):
+            items += (f"      {{\n        title: {json.dumps(sub, ensure_ascii=False)},\n        items: [\n"
+                      + "".join(opcion(x, "          ") for x in del_mod if x.get("submodulo") == sub) + "        ],\n      },\n")
+        grupos += f"  {{\n    title: {json.dumps(modulo, ensure_ascii=False)},\n    items: [\n{items}    ],\n  }},\n"
     (app / "web/src/components/layout/data/generado.ts").write_text(
         "// Generado por legacy-extractor (generar --destino react). NO EDITAR: se reescribe en cada ejecución.\n"
         "// SUPUESTO: las opciones salen de los formularios generados con el título de su ventana, no de un menú de\n"
         "// Forms (los .mmb del cliente son barras de herramientas). Revisar contra el menú real (PENDIENTES.md).\n"
-        "import { type NavItem } from '../types'\n\n"
-        f"export const menuGenerado: NavItem[] = [\n{items}]\n", encoding="utf-8")
+        "// Un grupo por módulo (modulos.yaml); un submódulo es una opción desplegable con sus formularios.\n"
+        "import { type NavGroup } from '../types'\n\n"
+        f"export const menuGenerado: NavGroup[] = [\n{grupos}]\n", encoding="utf-8")
 
 
 def generar(salida: Path, objetivo: str, destino: Path) -> dict:
@@ -215,6 +229,9 @@ def generar(salida: Path, objetivo: str, destino: Path) -> dict:
         raise ErrorGenerar(f"No existe la app en {app}: créela desde react/plantillas/aplicacion/ (skill migrar-react, paso 3)")
     modulo, planes = cargar_planes(salida, objetivo)
     mod = _seg(modulo)
+    man_mod = salida / "migracion" / f"manifiesto_{modulo}.json"
+    submodulos = {a["id"].upper(): a["submodulo"] for a in json.loads(man_mod.read_text(encoding="utf-8"))["artefactos"]
+                  if a.get("submodulo")} if man_mod.is_file() else {}
     env = Environment(loader=FileSystemLoader(PLANTILLAS), undefined=StrictUndefined, keep_trailing_newline=True,
                       autoescape=False)
     carpeta_mod = destino / modulo / "generado"
@@ -292,7 +309,8 @@ def generar(salida: Path, objetivo: str, destino: Path) -> dict:
         (carpeta_mod / f"TRAZABILIDAD_{plan['formulario']}.md").write_text(
             _trazabilidad(plan, f, modulo, resueltas), encoding="utf-8")
         formularios.append({
-            **{k: f[k] for k in ("nombre", "titulo", "mod", "dir", "clase")}, "formulario": plan["formulario"],
+            **{k: f[k] for k in ("nombre", "titulo", "modulo", "mod", "dir", "clase")}, "formulario": plan["formulario"],
+            **({"submodulo": sm} if (sm := submodulos.get(f"FORMULARIO:{plan['formulario']}")) else {}),
             "ruta_web": f"/{mod}/{dir_}", "ruta_api": f["ruta_api"], "archivos": sorted(archivos), **conteo(plan, resueltas),
             "patrones": dict(sorted(Counter(e["patron"] for e in plan["elementos"].values() if e.get("patron")).items())),
         })
