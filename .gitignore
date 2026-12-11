@@ -32,3 +32,4 @@ coverage/
 # Estado y logs de scripts/apex.sh y scripts/react.sh
 scripts/.activo/
 patrones/candidatos/
+.DS_Store
