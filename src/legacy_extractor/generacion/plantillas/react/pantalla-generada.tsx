@@ -1,10 +1,11 @@
 // Generado por legacy-extractor (generar --destino react). NO EDITAR: se reescribe en cada ejecución.
-// Pantalla de un formulario: un listado paginado por bloque de datos + modal para alta, cambio y borrado
-// (convenciones: Listado + modal). Maestro-detalle: el detalle se consulta con la fila elegida del maestro.
+// Pantalla de un formulario: un listado paginado por bloque de datos (filtro, facetas, orden; «…» por fila para
+// editar o borrar) + modal para alta y cambio (convenciones: Listado + modal). Maestro-detalle: clic en una fila
+// del maestro la elige y el detalle se consulta con ella.
 import { useEffect, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { type ColumnDef } from '@tanstack/react-table'
-import { Plus, Save, Trash2 } from 'lucide-react'
+import { Plus, Save } from 'lucide-react'
 import { toast } from 'sonner'
 import { ApiError, describeError, json, pedir } from '@/lib/api'
 import { Button } from '@/components/ui/button'
@@ -14,6 +15,7 @@ import { Label } from '@/components/ui/label'
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
 import { ThemeSwitch } from '@/components/theme-switch'
+import { ConfirmDialog } from '@/components/confirm-dialog'
 import { ListadoRegistros } from '@/components/listado-registros'
 import { aEdicion, aRegistro, avisosDe, bindsDe, faltaObligatorio, filtrosDe, GUARDADO, valoresIniciales } from './logica'
 import type { Bloque, Campo, Definicion, Fila, Lov, Parametro, ReglasWeb } from './tipos'
@@ -48,15 +50,18 @@ export function PantallaGenerada({ definicion, reglas }: { definicion: Definicio
   const [seleccion, setSeleccion] = useState<Record<string, Fila | undefined>>({})
   const [abierto, setAbierto] = useState<Abierto | null>(null)
 
+  function elegir(b: Bloque, fila: Fila) {
+    if (seleccion[b.bloque] === fila) return
+    // Elegir otra fila del maestro deja sin elegir los bloques que vienen después (sus detalles).
+    const i = definicion.bloques.indexOf(b)
+    const nueva: Record<string, Fila | undefined> = {}
+    definicion.bloques.slice(0, i).forEach((x) => (nueva[x.bloque] = seleccion[x.bloque]))
+    nueva[b.bloque] = fila
+    setSeleccion(nueva)
+  }
+
   function abrir(b: Bloque, fila: Fila | null) {
-    if (fila) {
-      // Elegir otra fila del maestro deja sin elegir los bloques que vienen después (sus detalles).
-      const i = definicion.bloques.indexOf(b)
-      const nueva: Record<string, Fila | undefined> = {}
-      definicion.bloques.slice(0, i).forEach((x) => (nueva[x.bloque] = seleccion[x.bloque]))
-      nueva[b.bloque] = fila
-      setSeleccion(nueva)
-    }
+    if (fila) elegir(b, fila)
     setAbierto({ bloque: b, fila })
   }
 
@@ -76,7 +81,7 @@ export function PantallaGenerada({ definicion, reglas }: { definicion: Definicio
           </div>
         )}
         {definicion.bloques.map((b) => (
-          <SeccionBloque key={b.bloque} b={b} params={params} seleccion={seleccion} reglas={reglas} onAbrir={abrir} />
+          <SeccionBloque key={b.bloque} b={b} params={params} seleccion={seleccion} reglas={reglas} onElegir={elegir} onAbrir={abrir} />
         ))}
       </Main>
       {abierto && (
@@ -159,14 +164,19 @@ function SeccionBloque({
   params,
   seleccion,
   reglas,
+  onElegir,
   onAbrir,
 }: {
   b: Bloque
   params: Record<string, string>
   seleccion: Record<string, Fila | undefined>
   reglas: ReglasWeb
+  onElegir: (b: Bloque, fila: Fila) => void
   onAbrir: (b: Bloque, fila: Fila | null) => void
 }) {
+  const qc = useQueryClient()
+  const [aBorrar, setABorrar] = useState<Fila | null>(null)
+  const [borrando, setBorrando] = useState(false)
   const filtros = filtrosDe(b, params, seleccion)
   const consulta = useQuery({
     queryKey: [b.ruta, filtros],
@@ -180,20 +190,35 @@ function SeccionBloque({
     const m = reglas.sinFilas?.[b.bloque]
     if (m && consulta.data?.length === 0) toast.info(m)
   }, [consulta.data, reglas, b.bloque])
-  const columnas: ColumnDef<Fila>[] = b.campos
-    .filter((c) => c.visible)
-    .map((c) => ({ accessorKey: c.clave, header: etiqueta(reglas, c), cell: ({ row }) => celda(c, row.original[c.clave]) }))
+  const visibles = b.campos.filter((c) => c.visible)
+  const columnas: ColumnDef<Fila>[] = visibles.map((c) => ({
+    accessorKey: c.clave,
+    header: etiqueta(reglas, c),
+    cell: ({ row }) => celda(c, row.original[c.clave]),
+  }))
+  // Ítems con lista de valores: filtro por facetas en la barra del listado.
+  const facetas = visibles
+    .filter((c) => c.lista.length)
+    .map((c) => ({ columnId: c.clave, title: etiqueta(reglas, c), options: c.lista.map((x) => ({ label: x.etiqueta, value: x.valor ?? '' })) }))
+
+  // Origen: DELETE_RECORD + COMMIT_FORM (barra estándar), con confirmación.
+  async function borrar() {
+    setBorrando(true)
+    try {
+      await pedir(`${b.ruta}/${encodeURIComponent(String(aBorrar?.rowid_))}`, { method: 'DELETE' })
+      await qc.invalidateQueries({ queryKey: [b.ruta] })
+      const m = reglas.mensajeGuardado && b.bloque in reglas.mensajeGuardado ? reglas.mensajeGuardado[b.bloque] : GUARDADO
+      if (m) toast.success(m)
+      setABorrar(null)
+    } catch (e) {
+      mostrarError(e)
+    } finally {
+      setBorrando(false)
+    }
+  }
+
   return (
     <section aria-label={b.bloque} className='flex flex-col gap-2'>
-      {b.operaciones.insertar && (
-        <div className='flex justify-end'>
-          {/* Origen: CREATE_RECORD (barra estándar): registro en blanco en el modal. */}
-          <Button size='icon' variant='outline' aria-label='CREATE_RECORD' title='CREATE_RECORD'
-            disabled={filtros === null} onClick={() => onAbrir(b, null)}>
-            <Plus />
-          </Button>
-        </div>
-      )}
       {consulta.isError && (
         <p role='alert' className='text-sm text-destructive'>
           {deNegocio(consulta.error) ? (consulta.error as ApiError).original : describeError(consulta.error).title}
@@ -203,7 +228,30 @@ function SeccionBloque({
         datos={consulta.data ?? []}
         columnas={columnas}
         cargando={consulta.isLoading && filtros !== null}
+        filtros={facetas}
+        elegida={seleccion[b.bloque]}
+        onElegir={(fila) => onElegir(b, fila)}
         onAbrir={(fila) => onAbrir(b, fila)}
+        onBorrar={b.operaciones.borrar ? setABorrar : undefined}
+        acciones={
+          b.operaciones.insertar && (
+            // Origen: CREATE_RECORD (barra estándar): registro en blanco en el modal.
+            <Button size='sm' className='h-8' aria-label='CREATE_RECORD' title='CREATE_RECORD'
+              disabled={filtros === null} onClick={() => onAbrir(b, null)}>
+              <Plus /> Nuevo
+            </Button>
+          )
+        }
+      />
+      <ConfirmDialog
+        open={aBorrar !== null}
+        onOpenChange={(o) => !o && !borrando && setABorrar(null)}
+        title='Borrar registro'
+        desc='¿Borrar el registro elegido?'
+        confirmText='Borrar'
+        destructive
+        isLoading={borrando}
+        handleConfirm={borrar}
       />
     </section>
   )
@@ -313,21 +361,9 @@ function ModalRegistro({
     }
   }
 
-  async function borrar() {
-    setOcupado(true)
-    try {
-      await pedir(`${b.ruta}/${encodeURIComponent(String(fila?.rowid_))}`, { method: 'DELETE' })
-      await terminar()
-    } catch (e) {
-      mostrarError(e)
-    } finally {
-      setOcupado(false)
-    }
-  }
-
   return (
     <Dialog open onOpenChange={(o) => !o && !ocupado && onCerrar()}>
-      <DialogContent className='max-h-[90vh] overflow-y-auto'>
+      <DialogContent className='max-h-[90vh] overflow-y-auto sm:max-w-lg'>
         <DialogHeader>
           <DialogTitle dir='auto'>{titulo}</DialogTitle>
         </DialogHeader>
@@ -340,11 +376,11 @@ function ModalRegistro({
               const lov = c.lov ? lovs.data?.[c.lov] : undefined
               const colLov = c.lov && Object.entries(b.lovs[c.lov]?.retorno ?? {}).find(([, k]) => k === c.clave)?.[0]
               return (
-                <div key={c.clave} className='grid gap-2'>
-                  <Label htmlFor={id}>{etiqueta(reglas, c)}</Label>
+                <div key={c.clave} className='grid grid-cols-6 items-center gap-x-4 gap-y-1'>
+                  <Label htmlFor={id} className='col-span-2'>{etiqueta(reglas, c)}</Label>
                   {c.lista.length ? (
                     <select id={id} disabled={deshabilitado} value={ed[c.clave]}
-                      className='h-9 rounded-md border bg-transparent px-3 text-sm'
+                      className='col-span-4 h-9 rounded-md border bg-transparent px-3 text-sm'
                       onChange={(e) => cambiar(c, e.target.value)} onBlur={() => validarItem(c)}>
                       <option value='' />
                       {c.lista.map((x) => (
@@ -352,7 +388,7 @@ function ModalRegistro({
                       ))}
                     </select>
                   ) : (
-                    <Input id={id} type={tipoInput(c)} disabled={deshabilitado} maxLength={c.longitud ?? undefined}
+                    <Input id={id} className='col-span-4' type={tipoInput(c)} disabled={deshabilitado} maxLength={c.longitud ?? undefined}
                       list={lov ? `${id}-lov` : undefined} value={ed[c.clave]}
                       onChange={(e) => cambiar(c, e.target.value)} onBlur={() => validarItem(c)} />
                   )}
@@ -367,15 +403,9 @@ function ModalRegistro({
               {x.etiqueta}
             </Button>
           ))}
-          {!nuevo && b.operaciones.borrar && (
-            <Button variant='destructive' size='icon' aria-label='DELETE_RECORD' title='DELETE_RECORD'
-              disabled={ocupado} onClick={borrar}>
-              <Trash2 />
-            </Button>
-          )}
           {editable && (
-            <Button size='icon' aria-label='COMMIT_FORM' title='COMMIT_FORM' disabled={ocupado} onClick={guardar}>
-              <Save />
+            <Button aria-label='COMMIT_FORM' title='COMMIT_FORM' disabled={ocupado} onClick={guardar}>
+              <Save /> Guardar
             </Button>
           )}
         </DialogFooter>

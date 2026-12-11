@@ -229,7 +229,8 @@ class _Datos:
                 "modulo": self.asignacion[i], "archivo_modelo": f"modelo/{e.archivo_modelo}", "doc": f"docs/{self.doc(i)}",
                 "archivos_origen": e.archivos_origen, "fuentes": e.fuentes_usadas, "confianza": a.confianza,
                 "complejidad": self.compl[i], "riesgos": [{"tipo": r.tipo, "nivel": r.nivel} for r in a.riesgos],
-                "preguntas_abiertas": len(self.preguntas[i])}
+                "preguntas_abiertas": len(self.preguntas[i]),
+                **({"submodulo": sm} if (sm := self.submodulos.get(i)) else {})}
 
     def puntos_modulo(self, m: str) -> dict:
         pts = round(sum(self.compl[i]["puntos"] for i in self.modulos[m]), 1)

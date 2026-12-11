@@ -6,6 +6,7 @@
     {
       "nombre": "SINT_GEN",
       "titulo": "Clientes y pólizas",
+      "modulo": "MOD_SINT_GEN",
       "mod": "mod-sint-gen",
       "dir": "sint-gen",
       "clase": "SintGen",

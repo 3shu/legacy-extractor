@@ -1,7 +1,7 @@
 import { type SidebarData } from '../types'
 
-// Menú lateral: un solo grupo sin título con las opciones del menú de Forms, etiqueta tal cual y en su orden
-// (sin MOD_*). La skill agrega cada opción al migrar su formulario.
+// Menú lateral: un grupo por módulo (nombre de modulos.yaml) con las opciones de sus formularios, etiqueta tal
+// cual; un submódulo es una opción desplegable. `generar` lo engancha al menú generado.
 export const sidebarData: SidebarData = {
   navGroups: [],
 }

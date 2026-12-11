@@ -666,6 +666,14 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
 
 ## 9. Estado actual
 
+- **Plantilla React: menú y listado (2026-12-11, rama `docs-flujo-migracion`, pendiente de aprobación):** menú con un
+  grupo por módulo de `modulos.yaml` y submódulos como opción desplegable (`generado.ts` ahora es `NavGroup[]`;
+  `generar` migra el enganche antiguo de `sidebar-data.ts`; el manifiesto del módulo lleva `submodulo` si lo hay).
+  `ListadoRegistros` (misma API `ColumnDef`): filtro de texto, facetas para ítems con lista, orden, «Columnas», menú
+  «…» por fila (Editar / Borrar con confirmación); clic en fila = elegir (maestro-detalle). Modal: campos en dos
+  columnas y solo Guardar. Golden React regenerado; `test_menu_por_modulo_y_submodulo`. Pruebas Python: 276 pasan.
+  Web: `tsc -b`, eslint y `vite build` en verde sobre una copia de formstoreact; probado en el navegador (listado,
+  menú «…», modal). Sin probar en un maestro-detalle real (formstoreact no tiene; FIANZAS sin app React local).
 - **Cierre del paso 12 (2026-12-11):** corregido el fallo silencioso de `generar` con ids en minúsculas (y aviso de
   ids que no están en el plan); `test_bd_viva_coincide_con_fixtures` vuelve a pasar con la BD levantada.
   Pruebas Python: 275 pasan, 0 omitidas (BD levantada). `paso-12c` unida a la rama `release/paso-12`.

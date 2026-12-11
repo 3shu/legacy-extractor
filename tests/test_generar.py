@@ -178,3 +178,24 @@ def test_filas_a_mano_sin_distinguir_mayusculas(tmp_path, capsys):
     assert "trigger:b02.anular" in (docs / "TRAZABILIDAD_SINT_GEN.md").read_text(encoding="utf-8")
     err = capsys.readouterr().err
     assert "TRIGGER:B02.ANULR.WHEN-BUTTON-PRESSED" in err and "ANULAR" not in err
+
+
+def test_menu_por_modulo_y_submodulo(tmp_path):
+    """Menú: un grupo por módulo; un submódulo (modulos.yaml) es una opción desplegable. Migra el enganche antiguo."""
+    salida, destino = preparar(tmp_path), _app(tmp_path)
+    man = salida / "migracion" / "manifiesto_MOD_SINT_GEN.json"
+    d = json.loads(man.read_text(encoding="utf-8"))
+    for a in d["artefactos"]:
+        if a["id"].upper() == "FORMULARIO:SINT_GEN":
+            a["submodulo"] = "CLIENTES"
+    man.write_text(json.dumps(d), encoding="utf-8")
+    datos = destino / "aplicacion/web/src/components/layout/data"
+    s = (datos / "sidebar-data.ts").read_text(encoding="utf-8")
+    (datos / "sidebar-data.ts").write_text(
+        s.replace("import { type SidebarData } from '../types'", "import { type SidebarData } from '../types'\nimport { menuGenerado } from './generado'")
+        .replace("navGroups: [],", "navGroups: [{ items: menuGenerado }],"), encoding="utf-8")
+    _generar(salida, destino, "MOD_SINT_GEN")
+    menu = (datos / "generado.ts").read_text(encoding="utf-8")
+    assert 'title: "MOD_SINT_GEN",' in menu and 'title: "CLIENTES",' in menu
+    assert menu.index('"CLIENTES"') < menu.index('"Clientes y pólizas"')
+    assert "navGroups: menuGenerado," in (datos / "sidebar-data.ts").read_text(encoding="utf-8")
