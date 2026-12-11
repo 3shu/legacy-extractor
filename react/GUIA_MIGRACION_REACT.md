@@ -32,19 +32,30 @@ llaman a otros, el menú al final.
 
 1. **Contexto:** modelo del formulario (y su XML si hace falta); columnas y constraints reales de la BD
    (`DBA_TAB_COLUMNS`, `DBA_CONSTRAINTS`). No inventar tablas, columnas ni reglas.
-2. **Trazabilidad primero:** copiar `react/plantillas/TRAZABILIDAD.md` a `clientes/<c>/react/<MÓDULO>/`; una fila
-   por id de `legacy-extractor cobertura`, destino según `equivalencias.md` y columna Sombra (escenario, `no aplica`
-   o `no cubre (built-in <X>)`). Ejemplo lleno: `react/referencia/TRAZABILIDAD_ORDERS.md`.
-3. **App (primera vez por cliente):** copiar `react/plantillas/aplicacion/` a `clientes/<c>/react/aplicacion/`,
+2. **App (primera vez por cliente):** copiar `react/plantillas/aplicacion/` a `clientes/<c>/react/aplicacion/`,
    reemplazar `LX-PLANTILLA` / `LX Plantilla` / `lx-plantilla` (alias, nombre visible, prefijo npm; también en los
    `package-lock.json`), crear `aplicacion/.env` desde `.env.example`, y en `api/` y `web/`:
    `npm ci && npm run build && npm test` en verde.
-4. **API:** módulo NestJS del formulario en `api/src/<mod>/<form>/` copiando el patrón de
-   `react/referencia/api/`. SQL sin calificar (sinónimos, como Forms). Los paquetes y triggers de BD se invocan; solo
-   lo que era lógica del `.fmb` se reimplementa (`rules.ts`, `// Origen: ...`) o va a un paquete nuevo en
-   `clientes/<c>/react/<MÓDULO>/sql/`, compilado sin errores. `npm run build && npm test` en verde.
-5. **Web:** pantallas en `web/src/features/<mod>/<form>/` y rutas en `web/src/routes/_app/<mod>/<form>...`,
-   copiando `react/referencia/web/`; ítem en el menú lateral. `npm run build && npm test` en verde.
+3. **Generar:** lo mecánico lo escribe el generador.
+
+   ```bash
+   .venv/bin/legacy-extractor clasificar clientes/<c>/salida --cliente clientes/<c>/config
+   .venv/bin/legacy-extractor planificar clientes/<c>/salida --cliente clientes/<c>/config
+   .venv/bin/legacy-extractor generar clientes/<c>/salida <MÓDULO> --destino react --destino-dir clientes/<c>/react
+   ```
+
+   Resultado: código en `aplicacion/` (`api/src/<mod>/generado/`, `web/src/features/<mod>/generado/`), puntos de
+   extensión `manual/<form>/reglas.ts` (api y web; se crean una vez y nunca se sobrescriben) y
+   `clientes/<c>/react/<MÓDULO>/generado/` con `TRAZABILIDAD_<FORM>.md` prellenada y `TAREAS_IA.json`. Lo que está
+   en `generado/` no se edita: se reescribe en cada ejecución. Ejemplo con tiempos reales:
+   `docs/guia-levantar-local.md` §3.
+4. **Resolver las tareas:** cada entrada de `TAREAS_IA.json` se resuelve en `manual/<form>/reglas.ts` (`// Origen:
+   <id>`), copiando patrones de `react/referencia/`. Los paquetes y triggers de BD se invocan; PL/SQL nuevo, solo si
+   hace falta, en `clientes/<c>/react/<MÓDULO>/sql/`. Por cada id resuelto, una fila en
+   `clientes/<c>/react/<MÓDULO>/TRAZABILIDAD_<FORM>.md` (a mano) con estado `migrado`, `no migrado: <razón>` o
+   `pendiente-humano: <razón>` y la columna Sombra (escenario, `no aplica` o `no cubre (built-in <X>)`).
+5. **Volver a generar** hasta 0 tareas (`generar` copia las filas a mano en la trazabilidad generada y las quita de
+   `TAREAS_IA.json`); `npm run build && npm test` en verde en `api/` y `web/`.
 6. **Sombra** (obligatoria si el formulario invoca PL/SQL o reimplementa reglas): copiar
    `react/plantillas/sombra_PLANTILLA.py` a `clientes/<c>/react/<MÓDULO>/sombra/sombra_<form>.py`. Camino legado:
    solo lo que vive en la BD y el código del `.fmb` con `:BLOQUE.ITEM` → bind (`bind_items`); camino moderno: la
@@ -56,7 +67,7 @@ llaman a otros, el menú al final.
    `PRUEBAS.md` (de `react/plantillas/PRUEBAS.md`) contra el mismo formulario en el Forms de la VM, comparando
    pantalla y estado de la BD. Lo que no se pueda ver lo confirma el usuario. Los casos que escriben en la BD
    usan ids desechables y se dejan los datos como estaban.
-8. **Cerrar:** `legacy-extractor cobertura … TRAZABILIDAD.md` en `Faltan (0)` / `Sobran (0)`; `PENDIENTES.md`,
+8. **Cerrar:** `legacy-extractor cobertura … <MÓDULO>/generado/TRAZABILIDAD_<FORM>.md` en `Faltan (0)` / `Sobran (0)`; `PENDIENTES.md`,
    `MEJORAS_SEGURIDAD.md` (de `react/plantillas/MEJORAS_SEGURIDAD.md`) y `PATRONES_NUEVOS.md` (de
    `react/plantillas/PATRONES_NUEVOS.md`) al día.
 

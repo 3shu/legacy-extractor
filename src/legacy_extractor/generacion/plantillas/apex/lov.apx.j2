@@ -1,0 +1,18 @@
+lov {{ nombre }} (
+    name: {{ lov.lov }}
+    source {
+        location: localDatabase
+        type: sqlQuery
+        sqlQuery:
+            ```sql
+            {{ lov.consulta }}
+            ```
+    }
+    columnMapping {
+        return: {{ retorno }}
+        display: {{ display }}
+    }
+    comments {
+        comments: NO EDITAR: generada por legacy-extractor (generar --destino apex). Origen: LOV:{{ lov.lov }} (grupo {{ lov.grupo }}) del formulario {{ form }}
+    }
+)

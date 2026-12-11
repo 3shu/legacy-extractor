@@ -1,0 +1,41 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<!-- Sintético (paso 12d): criterios de pantalla con LOV (sin binds y con bind a otro criterio) y LOV del registro
+     con bind a un campo del propio registro. Forma de CONTFIAN de La Regional, sin sus datos. -->
+<Module version="122010400" xmlns="http://xmlns.oracle.com/Forms">
+   <FormModule Name="SINT_LOV" Title="Pólizas por producto">
+      <Coordinate CharacterCellWidth="-7157" RealUnit="Point" DefaultFontScaling="true" CharacterCellHeight="0" CoordinateSystem="Real"/>
+      <Block Name="B01" DatabaseBlock="false">
+         <Item Name="CODPOL" CanvasName="CV_PRINCIPAL" ItemType="Text Item" DataType="Char" MaximumLength="4" LovName="LV_PROD"/>
+         <Item Name="NUMPOL" CanvasName="CV_PRINCIPAL" ItemType="Text Item" DataType="Number" MaximumLength="10" LovName="LV_POL"/>
+      </Block>
+      <Block Name="B02" QueryDataSourceName="POLIZA" WhereClause="CODPOL = :B01.CODPOL AND NUMPOL = :B01.NUMPOL" RecordsDisplayCount="1">
+         <Item Name="CODPOL" Prompt="Producto" CanvasName="CV_PRINCIPAL" ItemType="Text Item" ColumnName="CODPOL" DataType="Char" MaximumLength="4"/>
+         <Item Name="NUMPOL" Prompt="Póliza" CanvasName="CV_PRINCIPAL" ItemType="Text Item" ColumnName="NUMPOL" DataType="Number" MaximumLength="10"/>
+         <Item Name="CODPLAN" Prompt="Plan" CanvasName="CV_PRINCIPAL" ItemType="Text Item" ColumnName="CODPLAN" DataType="Char" MaximumLength="3" LovName="LV_PLAN"/>
+      </Block>
+      <Canvas Name="CV_PRINCIPAL" CanvasType="Content" WindowName="WIN_PRINCIPAL"/>
+      <LOV Name="LV_PROD" RecordGroupName="RG_PROD" Title="Productos">
+         <LOVColumnMapping Name="DESCPROD"/>
+         <LOVColumnMapping Name="CODPROD" ReturnItem="B01.CODPOL"/>
+      </LOV>
+      <LOV Name="LV_POL" RecordGroupName="RG_POL" Title="Pólizas">
+         <LOVColumnMapping Name="NUMPOL" ReturnItem="B01.NUMPOL"/>
+      </LOV>
+      <LOV Name="LV_PLAN" RecordGroupName="RG_PLAN" Title="Planes">
+         <LOVColumnMapping Name="CODPLAN" ReturnItem="B02.CODPLAN"/>
+         <LOVColumnMapping Name="DESCPLAN"/>
+      </LOV>
+      <RecordGroup Name="RG_PROD" RecordGroupType="Query" RecordGroupQuery="SELECT descprod, codprod FROM producto">
+         <RecordGroupColumn Name="DESCPROD" ColumnDataType="Character"/>
+         <RecordGroupColumn Name="CODPROD" ColumnDataType="Character"/>
+      </RecordGroup>
+      <RecordGroup Name="RG_POL" RecordGroupType="Query" RecordGroupQuery="SELECT numpol FROM poliza WHERE codprod = :B01.CodPol ORDER BY 1 DESC">
+         <RecordGroupColumn Name="NUMPOL" ColumnDataType="Number"/>
+      </RecordGroup>
+      <RecordGroup Name="RG_PLAN" RecordGroupType="Query" RecordGroupQuery="SELECT codplan, descplan FROM plan_prod WHERE codprod = :B02.CODPOL">
+         <RecordGroupColumn Name="CODPLAN" ColumnDataType="Character"/>
+         <RecordGroupColumn Name="DESCPLAN" ColumnDataType="Character"/>
+      </RecordGroup>
+      <Window Name="WIN_PRINCIPAL" Title="Pólizas por producto"/>
+   </FormModule>
+</Module>

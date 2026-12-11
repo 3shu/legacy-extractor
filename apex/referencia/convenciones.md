@@ -12,17 +12,17 @@ cliente (`clientes/<c>/apex/convenciones.md`).
 | Id de aplicación | `100` (local; en el cliente, el que asigne su APEX) | `100` |
 | Alias de aplicación | Nombre corto del cliente en minúsculas con guiones | `cafeteria` |
 | Fuente APEXlang | `clientes/<c>/apex/aplicacion/` (se importa siempre completa) | — |
-| Páginas por módulo | Bloques de 100 por módulo, en el orden de `config/modulos.yaml` (módulo 1 → 1000–1099, módulo 2 → 1100–1199…) | ORDERS = 1000–1099 |
+| Páginas por módulo | Bloques de 100 por módulo; la base propuesta es 1000 + 100 × posición alfabética del módulo en `<salida>/plan/` (o la primera libre). Una vez asignados, los números no cambian: quedan en `clientes/<c>/apex/paginas_apex.json` (no borrar). `<base>+0..49`: generadas por `generar --destino apex` (pantalla k: listado `+2k`, modal `+2k+1`; un detalle solo tiene modal); `<base>+50..99`: manuales | MOD_CATEGORIES_FORM = 1000–1099 |
 | Páginas comunes | 1 = inicio, 9999 = login, 0 = global | — |
-| Alias de página | `<MOD>-<FORM>` (con sufijo `-<parte>` si un formulario da varias páginas) | `ORDERS-ORDERS`, `ORDERS-ORDERS-ESTADO` |
-| Paquete de lógica | `<MOD>_<FORM>_PKG` (paquetes existentes del cliente se invocan, no se copian) | `ORDERS_ORDERS_PKG` |
+| Alias de página | Generadas: `<MOD>-<FORM>-<BLOQUE>` (listado) y `<MOD>-<FORM>-<BLOQUE>-REGISTRO` (modal); manuales: `<MOD>-<FORM>-<parte>` | `MOD-ORDERS-ORDERS-ORDERS`, `MOD-ORDERS-ORDERS-ORDERS-REGISTRO` |
+| Paquete de lógica | `<MOD>_<FORM>_MANUAL_PKG` (lo crea `generar` una vez con los ganchos `al_cargar`, `validar`, `antes_de_guardar`, `despues_de_guardar`; paquetes existentes del cliente se invocan, no se copian) | `MOD_ORDERS_ORDERS_MANUAL_PKG` |
 | Ítems de página | `P<página>_<ITEM del modelo>` | `P1000_ORDER_ID` |
 | Esquema de análisis | El dueño de las tablas (con varios esquemas se decide por cliente y se anota aquí) | `APP_DATA` |
 | Workspace local | `LX_MIGRA` | — |
 | Autorizaciones | `rol-<rol de BD en minúsculas>` | `rol-lx-ventas` |
 | LOV compartidas | `<tabla>-<columna mostrada>` (como las nombra APEX) | `categories-category-name` |
 | `executionMappingIdentifier` | `<página><nn>` (único dentro de la app) | `100001` |
-| Origen de cada regla | `comments { comments: Origen: <trigger o unidad del .fmb> }` en APEXlang; `-- Origen: ...` en PL/SQL | `Origen: ORDERS.ORDERS.PRE-INSERT` |
+| Origen de cada regla | `comments { comments: Origen: <id de la trazabilidad> }` en APEXlang; `-- Origen: <id>` en PL/SQL (varios ids separados por comas; `verificar` los busca) | `-- Origen: TRIGGER:ORDERS.PRE-INSERT` |
 
 ## Cambios por cliente
 

@@ -65,14 +65,14 @@ def test_resolver_herencia():
     assert kp.codigo is None and kp.no_extraido == [] and kp.hereda_de.origen_codigo.archivo == "PADRE_fmb.xml"
     assert [n.razon for n in _trigger(hijo, "WHEN-NEW-ITEM-INSTANCE").no_extraido] == [
         "heredado de PADRE.WHEN-NEW-ITEM-INSTANCE; el objeto no está en el módulo padre"]
-    assert avisos == ["herencia: 3 trigger(s)/unidad(es) con el código del módulo padre, 1 vacíos en el padre; "
+    assert avisos == ["herencia: 4 trigger(s)/unidad(es) con el código del módulo padre, 1 vacíos en el padre; "
                       "4 sin resolver: ABUELO (2), AUSENTE (1), PADRE (1)"]
 
 
 def test_codigo_heredado_no_suma_en_el_hijo():
     hijo, padre = _extraer("HIJO_fmb.xml"), _extraer("PADRE_fmb.xml")
     resolver_herencia([hijo, padre], [])
-    assert len(list(codigos(hijo))) == 4  # 3 heredados + el sobrescrito
+    assert len(list(codigos(hijo))) == 5  # 4 heredados + el sobrescrito
     assert [c.texto for _, c in codigos(hijo, heredado=False)] == ["GO_BLOCK('TB_CTRL');"]
 
 

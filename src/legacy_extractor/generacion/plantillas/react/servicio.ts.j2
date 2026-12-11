@@ -1,0 +1,123 @@
+// Generado por legacy-extractor (generar --destino react) desde plan/{{ f.nombre }}.json. NO EDITAR: se reescribe en
+// cada ejecución. La lógica de la IA o de una persona va en ../../manual/{{ f.dir }}/reglas.ts (TAREAS_IA.json).
+import { Injectable, NotFoundException } from '@nestjs/common';
+import oracledb from 'oracledb';
+import { OracleService } from '../../../oracle.service';
+import { reglas as reglasManual } from '../../manual/{{ f.dir }}/reglas';
+import type * as dto from './dto';
+
+type Fila = Record<string, unknown>;
+type Filtros = Record<string, string | undefined>;
+
+/** Ganchos por bloque (manual/{{ f.dir }}/reglas.ts). Corren en la misma transacción que la operación generada. */
+export type Ganchos = {
+  despuesDeConsultar?: (c: oracledb.Connection, filas: Fila[], filtros: Filtros) => Promise<void>;
+  antesDeGuardar?: (
+    c: oracledb.Connection,
+    op: 'insertar' | 'actualizar' | 'borrar',
+    registro: Fila | null,
+    rowid: string | null,
+  ) => Promise<void>;
+};
+/** Acción con nombre (botones, validaciones al salir de un campo): POST accion/<nombre>; devuelve lo que la web necesite. */
+export type Accion = (c: oracledb.Connection, cuerpo: Fila) => Promise<unknown>;
+export type Reglas = Partial<Record<{% for b in bloques %}'{{ b.bloque }}'{{ ' | ' if not loop.last }}{% endfor %}, Ganchos>> & {
+  acciones?: Record<string, Accion>;
+};
+
+const valor = (v: string | undefined) => (v === undefined || v === '' ? null : v);
+/** 'aaaa-mm-dd' (o ISO) → Date local, como el DATE de Forms sin hora. */
+const fecha = (v: unknown): Date | null => {
+  if (v == null || v === '') return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v));
+  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date(String(v));
+};
+
+/** {{ f.nombre }} — {{ f.titulo }} (módulo {{ f.modulo }}). Acceso como el usuario de la sesión; SQL sin calificar. */
+@Injectable()
+export class {{ f.clase }}Service {
+  constructor(private readonly db: OracleService) {}
+
+  /** manual/{{ f.dir }}/reglas.ts; las pruebas del SQL generado lo dejan vacío. */
+  reglas: Reglas = reglasManual;
+
+  /** Acción de manual/{{ f.dir }}/reglas.ts, en una transacción (COMMIT si termina bien). 404 si no existe. */
+  accion(nombre: string, cuerpo: Fila): Promise<unknown> {
+    const fn = Object.hasOwn(this.reglas.acciones ?? {}, nombre) ? this.reglas.acciones![nombre] : undefined;
+    if (!fn) throw new NotFoundException(`Acción ${nombre} no definida en manual/{{ f.dir }}/reglas.ts`);
+    return this.db.run((c) => fn(c, cuerpo));
+  }
+{% for b in bloques %}
+
+  // Generado: listado ({{ b.arquetipo }}) · Origen: BLOQUE:{{ b.bloque }}
+  list{{ b.ident }}(q: Filtros): Promise<Fila[]> {
+    const sql = {{ b.sql_select | tojson }};
+    const binds = { {% for p in b.filtros %}{{ p }}: valor(q.{{ p }}){{ ', ' if not loop.last }}{% endfor %} };
+    return this.db.run(async (c) => {
+      const filas = (await c.execute<Fila>(sql, binds)).rows ?? [];
+{%- for lk in b.lookups %}
+      // Generado: {{ lk.patron }} · Origen: {{ lk.origen }} (POST-QUERY por fila, como Forms)
+      // ponytail: una llamada por fila (N+1, igual que Forms); si pesa, pasarlo a JOIN en la consulta.
+      for (const fila of filas) {
+        const r = await c.execute<Fila>({{ lk.codigo | tojson }}, {
+{%- for e in lk.entradas %}
+          {{ e.param }}: {{ e.expr }},
+{%- endfor %}
+{%- for s in lk.salidas %}
+          {{ s.param }}: { dir: oracledb.BIND_OUT, type: oracledb.STRING, maxSize: 4000 },
+{%- endfor %}
+        });
+        const out = (r.outBinds ?? {}) as Fila;
+{%- for s in lk.salidas %}
+        fila.{{ s.clave }} = out.{{ s.param }} ?? null;
+{%- endfor %}
+      }
+{%- endfor %}
+      await this.reglas['{{ b.bloque }}']?.despuesDeConsultar?.(c, filas, q);
+      return filas;
+    });
+  }
+{%- if b.ops.insertar %}
+
+  // Generado: alta · Origen: BLOQUE:{{ b.bloque }} (COMMIT_FORM de un registro nuevo)
+  create{{ b.ident }}(d: dto.{{ b.dto }}): Promise<void> {
+    return this.db.run(async (c) => {
+      await this.reglas['{{ b.bloque }}']?.antesDeGuardar?.(c, 'insertar', d as unknown as Fila, null);
+      await c.execute({{ b.insert_sql | tojson }}, {{ b.binds_registro }});
+    });
+  }
+{%- endif %}
+{%- if b.ops.actualizar %}
+
+  // Generado: cambio por ROWID (como Forms) · Origen: BLOQUE:{{ b.bloque }}
+  update{{ b.ident }}(rowid: string, d: dto.{{ b.dto }}): Promise<void> {
+    return this.db.run(async (c) => {
+      await this.reglas['{{ b.bloque }}']?.antesDeGuardar?.(c, 'actualizar', d as unknown as Fila, rowid);
+      const r = await c.execute({{ b.update_sql | tojson }}, { ...{{ b.binds_registro }}, rowid_: rowid });
+      if (!r.rowsAffected) throw new NotFoundException();
+    });
+  }
+{%- endif %}
+{%- if b.ops.borrar %}
+
+  // Generado: borrado por ROWID · Origen: BLOQUE:{{ b.bloque }}{% if b.relaciones %} (FK de la BD: ORA-02292 → 409){% endif %}
+  delete{{ b.ident }}(rowid: string): Promise<void> {
+    return this.db.run(async (c) => {
+      await this.reglas['{{ b.bloque }}']?.antesDeGuardar?.(c, 'borrar', null, rowid);
+      const r = await c.execute({{ b.delete_sql | tojson }}, { rowid_: rowid });
+      if (!r.rowsAffected) throw new NotFoundException();
+    });
+  }
+{%- endif %}
+{%- endfor %}
+{%- for lv in lovs %}
+
+  // Generado: lista de valores · Origen: LOV:{{ lv.lov }}, GRUPO_REGISTROS:{{ lv.grupo }}
+  lov{{ lv.ident }}(q: Filtros): Promise<Fila[]> {
+    return this.db.run(async (c) => {
+      const r = await c.execute<unknown[]>({{ lv.consulta | tojson }}, {{ lv.binds_ts }}, { outFormat: oracledb.OUT_FORMAT_ARRAY });
+      return (r.rows ?? []).map((x) => ({ {% for col in lv.columnas %}{{ col | tojson }}: x[{{ loop.index0 }}]{{ ', ' if not loop.last }}{% endfor %} }));
+    });
+  }
+{%- endfor %}
+}

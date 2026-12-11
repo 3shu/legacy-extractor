@@ -27,3 +27,8 @@ node_modules/
 dist/
 .tanstack/
 coverage/
+.DS_Store
+
+# Estado y logs de scripts/apex.sh y scripts/react.sh
+scripts/.activo/
+patrones/candidatos/

@@ -37,9 +37,9 @@ RAIZ = Path(__file__).resolve().parents[1]
 _VARIABLES_FORMS = (":GLOBAL.", ":SYSTEM.", ":PARAMETER.")
 # El catálogo lo trata como excepción predefinida (data/builtins.yaml, ignorar), pero solo existe en Forms.
 _SOLO_FORMS = {"FORM_TRIGGER_FAILURE"}
-# El catálogo los lista (sesion_bd) por su riesgo en la migración, pero son funciones de la BD: en el camino
+# El catálogo los lista (sesion_bd, control_errores) por su riesgo en la migración, pero son de la BD: en el camino
 # legado se evalúan como el usuario de sesión, igual que en Forms.
-_DE_LA_BD = {"USER", "UID", "SYS_CONTEXT"}
+_DE_LA_BD = {"USER", "UID", "SYS_CONTEXT", "RAISE_APPLICATION_ERROR"}
 
 
 class NoCubre(Exception):

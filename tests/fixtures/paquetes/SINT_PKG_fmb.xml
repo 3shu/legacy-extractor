@@ -1,0 +1,32 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<!-- Sintético (paso 12e): un trigger por regla de extracción a paquetes de BD. -->
+<Module version="122010400" xmlns="http://xmlns.oracle.com/Forms">
+   <FormModule Name="SINT_PKG" Title="Productos">
+      <Coordinate CharacterCellWidth="-7157" RealUnit="Point" DefaultFontScaling="true" CharacterCellHeight="0" CoordinateSystem="Real"/>
+      <Block Name="B01" QueryDataSourceName="LX_PRODUCTOS" RecordsDisplayCount="1">
+         <Item Name="CODIGO" Prompt="Codigo" CanvasName="CV_PRINCIPAL" ItemType="Text Item" ColumnName="CODIGO" DataType="Number">
+            <Trigger Name="WHEN-VALIDATE-ITEM" TriggerText="DECLARE&#10;  CURSOR c IS SELECT precio FROM lx_productos WHERE codigo = :B01.CODIGO;&#10;  v_precio NUMBER;&#10;BEGIN&#10;  OPEN c;&#10;  FETCH c INTO v_precio;&#10;  IF c%NOTFOUND THEN&#10;    Message('Producto inexistente');&#10;    CLOSE c;&#10;    RAISE Form_Trigger_Failure;&#10;  END IF;&#10;  CLOSE c;&#10;  :B01.PRECIO := pkg_lx.precio(:B01.CODIGO);&#10;  :B01.TOTAL := :B01.TOTAL + 1;&#10;END;"/>
+         </Item>
+         <Item Name="PRECIO" Prompt="Precio" CanvasName="CV_PRINCIPAL" ItemType="Text Item" ColumnName="PRECIO" DataType="Number">
+            <Trigger Name="WHEN-VALIDATE-ITEM" TriggerText="SELECT precio INTO :B01.PRECIO FROM lx_productos WHERE codigo = :B01.CODIGO;&#10;CALCULAR_DESCUENTO(:B01.PRECIO);"/>
+         </Item>
+         <Item Name="TOTAL" Prompt="Total" CanvasName="CV_PRINCIPAL" ItemType="Text Item" ColumnName="TOTAL" DataType="Number"/>
+         <Item Name="CANTIDAD" Prompt="Cantidad" CanvasName="CV_PRINCIPAL" ItemType="Text Item" ColumnName="CANTIDAD" DataType="Number">
+            <Trigger Name="WHEN-VALIDATE-ITEM" TriggerText=":B01.TOTAL := :B01.CANTIDAD * :B01.PRECIO;"/>
+         </Item>
+         <Item Name="NOMBRE" Prompt="Nombre" CanvasName="CV_PRINCIPAL" ItemType="Text Item" ColumnName="NOMBRE" DataType="Char" MaximumLength="40">
+            <Trigger Name="WHEN-VALIDATE-ITEM" TriggerText="DECLARE&#10;  v NUMBER;&#10;BEGIN&#10;  SELECT COUNT(*) INTO v FROM lx_productos WHERE nombre = :B01.NOMBRE;&#10;  IF v &gt; 1 THEN&#10;    MESSAGE('aviso: nombre repetido');&#10;  END IF;&#10;END;"/>
+         </Item>
+         <Item Name="CODIGO_PROVEEDOR_ALTERNO" Prompt="Codigo_Proveedor_Alterno" CanvasName="CV_PRINCIPAL" ItemType="Text Item" ColumnName="CODIGO_PROVEEDOR_ALTERNO" DataType="Number">
+            <Trigger Name="WHEN-VALIDATE-ITEM" TriggerText="IF :B01.Codigo_Proveedor_Alterno IS NULL THEN&#10;  RAISE FORM_TRIGGER_FAILURE;&#10;END IF;&#10;SELECT COUNT(*) INTO :B01.TOTAL FROM lx_productos WHERE codigo = :B01.CODIGO_PROVEEDOR_ALTERNO;"/>
+         </Item>
+         <Trigger Name="PRE-INSERT" TriggerText="SELECT lx_seq.NEXTVAL INTO :B01.Codigo FROM DUAL;"/>
+         <Trigger Name="POST-INSERT" TriggerText="SELECT COUNT(*) INTO :GLOBAL.X FROM lx_productos;"/>
+         <Trigger Name="KEY-COMMIT" TriggerText="UPDATE lx_productos SET total = 0 WHERE codigo = :B01.CODIGO;&#10;COMMIT_FORM;"/>
+         <Trigger Name="WHEN-NEW-RECORD-INSTANCE" TriggerText="SELECT COUNT(*) INTO :B01.TOTAL FROM lx_productos;&#10;lib_cliente.algo(:B01.CODIGO);"/>
+      </Block>
+      <Canvas Name="CV_PRINCIPAL" CanvasType="Content" WindowName="WIN_PRINCIPAL"/>
+      <ProgramUnit Name="CALCULAR_DESCUENTO" ProgramUnitText="PROCEDURE CALCULAR_DESCUENTO(p IN OUT NUMBER) IS&#10;  v_tope NUMBER;&#10;BEGIN&#10;  SELECT MAX(precio) INTO v_tope FROM lx_productos;&#10;  IF p &gt; v_tope THEN&#10;    p := v_tope;&#10;  END IF;&#10;END;" ProgramUnitType="Procedure"/>
+      <Window Name="WIN_PRINCIPAL" Title="Productos"/>
+   </FormModule>
+</Module>

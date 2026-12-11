@@ -79,6 +79,11 @@ Dependencias aprobadas: pydantic, lxml, oracledb (thin), jinja2, PyYAML, pytest.
 CLI con argparse (stdlib) en lugar de typer. ANTLR descartado por ahora (ver §6).
 Cualquier dependencia nueva requiere aprobación.
 
+- BD de un cliente desde un volcado `.dmp` (2026-12-09): se importa al mismo `lx-oracle` con su tablespace y
+  usuario propios; procedimiento en `docs/guia-bd-cliente-local.md`. Datos reales: solo en la Mac, nunca en git,
+  fixtures ni salidas. Contraseña en `.env` (`LX_LR_PASSWORD`). Recorrido completo (BD, pipeline, app):
+  `docs/guia-levantar-local.md`.
+
 ## 4. Arquitectura
 
 ```
@@ -120,6 +125,8 @@ legacy-extractor/
   src/.../herencia.py   código heredado de objetos subclasificados          [paso 12a]
   src/.../patrones/     firma.py (plantillas de tokens), catalogo.py (capas, validación), clasificar.py (CLI
                         `clasificar` → <salida>/clasificacion/)               [paso 12b]
+  src/.../generacion/   plan.py (CLI `planificar` → <salida>/plan/<FORM>.json), emisores/react.py +
+                        plantillas/react/ (CLI `generar --destino react`)       [paso 12c]
   patrones/           catálogo: base/<familia>/<id>.yaml, acselx/..., pruebas/<id>/ (entrada.pls +
                       esperado.json [+ no_coincide.pls]); capa cliente en clientes/<c>/config/patrones/
                       y desactivar.yaml                                       [paso 12b]
@@ -327,6 +334,126 @@ del usuario (2026-11-25).
 - Formas no reconocidas: normalizadas (`firma.forma`, sin nombres ni literales), ordenadas por formularios × líneas.
 - `clasificacion/` no va en la caché ni en el esquema; `comparar` la incluye.
 
+### Planificar y generar (paso 12c, 2026-12-09)
+- `planificar <salida> [--cliente clientes/<c>/config]` → `plan/<FORM>.json` (`formato_plan` "1"), neutral al
+  destino, desde `modelo/` + `clasificacion/`. Pantalla = bloque con tabla/vista con nombre (las otras fuentes no
+  se generan: el bloque queda pendiente). Relaciones y `WhereClause` se reescriben a SQL con `:bloque_item`
+  (`filtros`: de la fila elegida de otro bloque, de un parámetro de pantalla o desconocido). Lookups POST-QUERY
+  (`lookup_descripcion`) con binds renombrados; LOV solo si su grupo es una consulta sin binds.
+- Cada id de `cobertura` recibe `via`: generado (estructura o patrón de `plan.CUBIERTOS`), pendiente_ia (resto
+  del código) o pendiente_humano (evidencia de riesgo alto de `analysis/riesgos.py`, TIMER, OBJETO_REPORTE,
+  bloques de `generacion.yaml` → `bloques_humano`). `bloques_estandar` marca como generados los bloques que el
+  destino reemplaza (barra TB_CTRL de Acsel/x).
+- `generar <salida> <MÓDULO|FORM> --destino react --destino-dir clientes/<c>/react` exige la app creada desde
+  `react/plantillas/aplicacion/`. Reescribe `api/src/<mod>/generado/`, `web/src/features/<mod>/generado/`,
+  `web/src/routes/_app/<mod>/`, `web/src/generado/` (pantalla común: listado paginado por bloque + modal),
+  `api/src/generado.module.ts`, el menú `web/.../data/generado.ts` (SUPUESTO: título de la ventana) y
+  `<destino>/<MÓDULO>/generado/` (`TRAZABILIDAD_<FORM>.md`, `TAREAS_IA.json`, `manifiesto_generado.json`).
+  `manual/<form>/reglas.ts` (api y web) se crean una vez y nunca se tocan. `main.ts` y `sidebar-data.ts` se
+  enganchan una sola vez.
+- Cambio y borrado por ROWID (`ROWIDTOCHAR`/`CHARTOROWID`, como Forms): no se inventan claves primarias.
+  Tipos y longitudes del `.fmb` (sin instantánea de BD). Lookups: el PL/SQL original en un bloque anónimo por
+  fila (N+1, como Forms). Botones con el nombre del built-in de Forms (CREATE_RECORD, DELETE_RECORD, COMMIT_FORM)
+  como texto accesible: único texto que no sale del formulario.
+- `TAREAS_IA.json`: un paquete por pendiente_ia con código, ítems, tablas (lexer), rutinas, built-ins y destino en
+  `manual/`; el código heredado del mismo objeto padre va una vez (`tambien_en`).
+- PL/SQL: solo el paquete `LX_<FORM>` de 12e (copiado a `<MÓD>/sql/`). La plantilla se copia a `clientes/<c>/react/aplicacion/` (sin `node_modules`;
+  `npm ci --offline` usa la caché local de npm).
+- Ganchos de `manual/` (12d, 2026-12-09). API (`Reglas`): por bloque `despuesDeConsultar`/`antesDeGuardar`, y
+  `acciones` con nombre servidas en `POST api/<mod>/<form>/accion/:nombre` (misma transacción; 404 si no existe).
+  Web (`ReglasWeb`): `validar` (bloque), `validarItem` (BLOQUE.ITEM, al salir si cambió, como WHEN-VALIDATE-ITEM),
+  `botones` (BLOQUE.ITEM; la definición trae los botones visibles con su etiqueta del `.fmb`; devuelven el
+  registro a guardar y el mensaje), `etiquetas` (cabeceras pintadas fuera del ítem) y `mensajeGuardado` (bloque;
+  null = sin mensaje). Un 409 sin código ORA (ConflictException de `manual/`) se muestra tal cual, como la alerta.
+  Una alerta de un POST-QUERY: `despuesDeConsultar` pone `aviso_` (texto o lista) en la fila y la pantalla lo muestra.
+  `parametros` (clave = `param` del criterio): valor con el que se consulta al aplicar el criterio (p. ej. LPAD del
+  KEY-NEXT-ITEM); `sinFilas` (bloque): MESSAGE cuando la consulta no trae filas. `validarItem` sin `mensaje` solo
+  pone valores (cálculos de WHEN-VALIDATE-ITEM).
+- LOV con binds (12d): `planificar` reescribe sus binds como los filtros (`pantalla`, `bloque` = fila elegida,
+  `registro` = campo del registro abierto, sin colapsar espacios); `lov` en los criterios de pantalla y
+  `lovs_parametros`. La API recibe los binds por query string. La Regional: LOV pendientes 1.157 → 611 (423 en
+  ítems de bloques de control que no son criterios, 128 sin ítem que las use, 42 con :GLOBAL/:PARAMETER/:SYSTEM,
+  14 grupos que no son consulta, 4 otros).
+- Fila a mano con estado `pendiente-humano: <razón>`: sale de `TAREAS_IA.json` y cuenta como pendiente-humano.
+- **Destino APEX (2026-12-10, spec `2026-12-10-generar-apex-y-skills-design.md`).** `generar --destino apex
+  --destino-dir clientes/<c>/apex` (`generacion/emisores/apex.py` + `plantillas/apex/`); lo común a los dos emisores
+  en `generacion/comun.py` (golden de React en `tests/golden/generar_react/`). Por pantalla: listado (Interactive
+  Report, `ROWIDTOCHAR(ROWID) AS LX_ROWID`) en `<base>+2k` y modal (región form, clave ROWID verificada en
+  `apex import`) en `<base>+2k+1`; base propuesta = 1000 + 100 × posición alfabética del módulo en `plan/` (o la primera libre),
+  y los números asignados no cambian nunca (`<destino>/paginas_apex.json`); 25 pantallas por módulo como máximo
+  (ErrorGenerar); LOV con nombre `<mod>-<form>-<lov>`; las tareas salen de todos los formularios del módulo; `<base>+50..99` manuales. Un detalle (filtros de un bloque generado) no tiene
+  listado: va como Interactive Report en la modal del maestro, con alta que lleva la clave del maestro. LOV solo
+  sin binds y con un único retorno a un campo con columna. Lo no cubierto (lookups, LOV con binds, criterios y
+  parámetros de pantalla, pantallas filtradas por otra cosa) pasa a pendiente_ia con `sin generador en destino
+  apex`. Paquete manual `<MÓDULO>/sql/<mod>_<form>_manual_pkg.sql` (se crea una vez) con los ganchos `al_cargar`,
+  `validar` (devuelve el texto del error), `antes_de_guardar` y `despues_de_guardar` (`p_operacion` = `:REQUEST`
+  = INSERT/UPDATE/DELETE). `navigation-menu.apx` es del generador. `apex validate` sin conexión en
+  `test_generar_apex.py::test_apex_validate` (se omite sin SQLcl).
+- Skills `migrar-react` y `migrar-apex` (2026-12-10): parten de `planificar` + `generar` y resuelven solo
+  `TAREAS_IA.json`; filas a mano en `<MÓDULO>/TRAZABILIDAD_<FORM>.md`; cierre con `cobertura` sobre
+  `generado/TRAZABILIDAD_<FORM>.md`.
+- Pendiente del extractor: `librerias_adjuntas` del formulario sale vacío aunque el XML trae `<AttachedLibrary>`
+  (CONTFIAN: LIBACSEL, WEBUTIL).
+  El spec generado deja `svc.reglas = {}`: prueba solo el SQL; `manual/` tiene sus propias pruebas.
+- Lo resuelto a mano va en `<destino>/<MÓDULO>/TRAZABILIDAD_<FORM>.md` (filas con el id entre comillas invertidas):
+  `generar` copia esas filas en lugar de la pendiente, las quita de `TAREAS_IA.json` y las cuenta como
+  `resuelto_manual` en el manifiesto.
+- `bloques_estandar` también cubre los triggers **heredados** de ese bloque (p. ej. `TB_CTRL` → `FR_TB`); un
+  trigger propio del formulario en el bloque sigue pendiente.
+
+### Verificar y aprender (pasos 12d y 12f, 2026-12-10)
+
+Diseño `docs/superpowers/specs/2026-12-10-verificar-aprender-design.md`; plan
+`docs/superpowers/plans/2026-12-10-verificar-aprender.md`.
+- `verificar <salida> <MÓD> --destino react|apex --destino-dir <dir> [--build]` (`verificar.py`): por formulario
+  del manifiesto, cobertura 0/0 sobre `generado/TRAZABILIDAD_<FORM>.md`, tareas cerradas (un pendiente con fila y
+  tarea cuenta una vez), **`pendiente-humano` es diferencia** (decisión de Mario: «0 diferencias» = terminado),
+  archivos del manifiesto (y `paquete_manual` en APEX), filas `migrado` a mano que citan `manual` con su
+  `Origen: <id>` en `manual/` o en el `*_manual_pkg.sql` (varios ids por línea; se quita `.:;` final), rutas citadas
+  (spans sin espacios con `/` y sin `...`) existentes, `no migrado` con razón, y sombra leída de
+  `RESULTADOS_SOMBRA_<FORM>.md` (si falta: «sin sombra», no es diferencia). APEX: `apex validate` si hay SQLcl;
+  React: `npm run build` con `--build`; si no, «omitido». Escribe `<MÓD>/VERIFICACION.md` + `.json`; salida 0/1/2.
+- `patrones proponer <salida> --destino-dir <dir>` (`patrones/aprender.py`): filas `migrado` de
+  `<MÓD>/TRAZABILIDAD_<FORM>.md` (no el `TRAZABILIDAD.md` antiguo) que `clasificar` deja en `no_reconocido` →
+  forma normalizada → cuenta esa forma en todo el cliente → `patrones/candidatos/<c_hash>/` (en `.gitignore`): firma
+  exacta desde la forma, `entrada.pls` sintético, `descripcion`/`destinos` en `PENDIENTE`, solo triggers con prefijo
+  estándar (`WHEN-`, `KEY-`, `PRE-`, `POST-`, `ON-`), `evidencia` solo con cifras. Nada del cliente llega a git.
+- `patrones promover <cid> --capa base|acselx [--grupo]`: es la aprobación humana. Prueba en una copia del catálogo
+  (YAML válido, sin `PENDIENTE`, **todos** los casos de `pruebas/` en verde) y solo entonces escribe
+  `<capa>/<grupo>/<id>.yaml` (grupo por defecto `aprendidos` o el del patrón reemplazado; versión +1 si reemplaza),
+  `pruebas/<id>/` y borra el candidato. `probar_caso` (en `aprender.py`) es también lo que usa `test_patrones`.
+- Lección: las formas exactas casi no se repiten (FIANZAS: 18 candidatos, 17 en un solo formulario); el valor está
+  en que una persona amplíe la firma antes de promover.
+
+### Extracción a paquetes (paso 12e, 2026-12-11)
+
+Diseño `docs/superpowers/specs/2026-12-11-extraccion-paquetes-design.md`; plan
+`docs/superpowers/plans/2026-12-11-extraccion-paquetes.md`.
+- `generacion/paquetes.py` (sin red): candidatos = `TRIGGER:`/`UNIDAD:` en `pendiente_ia` con código. Reglas en orden
+  (la primera que se cumple va a `paquete_descartado`): `unidad:<tipo>` (unidades que no son procedimiento/función),
+  `consulta:<S>` (solo SELECT/INSERT/UPDATE/DELETE/MERGE/SECUENCIA), `control_errores:<S>` (solo RAISE, WHEN OTHERS,
+  RAISE_APPLICATION_ERROR), `mensaje:<S>` (solo MESSAGE), `categoria:<cat>` (cualquier otra: `:GLOBAL`, `:SYSTEM`,
+  navegación, transacción…), `unidad_con_items`, `llamada:<S>` (resuelta si el nombre o su prefijo está en la
+  instantánea de BD o es una unidad extraída; unidades hasta punto fijo), `sin_sql`, `mensaje_sin_raise` y, tras
+  traducir, `builtin:<N>` (red de seguridad). La regla de `:SYSTEM` antes que `COMMIT_FORM` gana por orden de
+  aparición (ORDERS `CTRL.TOTALS_BTN` → `categoria:variable_system`).
+- Error (opción b): `MESSAGE(x)` → `v_lx_mensaje := x` (primer argumento) solo si un `RAISE FORM_TRIGGER_FAILURE`
+  le sigue en la misma secuencia de sentencias (BEGIN/IF/LOOP/CASE suben el nivel; ELSE/ELSIF/WHEN/EXCEPTION o el
+  END del bloque cortan; RETURN/GOTO/EXIT en cualquier nivel también); RAISE → `RAISE_APPLICATION_ERROR(-20000, v_lx_mensaje)`. Sobre tokens: cadenas y
+  comentarios intactos.
+- Firma: `p_<item>` (o `p_<bloque>_<item>` si se repite), modo IN si solo se lee y IN OUT si se escribe (nunca OUT:
+  una escritura condicional que no ocurre dejaría el ítem en NULL; Forms lo conserva — revisión final),
+  tipo NUMBER/DATE/VARCHAR2 del ítem; `tabla`/`columna` del campo del plan. Procedimiento `<BLOQUE>_<ITEM>_<EVENTO>`,
+  > 30 → 25 + `_` + 4 hex de sha1. `DECLARE` → sus declaraciones tras `IS` (el BEGIN principal es el último del nivel
+  superior). Unidades: privadas, texto tal cual, antes de los triggers (`"privada": true`, sin llamada desde el
+  destino). Si `LX_<FORM>` ya está en la instantánea con otro texto (normalizado: mayúsculas, sin espacios, sin
+  `CREATE OR REPLACE` ni `/`), aviso y no se genera; con el mismo texto (reinstalado y reextraído) se genera igual.
+- `sombra/lx_paquetes.py`: casos = producto cartesiano (≤ 20) de 3 valores distintos de la columna + NULL (o
+  NULL/0/1, NULL/'A', NULL/fecha); camino legado = original traducido + `bind_items` con las unidades privadas
+  declaradas en el bloque; error comparado por (código, primera línea); secuencia → OUT por nulidad.
+  `RAISE_APPLICATION_ERROR` pasó a `lx_sombra._DE_LA_BD` (es PL/SQL de la BD).
+- Techo conocido (`ponytail:` en `extraer`): unidades en orden del modelo, sin declaraciones adelantadas.
+
 ## 7. Datos de prueba
 
 | Origen | Uso | Licencia |
@@ -494,10 +621,77 @@ Plan `docs/superpowers/plans/2026-12-05-migracion-apex.md`; diseño `docs/superp
 ### Paso 12 — Pipeline híbrido (en curso, 2026-12-09)
 Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pasos 12a–12f).
 - 12a ✔ `convertir` + `todo` de La Regional; herencia y objetos de grupo ausentes. Pirámide pendiente (VM 12.2.1.19).
-- 12b ✔ (pendiente de aprobación) motor de firmas, catálogo base/acselx, `clasificar`.
-- 12c–12f: pendientes.
+- 12b ✔ (aprobado 2026-12-11) motor de firmas, catálogo base/acselx, `clasificar`.
+- 12c ✔ (aprobado 2026-12-11) `planificar` + `generar --destino react`; piloto FIANZAS de La Regional.
+- 12d en curso (2026-12-09): ganchos nuevos de `manual/` en el emisor React, trazabilidad a mano por formulario y
+  `bloques_estandar` para triggers heredados. FIRMFIAN, PLANFIAN y CONTFIAN resueltos (`cobertura` 0/0 en los tres; api 64
+  pruebas Jest y web 31 vitest en verde; sombra y navegador pendientes sin BD de La Regional; el PL/SQL de las
+  POST-QUERY de CONTFIAN sin compilar en BD). FIANZAS: 128 → 59 tareas. CONTFIAN: la generación del contrato Word
+  (OLE) pasa a pendiente-humano por decisión del usuario. En PLANFIAN, LOV8, ON-CHECK-DELETE-MASTER de B02 y 8 alertas quedan "no migrado" con su razón (sin uso o
+  inalcanzables, comprobado en el código del formulario y de LIBACSEL). HOJAFIAN resuelto (59 filas a mano:
+  B01.POST-QUERY e ítem de resumen NCUMULO en la API; LPAD del R.I.F., mensaje sin registro mercantil, CODACREEDOR y
+  TASAFIANZA en la web; PRE-INSERT de bloques sin inserción, FR_IMPRIMIR/FR_BORRA, RP2RRO, LOV sin ítem y alertas
+  sin uso → "no migrado" con razón). Los CALL_FORM a MANTCLB y ACREE quedan como diferencia en
+  `FIANZAS/PENDIENTES.md`. FIANZAS: 0 tareas, `cobertura` 0/0 en los 4; api 66 Jest y web 33 vitest en verde.
+  Siguen `verificar` y adaptar la skill `migrar-react` a `TAREAS_IA.json`.
+- 2026-12-10 (pendiente de aprobación): skills `migrar-react`/`migrar-apex` sobre lo generado y segundo destino
+  `generar --destino apex` (adelanta la parte «segundo destino» de 12f). Piloto formstoreact (MOD_CATEGORIES_FORM,
+  MOD_CUSTOMERS_FORM, MOD_ORDERS): `apex validate` + `apex import` sin errores con `scripts/apex.sh subir`; las
+  páginas hechas a mano quedaron en `clientes/formstoreact/apex_a_mano/`. FIANZAS (React) regenerado: 0 tareas y
+  `cobertura` 0/0 en los 4 formularios. Siguen `verificar` y `aprender`.
+- 12d/12f ✔ (2026-12-10, aprobado 2026-12-11): `verificar` y `patrones proponer|promover`. FIANZAS: 32 diferencias,
+  todas `pendiente-humano` (31 CONTFIAN WebUtil/contrato Word, 1 HOJAFIAN reporte), `npm run build` api y web ok
+  (se añadieron en el piloto 2 `Origen:` que faltaban). formstoreact APEX: `apex validate` ok; CATEGORIES y
+  CUSTOMERS en 0 diferencias tras pasar su trazabilidad a `TRAZABILIDAD_<FORM>.md` contra lo generado (los 8 botones
+  de cada uno → paginación del listado, `nuevo`, `borrar`/`guardar` del modal; la antigua, de las páginas a mano,
+  queda en `apex_a_mano/`); MOD_ORDERS: 35 (31 pendiente-ia, 4 pendiente-humano, sin resolver). Patrón `limpiar_e_ir_a_bloque` (base/aprendidos; @2 tras la revisión: exige al menos una sentencia) promovido desde HOJAFIAN y ampliado a
+  mano: La Regional 13.937 → 13.944 triggers reconocidos (68,2 %).
+- 12e ✔ (2026-12-11, aprobado 2026-12-11): diseño `docs/superpowers/specs/2026-12-11-extraccion-paquetes-design.md`
+  (opción b del error, enfoque 2). Piloto formstoreact ORDERS: `LX_ORDERS` con ORDERS.PRE-INSERT, ORDER_ITEMS.PRE-INSERT
+  y ORDER_ITEMS.PRODUCT_ID_FK.WHEN-VALIDATE-ITEM; QUANTITY.WHEN-VALIDATE-ITEM → `sin_sql`, CTRL.TOTALS_BTN →
+  `categoria:variable_system`. `lx_paquetes.py` en `APP_DATA`: 28 casos, 0 diferencias. APEX: las 3 tareas conectadas
+  en `mod_orders_orders_manual_pkg` (PRE-INSERT en `antes_de_guardar`, WHEN-VALIDATE-ITEM en `validar`, solo si el
+  producto cambia), `scripts/apex.sh subir` sin errores, `verificar` MOD_ORDERS 35 → 32 (31 → 28 tareas); sin prueba
+  en navegador. La Regional (solo medición, copia temporal de la configuración): 12.969 triggers/unidades en
+  `pendiente_ia` → 1.018 extraídos (920 triggers, 98 unidades) en 281 paquetes; descartes: `categoria` 9.086
+  (navegación 2.547, interfaz_dinamica 1.911, desconocido 1.870, variable_global 1.126, variable_system 997…),
+  `llamada` 1.340 (ALERTA 242, FR_CONFIRMAR 186, FR_COMMIT_FORM 107…), `sin_sql` 893, `unidad_con_items` 340,
+  `mensaje` 130, `control_errores` 39, `mensaje_sin_raise` 14, `unidad` 14, `consulta` 3; 92 sin código. Sin compilar.
+  Hallazgo previo: `generar` ignora sin avisar una fila a mano con el id en minúsculas.
+- Cierre de 12 (2026-12-11): `generar` lee los ids de `TRAZABILIDAD_<FORM>.md` sin distinguir mayúsculas (como
+  `cobertura`) y avisa (`AVISO:` en stderr) de las filas a mano cuyo id no está en el plan. `test_bd_viva_coincide_con_fixtures`
+  ignora los objetos `MOD_*`/`LX_*` (los crean las migraciones, nunca las semillas) y `test_compila_en_lx_oracle`
+  borra lo que crea en `LX_SINT`. Rama `paso-12c` unida a `release/paso-12`.
 
 ## 9. Estado actual
+
+- **Cierre del paso 12 (2026-12-11):** corregido el fallo silencioso de `generar` con ids en minúsculas (y aviso de
+  ids que no están en el plan); `test_bd_viva_coincide_con_fixtures` vuelve a pasar con la BD levantada.
+  Pruebas Python: 275 pasan, 0 omitidas (BD levantada). `paso-12c` unida a la rama `release/paso-12`.
+  Siguiente propuesto: Pirámide (% reconocido, VM 12.2.1.19).
+- **Paso 12e (rama `paso-12c`, aprobado 2026-12-11):** extracción a paquetes `LX_<FORM>` (§6, §8).
+  Pruebas Python: 273 pasan; `test_bd_viva_coincide_con_fixtures` falla con la BD levantada (motivo previo, y ahora
+  también por `LX_PRODUCTOS`, `LX_SEQ`, `PKG_LX` y `LX_SINT_PKG` en `LX_SINT` y `LX_ORDERS` en `APP_DATA`).
+- **Pasos 12b–12f (rama `paso-12c`, aprobados 2026-12-11):** `verificar`, `patrones proponer` y
+  `patrones promover` (ver §6 y §8). Pruebas Python: 237 pasan; `test_bd_viva_coincide_con_fixtures` falla con la BD
+  levantada (motivo abajo, previo). Siguiente: 12e (extracción a paquete).
+- **Etiquetas de botones APEX (2026-12-10):** `nuevo`/`borrar`/`guardar` llevan el texto del botón del Forms cuyo
+  WHEN-BUTTON-PRESSED *empieza* por CREATE_RECORD / DELETE_RECORD / COMMIT_FORM (del bloque; si no, el texto común
+  del formulario; si no hay uno solo, el nombre del built-in). formstoreact: ADD NEW / DELETE / SAVE en las 7 páginas.
+
+- **BD de La Regional importada (2026-12-09, local):** el único `.dmp` es un `exp` clásico V10.01 (BD origen 10.2,
+  WE8MSWIN1252, export por usuario de un esquema de configuración de 2007) → esquema `CNFACSEL` en tablespace
+  propio de `lx-oracle`. `db-extraer` → `clientes/La_Regional/convertidos/bd/` (incluido por `armar_entrada.sh`).
+  `planificar` contrasta ahora los tipos con la BD (`tipo_verificado`); en FIANZAS 99 coinciden, 10 difieren
+  (longitudes) y 1 columna no está en el volcado; cifras generado/IA/humano sin cambio.
+  `test_bd_viva_coincide_con_fixtures` falla con la BD levantada porque `APP_DATA` tiene paquetes `MOD_*` de los
+  pilotos APEX/React que no están en el fixture (previo a la importación).
+
+- **Paso 12c (2026-12-09, rama `paso-12c`, pendiente de aprobación):** `planificar` (537 planes de La Regional en
+  1,3 s) y `generar --destino react`. Piloto FIANZAS (4 formularios, 455 ids): generado 66,2 %, pendiente-ia 28,8 %
+  (128 tareas), pendiente-humano 5,1 %; `cobertura` 0/0 en los 4; api `npm run build` + 53 pruebas Jest, web
+  `npm run build` + 28 pruebas vitest en verde. Sin BD de La Regional: modo sombra y prueba en navegador con datos
+  pendientes. Pruebas Python: 195 pasan, 1 omitida.
 
 - Último paso cerrado: **10 (informes por módulo y estimación)**, 2026-12-05, aprobado.
   Siguiente: primer cliente (validar reportes con XML real de rwconverter, ver abajo; calibrar complejidad y

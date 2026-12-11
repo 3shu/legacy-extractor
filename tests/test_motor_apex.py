@@ -46,3 +46,11 @@ def test_rutas_de_la_skill_existen():
 def test_plantilla_trazabilidad_compatible():
     md = (RAIZ / "apex/plantillas/TRAZABILIDAD.md").read_text(encoding="utf-8")
     assert "TRIGGER:FORM.WHEN-NEW-FORM-INSTANCE" in ids_trazabilidad(md)
+
+
+def test_skill_apex_parte_de_lo_generado():
+    """La skill parte de planificar + generar --destino apex y atiende solo TAREAS_IA.json (spec 2026-12-10 §5.4)."""
+    s = SKILL.read_text(encoding="utf-8")
+    for x in ("legacy-extractor planificar", "--destino apex", "TAREAS_IA.json", "_manual_pkg",
+              "generado/TRAZABILIDAD_", "0 tareas", "nunca se edita", "scripts/apex.sh subir"):
+        assert x in s, x

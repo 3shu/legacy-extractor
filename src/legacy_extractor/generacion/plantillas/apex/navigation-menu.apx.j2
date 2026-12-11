@@ -1,0 +1,36 @@
+list navigation-menu (
+    name: Navigation Menu
+
+    entry home (
+        label: Home
+        icon {
+            imageIconCssClasses: fa-home
+        }
+        layout {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 1
+            }
+        }
+    )
+{% for f in forms %}
+
+    entry {{ f.id }} (
+        label: {{ f.titulo }}
+        icon {
+            imageIconCssClasses: fa-table
+        }
+        layout {
+            sequence: {{ (loop.index + 1) * 10 }}
+        }
+        link {
+            target: {
+                page: {{ f.pagina_menu }}
+            }
+        }
+    )
+{% endfor %}
+
+)

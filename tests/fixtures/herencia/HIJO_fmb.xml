@@ -5,6 +5,7 @@
          <Item Name="BTN_ULTIMO" DirtyInfo="true" SubclassSubObject="true">
             <Trigger Name="WHEN-BUTTON-PRESSED" DirtyInfo="true" SubclassSubObject="true"/>
          </Item>
+         <Trigger Name="WHEN-BUTTON-PRESSED" DirtyInfo="true" SubclassSubObject="true"/>
       </Block>
       <ObjectGroup Name="STD" ParentModule="PADRE" ParentModuleType="12" ParentName="STD" ParentFilename="PADRE.FMB" DirtyInfo="true" ParentType="23">
          <ObjectGroupChild Name="ON-ERROR" SubclassSubObject="true"/>
