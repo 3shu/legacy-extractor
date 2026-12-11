@@ -1,0 +1,147 @@
+{
+ "columnas": [
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 1,
+   "column_name": "CODIGO",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "N",
+   "table_name": "LX_PRODUCTOS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 2,
+   "column_name": "PRECIO",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "Y",
+   "table_name": "LX_PRODUCTOS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 3,
+   "column_name": "TOTAL",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "Y",
+   "table_name": "LX_PRODUCTOS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 4,
+   "column_name": "CANTIDAD",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "Y",
+   "table_name": "LX_PRODUCTOS"
+  },
+  {
+   "char_length": 40,
+   "char_used": "B",
+   "column_id": 5,
+   "column_name": "NOMBRE",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "VARCHAR2",
+   "nullable": "Y",
+   "table_name": "LX_PRODUCTOS"
+  },
+  {
+   "char_length": 0,
+   "char_used": null,
+   "column_id": 6,
+   "column_name": "CODIGO_PROVEEDOR_ALTERNO",
+   "data_default": null,
+   "data_precision": null,
+   "data_scale": null,
+   "data_type": "NUMBER",
+   "nullable": "Y",
+   "table_name": "LX_PRODUCTOS"
+  }
+ ],
+ "columnas_restriccion": [
+  {
+   "column_name": "CODIGO",
+   "constraint_name": "PK_LX_PRODUCTOS"
+  }
+ ],
+ "dependencias": [],
+ "esquema": "LX_SINT",
+ "formato": "legacy-extractor/bd",
+ "fuente": [
+  {
+   "name": "PKG_LX",
+   "texto": "PACKAGE pkg_lx AS\n  FUNCTION precio(p_codigo NUMBER) RETURN NUMBER;\nEND pkg_lx;",
+   "type": "PACKAGE"
+  },
+  {
+   "name": "PKG_LX",
+   "texto": "PACKAGE BODY pkg_lx AS\n  FUNCTION precio(p_codigo NUMBER) RETURN NUMBER IS\n    v NUMBER;\n  BEGIN\n    SELECT precio * 2 INTO v FROM lx_productos WHERE codigo = p_codigo;\n    RETURN v;\n  END precio;\nEND pkg_lx;",
+   "type": "PACKAGE BODY"
+  }
+ ],
+ "objetos": [
+  {
+   "object_name": "LX_PRODUCTOS",
+   "object_type": "TABLE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "LX_SEQ",
+   "object_type": "SEQUENCE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "PKG_LX",
+   "object_type": "PACKAGE",
+   "status": "VALID"
+  },
+  {
+   "object_name": "PKG_LX",
+   "object_type": "PACKAGE BODY",
+   "status": "VALID"
+  }
+ ],
+ "referencias": [],
+ "restricciones": [
+  {
+   "constraint_name": "PK_LX_PRODUCTOS",
+   "constraint_type": "P",
+   "delete_rule": null,
+   "search_condition": null,
+   "status": "ENABLED",
+   "table_name": "LX_PRODUCTOS"
+  }
+ ],
+ "secuencias": [
+  {
+   "cache_size": 0,
+   "cycle_flag": "N",
+   "increment_by": 1,
+   "max_value": 9999999999999999999999999999,
+   "min_value": 1,
+   "order_flag": "N",
+   "sequence_name": "LX_SEQ"
+  }
+ ],
+ "sinonimos": [],
+ "triggers": [],
+ "version_bd": "23.26.4.0.0",
+ "version_formato": 1,
+ "vistas": [],
+ "vistas_diccionario": "DBA"
+}
