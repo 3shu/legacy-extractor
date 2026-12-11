@@ -22,7 +22,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from ...model import ADAPTADOR_DOCUMENTO, Formulario
 from ...plsql.lexer import significativos
-from ..comun import ErrorGenerar, cargar_planes, conteo, copiar_paquetes, efectivo, filas_manual, seg, tareas, trazabilidad
+from ..comun import ErrorGenerar, avisos_manual, cargar_planes, conteo, copiar_paquetes, efectivo, filas_manual, seg, tareas, trazabilidad
 
 PLANTILLAS = Path(__file__).resolve().parent.parent / "plantillas" / "apex"
 FORMATO = "1"
@@ -242,7 +242,7 @@ def generar(salida: Path, objetivo: str, destino: Path) -> dict:
                 (app / a).unlink(missing_ok=True)
     carpeta_mod.mkdir(parents=True, exist_ok=True)
 
-    formularios, tareas_ia, creados_manual, por_padre = list(otros), [], [], {}
+    formularios, tareas_ia, creados_manual, por_padre, avisos = list(otros), [], [], {}, []
     for plan_orig in planes:
         plan, ok = _plan_apex(plan_orig)
         form = plan["formulario"]
@@ -308,6 +308,7 @@ def generar(salida: Path, objetivo: str, destino: Path) -> dict:
         f_modelo = ADAPTADOR_DOCUMENTO.validate_json(
             (salida / "modelo/formulario" / f"{form}.json").read_text(encoding="utf-8")).artefacto
         resueltas = filas_manual(destino / modulo / f"TRAZABILIDAD_{form}.md")
+        avisos += avisos_manual(plan_orig, resueltas, modulo)
         principal = next((a for a in sorted(archivos) if a.startswith("pages/")), rel_pkg)
         pagina_de = {b: next(a for a in archivos if a.startswith(f"pages/p{modal_de[b]:05d}-")) for b in ok}
         lov_de = {lv["lov"].upper(): f"shared-components/lovs/{lovs[lv['lov'].upper()]}.apx"
@@ -346,7 +347,7 @@ def generar(salida: Path, objetivo: str, destino: Path) -> dict:
     (carpeta_mod / "manifiesto_generado.json").write_text(json.dumps(manifiesto, indent=2, ensure_ascii=False) + "\n",
                                                            encoding="utf-8")
     _menu(app, destino, env)
-    return {**manifiesto, "avisos": [], "manual_creados": creados_manual, "tareas": len(tareas_ia)}
+    return {**manifiesto, "avisos": avisos, "manual_creados": creados_manual, "tareas": len(tareas_ia)}
 
 
 def _menu(app: Path, destino: Path, env: Environment) -> None:

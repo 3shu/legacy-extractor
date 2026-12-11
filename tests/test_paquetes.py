@@ -208,12 +208,20 @@ def preparar_lx_sint(cur) -> None:
 def test_compila_en_lx_oracle():
     con = _conexion_admin("LX_SINT")
     cur = con.cursor()
-    preparar_lx_sint(cur)
-    x = _extraccion()
-    for texto in (x.pks, x.pkb):
-        cur.execute(texto.rstrip().removesuffix("/").rstrip())
-    cur.execute("SELECT type, line, text FROM all_errors WHERE owner = 'LX_SINT' AND name = 'LX_SINT_PKG' ORDER BY 1, 2")
-    assert cur.fetchall() == []
+    try:
+        preparar_lx_sint(cur)
+        x = _extraccion()
+        for texto in (x.pks, x.pkb):
+            cur.execute(texto.rstrip().removesuffix("/").rstrip())
+        cur.execute("SELECT type, line, text FROM all_errors WHERE owner = 'LX_SINT' AND name = 'LX_SINT_PKG' ORDER BY 1, 2")
+        assert cur.fetchall() == []
+    finally:  # LX_SINT vuelve a las semillas: test_bd_viva_coincide_con_fixtures lo compara con el fixture
+        for sql in ("DROP PACKAGE lx_sint_pkg", "DROP PACKAGE pkg_lx", "DROP SEQUENCE lx_seq", "DROP TABLE lx_productos PURGE"):
+            try:
+                cur.execute(sql)
+            except Exception as e:  # ORA-04043 / ORA-02289 / ORA-00942: no existe
+                if not any(c in str(e) for c in ("ORA-04043", "ORA-02289", "ORA-00942")):
+                    raise
 
 
 def test_return_goto_exit_cortan_el_mensaje():

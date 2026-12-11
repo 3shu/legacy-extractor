@@ -94,6 +94,9 @@ def test_db_extraer_sin_credenciales(tmp_path, monkeypatch, capsys):
     assert "LX_DB_USER" in capsys.readouterr().err
 
 
+_NOMBRES = ("object_name", "name", "table_name", "sequence_name", "trigger_name", "view_name", "synonym_name")
+
+
 def test_bd_viva_coincide_con_fixtures(monkeypatch):
     """Con la BD de docker/ levantada: la instantánea en vivo es idéntica byte a byte a los fixtures."""
     oracledb = pytest.importorskip("oracledb")
@@ -107,6 +110,11 @@ def test_bd_viva_coincide_con_fixtures(monkeypatch):
     with con:
         for f in sorted(BD.glob("*.lxbd.json")):
             datos = instantanea(con, f.name.split(".")[0])
+            # Las migraciones crean MOD_* (paquetes APEX) y LX_* (paquetes extraídos, paso 12e); las semillas, nunca.
+            for clave, filas in datos.items():
+                if isinstance(filas, list):
+                    datos[clave] = [x for x in filas if not any(
+                        str(x.get(c, "")).startswith(("MOD_", "LX_")) for c in _NOMBRES)]
             # Los nombres SYS_Cnnn los genera Oracle al crear la BD: cambian cada vez que se recrea el contenedor.
             sys_c = lambda t: re.sub(r"SYS_C\d+", "SYS_C#", t)  # noqa: E731
             assert sys_c(serializar(datos)) == sys_c(f.read_text(encoding="utf-8")), f.name

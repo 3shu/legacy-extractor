@@ -658,9 +658,17 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
   `llamada` 1.340 (ALERTA 242, FR_CONFIRMAR 186, FR_COMMIT_FORM 107…), `sin_sql` 893, `unidad_con_items` 340,
   `mensaje` 130, `control_errores` 39, `mensaje_sin_raise` 14, `unidad` 14, `consulta` 3; 92 sin código. Sin compilar.
   Hallazgo previo: `generar` ignora sin avisar una fila a mano con el id en minúsculas.
+- Cierre de 12 (2026-12-11): `generar` lee los ids de `TRAZABILIDAD_<FORM>.md` sin distinguir mayúsculas (como
+  `cobertura`) y avisa (`AVISO:` en stderr) de las filas a mano cuyo id no está en el plan. `test_bd_viva_coincide_con_fixtures`
+  ignora los objetos `MOD_*`/`LX_*` (los crean las migraciones, nunca las semillas) y `test_compila_en_lx_oracle`
+  borra lo que crea en `LX_SINT`. Rama `paso-12c` unida a `release/paso-12`.
 
 ## 9. Estado actual
 
+- **Cierre del paso 12 (2026-12-11):** corregido el fallo silencioso de `generar` con ids en minúsculas (y aviso de
+  ids que no están en el plan); `test_bd_viva_coincide_con_fixtures` vuelve a pasar con la BD levantada.
+  Pruebas Python: 275 pasan, 0 omitidas (BD levantada). `paso-12c` unida a la rama `release/paso-12`.
+  Siguiente propuesto: Pirámide (% reconocido, VM 12.2.1.19).
 - **Paso 12e (rama `paso-12c`, aprobado 2026-12-11):** extracción a paquetes `LX_<FORM>` (§6, §8).
   Pruebas Python: 273 pasan; `test_bd_viva_coincide_con_fixtures` falla con la BD levantada (motivo previo, y ahora
   también por `LX_PRODUCTOS`, `LX_SEQ`, `PKG_LX` y `LX_SINT_PKG` en `LX_SINT` y `LX_ORDERS` en `APP_DATA`).

@@ -116,8 +116,14 @@ def filas_manual(ruta: Path) -> dict[str, str]:
     """<MÓDULO>/TRAZABILIDAD_<FORM>.md (a mano, nunca se toca): id → fila, para lo ya resuelto por la IA o una persona."""
     if not ruta.is_file():
         return {}
-    return {m.group(1).strip(): linea.strip() for linea in ruta.read_text(encoding="utf-8").splitlines()
+    return {m.group(1).strip().upper(): linea.strip() for linea in ruta.read_text(encoding="utf-8").splitlines()
             if (m := re.match(r"\|\s*`([^`]+)`", linea.strip()))}
+
+
+def avisos_manual(plan: dict, resueltas: dict, modulo: str) -> list[str]:
+    """Filas a mano cuyo id no está en el plan (errata, elemento borrado): se ignoran, pero no en silencio."""
+    return [f"{modulo}/TRAZABILIDAD_{plan['formulario']}.md: `{i}` no está en el plan; fila ignorada"
+            for i in sorted(set(resueltas) - set(plan["elementos"]))]
 
 
 def tareas(plan: dict, f: Formulario, por_padre: dict, resueltas: dict, destino: dict) -> list[dict]:

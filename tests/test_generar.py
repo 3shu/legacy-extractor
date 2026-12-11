@@ -161,3 +161,20 @@ def test_generar_copia_paquete(tmp_path):
     assert "paquete" not in t["TRIGGER:B01.KEY-COMMIT"]
     manifiesto = json.loads((destino / f"{mod}/generado/manifiesto_generado.json").read_text())
     assert manifiesto["paquetes_bd"] == [f"{mod}/sql/LX_SINT_PKG.pkb", f"{mod}/sql/LX_SINT_PKG.pks"]
+
+
+def test_filas_a_mano_sin_distinguir_mayusculas(tmp_path, capsys):
+    """Un id en minúsculas cuenta igual (como en `cobertura`); uno que no está en el plan da AVISO, no se ignora callado."""
+    salida, destino = preparar(tmp_path), _app(tmp_path)
+    fila = "| `trigger:b02.anular.when-button-pressed` | trigger | `web/.../manual/sint-gen/reglas.ts` | pendiente | migrado |"
+    errata = "| `TRIGGER:B02.ANULR.WHEN-BUTTON-PRESSED` | trigger | x | pendiente | migrado |"
+    (destino / "MOD_SINT_GEN").mkdir(parents=True)
+    (destino / "MOD_SINT_GEN/TRAZABILIDAD_SINT_GEN.md").write_text(f"{fila}\n{errata}\n", encoding="utf-8")
+    capsys.readouterr()
+    _generar(salida, destino)
+    docs = destino / "MOD_SINT_GEN/generado"
+    ids = [t["id"] for t in json.loads((docs / "TAREAS_IA.json").read_text(encoding="utf-8"))["tareas"]]
+    assert "TRIGGER:B02.ANULAR.WHEN-BUTTON-PRESSED" not in ids
+    assert "trigger:b02.anular" in (docs / "TRAZABILIDAD_SINT_GEN.md").read_text(encoding="utf-8")
+    err = capsys.readouterr().err
+    assert "TRIGGER:B02.ANULR.WHEN-BUTTON-PRESSED" in err and "ANULAR" not in err

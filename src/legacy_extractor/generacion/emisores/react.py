@@ -25,7 +25,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from ...model import ADAPTADOR_DOCUMENTO, Formulario
-from ..comun import (ErrorGenerar, cargar_planes, conteo, copiar_paquetes, efectivo as _efectivo, filas_manual as _filas_manual,
+from ..comun import (ErrorGenerar, avisos_manual, cargar_planes, conteo, copiar_paquetes, efectivo as _efectivo, filas_manual as _filas_manual,
                      ident as _ident, md as _md, seg as _seg, tareas, trazabilidad)
 from ..plan import _clave, visible
 
@@ -235,7 +235,7 @@ def generar(salida: Path, objetivo: str, destino: Path) -> dict:
         (app / "web/src/generado").mkdir(parents=True, exist_ok=True)
         shutil.copyfile(PLANTILLAS / n, app / "web/src/generado" / n)
 
-    formularios, tareas_ia, creados_manual, por_padre = list(otros), [], [], {}
+    formularios, tareas_ia, creados_manual, por_padre, avisos = list(otros), [], [], {}, []
     for plan in planes:
         dir_ = _seg(plan["formulario"])
         f = {"nombre": plan["formulario"], "titulo": plan["titulo"], "modulo": modulo, "mod": mod, "dir": dir_,
@@ -286,6 +286,7 @@ def generar(salida: Path, objetivo: str, destino: Path) -> dict:
                 (app / rel).write_text(texto, encoding="utf-8")
                 creados_manual.append(rel)
         resueltas = _filas_manual(destino / modulo / f"TRAZABILIDAD_{plan['formulario']}.md")
+        avisos += avisos_manual(plan, resueltas, modulo)
         tareas_ia += tareas(plan, f_modelo, por_padre, resueltas,
                            {"api": f"api/src/{mod}/manual/{dir_}/reglas.ts", "web": f"web/src/features/{mod}/manual/{dir_}/reglas.ts"})
         (carpeta_mod / f"TRAZABILIDAD_{plan['formulario']}.md").write_text(
@@ -306,4 +307,4 @@ def generar(salida: Path, objetivo: str, destino: Path) -> dict:
         manifiesto["paquetes_bd"] = paquetes_bd
     (carpeta_mod / "manifiesto_generado.json").write_text(json.dumps(manifiesto, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     _indices(app, destino)
-    return {**manifiesto, "avisos": _enganchar(app), "manual_creados": creados_manual, "tareas": len(tareas_previas) + len(tareas_ia)}
+    return {**manifiesto, "avisos": avisos + _enganchar(app), "manual_creados": creados_manual, "tareas": len(tareas_previas) + len(tareas_ia)}
