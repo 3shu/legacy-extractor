@@ -646,7 +646,7 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
   de cada uno → paginación del listado, `nuevo`, `borrar`/`guardar` del modal; la antigua, de las páginas a mano,
   queda en `apex_a_mano/`); MOD_ORDERS: 35 (31 pendiente-ia, 4 pendiente-humano, sin resolver). Patrón `limpiar_e_ir_a_bloque` (base/aprendidos; @2 tras la revisión: exige al menos una sentencia) promovido desde HOJAFIAN y ampliado a
   mano: La Regional 13.937 → 13.944 triggers reconocidos (68,2 %).
-- 12e (2026-12-11, pendiente de aprobación): diseño `docs/superpowers/specs/2026-12-11-extraccion-paquetes-design.md`
+- 12e ✔ (2026-12-11, aprobado 2026-12-11): diseño `docs/superpowers/specs/2026-12-11-extraccion-paquetes-design.md`
   (opción b del error, enfoque 2). Piloto formstoreact ORDERS: `LX_ORDERS` con ORDERS.PRE-INSERT, ORDER_ITEMS.PRE-INSERT
   y ORDER_ITEMS.PRODUCT_ID_FK.WHEN-VALIDATE-ITEM; QUANTITY.WHEN-VALIDATE-ITEM → `sin_sql`, CTRL.TOTALS_BTN →
   `categoria:variable_system`. `lx_paquetes.py` en `APP_DATA`: 28 casos, 0 diferencias. APEX: las 3 tareas conectadas
@@ -661,7 +661,7 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
 
 ## 9. Estado actual
 
-- **Paso 12e (rama `paso-12c`, 2026-12-11, pendiente de aprobación):** extracción a paquetes `LX_<FORM>` (§6, §8).
+- **Paso 12e (rama `paso-12c`, aprobado 2026-12-11):** extracción a paquetes `LX_<FORM>` (§6, §8).
   Pruebas Python: 273 pasan; `test_bd_viva_coincide_con_fixtures` falla con la BD levantada (motivo previo, y ahora
   también por `LX_PRODUCTOS`, `LX_SEQ`, `PKG_LX` y `LX_SINT_PKG` en `LX_SINT` y `LX_ORDERS` en `APP_DATA`).
 - **Pasos 12b–12f (rama `paso-12c`, aprobados 2026-12-11):** `verificar`, `patrones proponer` y
