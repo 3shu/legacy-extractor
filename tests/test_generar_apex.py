@@ -288,3 +288,16 @@ def test_etiquetas_de_botones_del_forms():
     # dos textos distintos → nombre del built-in
     assert e["B"] == {"nuevo": "CREATE_RECORD", "borrar": "DELETE", "guardar": "SAVE"}
     assert e["C"]["nuevo"] == "Nuevo" and e["C"]["guardar"] == "SAVE"  # PAY guarda como paso previo: no cuenta
+
+
+def test_generar_apex_copia_paquete(tmp_path):
+    from test_planificar import FIXTURE_PAQ, _cfg_paquetes
+
+    salida, destino = preparar(tmp_path, _cfg_paquetes(tmp_path), FIXTURE_PAQ), _app(tmp_path)
+    mod = json.loads((salida / "plan/SINT_PKG.json").read_text())["modulo"]
+    _generar(salida, destino, "SINT_PKG")
+    for ext in ("pks", "pkb"):
+        assert (destino / f"{mod}/sql/LX_SINT_PKG.{ext}").read_text() == (salida / f"plan/paquetes/LX_SINT_PKG.{ext}").read_text()
+    t = {x["id"]: x for x in json.loads((destino / f"{mod}/generado/TAREAS_IA.json").read_text())["tareas"]}
+    assert t["TRIGGER:B01.CODIGO.WHEN-VALIDATE-ITEM"]["paquete"]["procedimiento"] == "B01_CODIGO_WHEN_VALIDATE_ITEM"
+    assert any(p.name.endswith("_manual_pkg.sql") for p in (destino / f"{mod}/sql").iterdir())

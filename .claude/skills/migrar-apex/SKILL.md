@@ -66,6 +66,10 @@ Salida en `clientes/<cliente>/apex/` (ver convenciones): `aplicacion/` (APEXlang
    `apex/referencia/apexlang/`. Paquetes existentes del cliente se invocan, no se copian. Por cada id resuelto, una
    fila en `<MÓDULO>/TRAZABILIDAD_<FORM>.md` (a mano; misma tabla que la generada) con estado `migrado`,
    `no migrado: <razón>` o `pendiente-humano: <razón>`.
+   Una tarea con `paquete` no se reimplementa: se llama a `<nombre>.<procedimiento>` con los ítems según
+   `parametros` (modo IN/OUT/IN OUT); ORA-20000 se muestra como error con su texto. El paquete ya está en
+   `<MÓDULO>/sql/` (`LX_<FORM>.pks/.pkb`, copiado por `generar`). Fila de trazabilidad: `<id>` → la llamada.
+   Una tarea con `paquete.privada` (unidad privada del paquete) no lleva llamada: fila `migrado` → el paquete.
    **Máximo 3 ciclos fallidos de `apex validate` por página manual**; después, salida de escape: la página se quita
    de `aplicacion/`, el `.apx` y los errores van a `PENDIENTES.md` y la fila queda `pendiente`. No se arma en el
    App Builder. `apex export` no se ejecuta sobre `aplicacion/` (lo generado es la fuente); para comparar, se

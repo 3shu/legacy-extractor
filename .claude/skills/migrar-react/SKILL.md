@@ -67,6 +67,10 @@ Salida en `clientes/<cliente>/react/` (ver convenciones): `aplicacion/` (la úni
    estado `migrado`, `no migrado: <razón>` o `pendiente-humano: <razón>`. Roles de BD → `@Roles('<ROL>')`, solo si
    el modelo o la BD lo muestran. Errores ORA-20xxx: título en `BUSINESS_ERRORS` (`web/src/lib/api.ts`). Un patrón
    que el generador no tiene se anota en `clientes/<c>/react/PATRONES_NUEVOS.md`.
+   Una tarea con `paquete` no se reimplementa: se llama a `<nombre>.<procedimiento>` con los ítems según
+   `parametros` (modo IN/OUT/IN OUT); ORA-20000 se muestra como error con su texto. El paquete ya está en
+   `<MÓDULO>/sql/` (`LX_<FORM>.pks/.pkb`, copiado por `generar`). Fila de trazabilidad: `<id>` → la llamada.
+   Una tarea con `paquete.privada` (unidad privada del paquete) no lleva llamada: fila `migrado` → el paquete.
 5. **Volver a generar** hasta `0 tareas`: `generar` copia las filas a mano en `generado/TRAZABILIDAD_<FORM>.md` y
    las quita de `TAREAS_IA.json`. En `api/` y `web/`: `npm run build && npm test` en verde (Jest de cada regla de
    `manual/`).

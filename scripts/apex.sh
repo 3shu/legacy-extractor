@@ -25,7 +25,8 @@ subir() {
 
     # Paquetes de todos los módulos (create or replace: se puede repetir) y luego la app completa.
     local guion="" f
-    for f in "$dir"/*/sql/*.sql; do [[ -f "$f" ]] && guion+="@\"$f\""$'\n'; done
+    # Primero los paquetes extraídos por planificar (LX_<FORM>.pks/.pkb, paso 12e): el manual_pkg puede llamarlos.
+    for f in "$dir"/*/sql/*.pks "$dir"/*/sql/*.pkb "$dir"/*/sql/*.sql; do [[ -f "$f" ]] && guion+="@\"$f\""$'\n'; done
     (cd "$dir" && "$SQLCL" -S "APP_DATA/${LX_APP_DATA_PASSWORD}@localhost:1522/FREEPDB1" <<SQL)
 whenever sqlerror exit failure
 $guion

@@ -146,3 +146,18 @@ def test_react_bytes_sin_cambio(tmp_path):
             (golden / rel).parent.mkdir(parents=True, exist_ok=True)
             (golden / rel).write_bytes(b)
     assert generados == _arbol(golden), "Regenerar con LX_ACTUALIZAR_GOLDEN=1 y revisar el diff"
+
+
+def test_generar_copia_paquete(tmp_path):
+    from test_planificar import FIXTURE_PAQ, _cfg_paquetes
+
+    salida, destino = preparar(tmp_path, _cfg_paquetes(tmp_path), FIXTURE_PAQ), _app(tmp_path)
+    mod = json.loads((salida / "plan/SINT_PKG.json").read_text())["modulo"]
+    _generar(salida, destino, "SINT_PKG")
+    for ext in ("pks", "pkb"):
+        assert (destino / f"{mod}/sql/LX_SINT_PKG.{ext}").read_text() == (salida / f"plan/paquetes/LX_SINT_PKG.{ext}").read_text()
+    t = {x["id"]: x for x in json.loads((destino / f"{mod}/generado/TAREAS_IA.json").read_text())["tareas"]}
+    assert t["TRIGGER:B01.PRE-INSERT"]["paquete"]["nombre"] == "LX_SINT_PKG"
+    assert "paquete" not in t["TRIGGER:B01.KEY-COMMIT"]
+    manifiesto = json.loads((destino / f"{mod}/generado/manifiesto_generado.json").read_text())
+    assert manifiesto["paquetes_bd"] == [f"{mod}/sql/LX_SINT_PKG.pkb", f"{mod}/sql/LX_SINT_PKG.pks"]

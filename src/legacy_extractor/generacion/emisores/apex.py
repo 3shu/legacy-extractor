@@ -22,7 +22,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from ...model import ADAPTADOR_DOCUMENTO, Formulario
 from ...plsql.lexer import significativos
-from ..comun import ErrorGenerar, cargar_planes, conteo, efectivo, filas_manual, seg, tareas, trazabilidad
+from ..comun import ErrorGenerar, cargar_planes, conteo, copiar_paquetes, efectivo, filas_manual, seg, tareas, trazabilidad
 
 PLANTILLAS = Path(__file__).resolve().parent.parent / "plantillas" / "apex"
 FORMATO = "1"
@@ -341,6 +341,8 @@ def generar(salida: Path, objetivo: str, destino: Path) -> dict:
         {"formato_tareas": FORMATO, "modulo": modulo, "destino": "apex", "tareas": tareas_ia},
         indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     manifiesto = {"formato_manifiesto_generado": FORMATO, "modulo": modulo, "destino": "apex", "formularios": formularios}
+    if paquetes_bd := copiar_paquetes(salida, cargar_planes(salida, modulo)[1], destino / modulo / "sql"):
+        manifiesto["paquetes_bd"] = paquetes_bd
     (carpeta_mod / "manifiesto_generado.json").write_text(json.dumps(manifiesto, indent=2, ensure_ascii=False) + "\n",
                                                            encoding="utf-8")
     _menu(app, destino, env)

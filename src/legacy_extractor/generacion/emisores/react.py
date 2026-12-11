@@ -25,7 +25,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from ...model import ADAPTADOR_DOCUMENTO, Formulario
-from ..comun import (ErrorGenerar, cargar_planes, conteo, efectivo as _efectivo, filas_manual as _filas_manual,
+from ..comun import (ErrorGenerar, cargar_planes, conteo, copiar_paquetes, efectivo as _efectivo, filas_manual as _filas_manual,
                      ident as _ident, md as _md, seg as _seg, tareas, trazabilidad)
 from ..plan import _clave, visible
 
@@ -302,6 +302,8 @@ def generar(salida: Path, objetivo: str, destino: Path) -> dict:
         {"formato_tareas": FORMATO, "modulo": modulo, "destino": "react", "tareas": tareas_previas + tareas_ia},
         indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     manifiesto = {"formato_manifiesto_generado": FORMATO, "modulo": modulo, "destino": "react", "formularios": formularios}
+    if paquetes_bd := copiar_paquetes(salida, cargar_planes(salida, modulo)[1], destino / modulo / "sql"):
+        manifiesto["paquetes_bd"] = paquetes_bd
     (carpeta_mod / "manifiesto_generado.json").write_text(json.dumps(manifiesto, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     _indices(app, destino)
     return {**manifiesto, "avisos": _enganchar(app), "manual_creados": creados_manual, "tareas": len(tareas_previas) + len(tareas_ia)}

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 from collections import Counter
 from pathlib import Path
 from typing import Callable
@@ -97,6 +98,20 @@ def elemento_modelo(f: Formulario, id_: str):
     return None
 
 
+def copiar_paquetes(salida: Path, planes: list[dict], carpeta_sql: Path) -> list[str]:
+    """Copia plan/paquetes/<LX_FORM>.pks|.pkb de los planes con paquete (paso 12e); se reescriben siempre.
+    Devuelve las rutas relativas a la carpeta del destino (<MÓDULO>/sql/...)."""
+    rutas = []
+    for p in planes:
+        if not p.get("paquete"):
+            continue
+        carpeta_sql.mkdir(parents=True, exist_ok=True)
+        for ext in ("pkb", "pks"):
+            shutil.copyfile(salida / "plan" / "paquetes" / f"{p['paquete']}.{ext}", carpeta_sql / f"{p['paquete']}.{ext}")
+            rutas.append((carpeta_sql / f"{p['paquete']}.{ext}").relative_to(carpeta_sql.parent.parent).as_posix())
+    return sorted(rutas)
+
+
 def filas_manual(ruta: Path) -> dict[str, str]:
     """<MÓDULO>/TRAZABILIDAD_<FORM>.md (a mano, nunca se toca): id → fila, para lo ya resuelto por la IA o una persona."""
     if not ruta.is_file():
@@ -114,6 +129,8 @@ def tareas(plan: dict, f: Formulario, por_padre: dict, resueltas: dict, destino:
         e = plan["elementos"][id_]
         el = elemento_modelo(f, id_)
         tarea = {"id": id_, "formulario": plan["formulario"], "razon": e["razon"]}
+        if "paquete" in e:
+            tarea["paquete"] = e["paquete"]
         if el is not None and el.codigo is not None:
             h = getattr(el, "hereda_de", None)
             heredado = f"{h.modulo}.{h.objeto}" if h is not None and h.origen_codigo is not None else None
