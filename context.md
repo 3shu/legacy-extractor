@@ -592,8 +592,8 @@ Plan `docs/superpowers/plans/2026-12-05-migracion-apex.md`; diseño `docs/superp
 ### Paso 12 — Pipeline híbrido (en curso, 2026-12-09)
 Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pasos 12a–12f).
 - 12a ✔ `convertir` + `todo` de La Regional; herencia y objetos de grupo ausentes. Pirámide pendiente (VM 12.2.1.19).
-- 12b ✔ (pendiente de aprobación) motor de firmas, catálogo base/acselx, `clasificar`.
-- 12c ✔ (pendiente de aprobación) `planificar` + `generar --destino react`; piloto FIANZAS de La Regional.
+- 12b ✔ (aprobado 2026-12-11) motor de firmas, catálogo base/acselx, `clasificar`.
+- 12c ✔ (aprobado 2026-12-11) `planificar` + `generar --destino react`; piloto FIANZAS de La Regional.
 - 12d en curso (2026-12-09): ganchos nuevos de `manual/` en el emisor React, trazabilidad a mano por formulario y
   `bloques_estandar` para triggers heredados. FIRMFIAN, PLANFIAN y CONTFIAN resueltos (`cobertura` 0/0 en los tres; api 64
   pruebas Jest y web 31 vitest en verde; sombra y navegador pendientes sin BD de La Regional; el PL/SQL de las
@@ -610,18 +610,18 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
   MOD_CUSTOMERS_FORM, MOD_ORDERS): `apex validate` + `apex import` sin errores con `scripts/apex.sh subir`; las
   páginas hechas a mano quedaron en `clientes/formstoreact/apex_a_mano/`. FIANZAS (React) regenerado: 0 tareas y
   `cobertura` 0/0 en los 4 formularios. Siguen `verificar` y `aprender`.
-- 12d/12f ✔ (2026-12-10, pendiente de aprobación): `verificar` y `patrones proponer|promover`. FIANZAS: 32 diferencias,
+- 12d/12f ✔ (2026-12-10, aprobado 2026-12-11): `verificar` y `patrones proponer|promover`. FIANZAS: 32 diferencias,
   todas `pendiente-humano` (31 CONTFIAN WebUtil/contrato Word, 1 HOJAFIAN reporte), `npm run build` api y web ok
   (se añadieron en el piloto 2 `Origen:` que faltaban). formstoreact APEX: `apex validate` ok; CATEGORIES y
   CUSTOMERS en 0 diferencias tras pasar su trazabilidad a `TRAZABILIDAD_<FORM>.md` contra lo generado (los 8 botones
   de cada uno → paginación del listado, `nuevo`, `borrar`/`guardar` del modal; la antigua, de las páginas a mano,
   queda en `apex_a_mano/`); MOD_ORDERS: 35 (31 pendiente-ia, 4 pendiente-humano, sin resolver). Patrón `limpiar_e_ir_a_bloque` (base/aprendidos; @2 tras la revisión: exige al menos una sentencia) promovido desde HOJAFIAN y ampliado a
   mano: La Regional 13.937 → 13.944 triggers reconocidos (68,2 %).
-- 12e pendiente. Hallazgo: `generar` ignora sin avisar una fila a mano con el id en minúsculas.
+- 12e en curso (2026-12-11): diseño `docs/superpowers/specs/2026-12-11-extraccion-paquetes-design.md` (opción b del error, enfoque 2), piloto formstoreact ORDERS. Hallazgo: `generar` ignora sin avisar una fila a mano con el id en minúsculas.
 
 ## 9. Estado actual
 
-- **Pasos 12d/12f (2026-12-10, rama `paso-12c`, pendiente de aprobación):** `verificar`, `patrones proponer` y
+- **Pasos 12b–12f (rama `paso-12c`, aprobados 2026-12-11):** `verificar`, `patrones proponer` y
   `patrones promover` (ver §6 y §8). Pruebas Python: 237 pasan; `test_bd_viva_coincide_con_fixtures` falla con la BD
   levantada (motivo abajo, previo). Siguiente: 12e (extracción a paquete).
 - **Etiquetas de botones APEX (2026-12-10):** `nuevo`/`borrar`/`guardar` llevan el texto del botón del Forms cuyo
