@@ -48,8 +48,8 @@ cliente solo recibe el resultado. Uso comercial: migración por módulos para as
 | Imagen BD local | `gvenzl/oracle-free:23` **completa** (arm64 nativa; Oracle 23.26). Contenedor `lx-oracle`, volumen `docker_lx-oradata-completa`, puerto 1522 (ver §5, fila Colima). Hasta 2026-12-05 fue `-slim` (volumen viejo `docker_lx-oradata` conservado, copia en `../respaldos/`); se cambió porque APEX exige XML DB |
 | APEX local (paso 11) | APEX 26.2.0 en FREEPDB1 de `lx-oracle`; ORDS 26.3.2 en `lx-ords` (`http://localhost:8080/ords/`); workspace `LX_MIGRA` (APP_DATA); SQLcl 26.3.2 en `/Users/3shumac/Documents/apps/oracle/sqlcl/bin/sql`. Guía: `docs/guia-apex-local.md`; instalación: `docker/apex/instalar_apex.sh` |
 | Repositorio WebLogic | Contenedor `lx-formsrepo` (`gvenzl/oracle-free:23` completa), volumen `lx-formsrepo-data`, puerto 1523. Fuera de `docker/compose.yaml`; **borrar su volumen rompe el dominio de la VM** (`docs/guia-forms-runtime.md`) |
-| VM del usuario | `ssh forms-vm` (192.168.64.3), Oracle Linux 8.9 x86_64 en UTM (emulación), Forms 12.2.1.4 Standalone Forms Builder. Sin base de datos ni Reports (ver §7) |
-| Forms 12.2.1.19 en la VM | Standalone Forms Builder en `/u01/app/oracle/product/fmw19`, JDK 8u513, instancia `/u01/app/oracle/config/forms_builder_19`; activar con `source …/forms_builder_19/env.sh` (`.bashrc` sigue en 12.2.1.4). Ver `docs/VM_ORACLE_FORMS.md` |
+| VM del usuario | `ssh forms-vm` (192.168.64.3), Oracle Linux 8.9 x86_64 en UTM (emulación), Forms 12.2.1.19 Standalone Forms Builder (12.2.1.4 hasta 2026-12-11). Sin base de datos ni Reports (ver §7) |
+| Forms 12.2.1.19 en la VM | Standalone Forms Builder en `/u01/app/oracle/product/fmw19`, JDK 8u513, instancia `/u01/app/oracle/config/forms_builder_19`; `.bashrc` y `.bash_profile` ya la cargan (12.2.1.4 desinstalado el 2026-12-11). Ver `docs/VM_ORACLE_FORMS.md` |
 | Acceso de Claude Code a la VM | `ssh forms-vm-oracle` (usuario `oracle`, llave dedicada, sin sudo). Variables de Forms cargadas en `~/.bashrc` |
 
 ```bash
@@ -147,7 +147,7 @@ Certeza: **A** = documentación oficial Oracle o verificado en la VM; **M** = pa
 |---|---|---|
 | frmf2xml sintaxis | `frmf2xml [opciones] archivo1 [archivo2…]`; `OVERWRITE=YES`; `USE_PROPERTY_IDS=NO` (nombres de propiedad). Envoltorio de `oracle.forms.util.xmltools.Forms2XML`. `frmf2xml.sh OVERWRITE=YES ORDERS.fmb` verificado en la VM | A (verificado) |
 | frmf2xml tipos | `.fmb` → `<nombre>_fmb.xml` (verificado en la VM). `.mmb`, `.olb` → `_mmb.xml`, `_olb.xml`. convertir.py no supone el nombre: recoge cualquier `.xml`/`.pld` nuevo de la carpeta de trabajo | A (fmb verificado) / M (mmb, olb) |
-| frmf2xml ubicación | Linux 12c: `$FORMS_INSTANCE/bin/frmf2xml.sh` (verificado: `/u01/app/oracle/config/forms_builder/bin/frmf2xml.sh`); no está en `ORACLE_HOME/bin` (allí solo hay una plantilla en `forms/templates/scripts/`). Escribe el XML junto al módulo. Windows: `frmf2xml.bat` | A (verificado) / S (Windows) |
+| frmf2xml ubicación | Linux 12c: `$FORMS_INSTANCE/bin/frmf2xml.sh` (verificado: `/u01/app/oracle/config/forms_builder_19/bin/frmf2xml.sh`); no está en `ORACLE_HOME/bin` (allí solo hay una plantilla en `forms/templates/scripts/`). Escribe el XML junto al módulo. Windows: `frmf2xml.bat` | A (verificado) / S (Windows) |
 | Salida de frmf2xml | Encabezado "Oracle Forms 12.2.1 Forms to XML Tool"; por archivo: "Processing module <archivo>" y "XML Module saved as <archivo>" (verificado). Usar para detectar éxito y versión | A (verificado) |
 | frmcmp_batch | Existe en `$FORMS_INSTANCE/bin/frmcmp_batch.sh` y `$ORACLE_HOME/bin/frmcmp_batch` (verificado) | A (ubicación verificada) |
 | .pll → .pld | `frmcmp_batch.sh module=x.pll module_type=LIBRARY script=YES logon=NO batch=YES` → `x.pld` junto al módulo (empieza con 2 líneas vacías). **Sin `logon=NO` (y sin userid) solo imprime la ayuda.** `help=yes` lista `Script` y `Parse`. Probado con un .pll creado desde un .pld con `parse=YES` (ida y vuelta idéntica) | A (verificado en la VM) |
@@ -490,9 +490,9 @@ un cliente y XML de Forms 11g/14c.
 
 VM del usuario (resuelto 2026-11-25):
 - Oracle Linux 8.9 x86_64 en UTM (emulación), IP 192.168.64.3, acceso `ssh forms-vm`, usuario `oracle`.
-- Oracle Forms 12.2.1.4 instalado como **Standalone Forms Builder** (sin WebLogic ni Reports).
-  JDK 8u202 en `/u01/app/oracle/product/jdk8`.
-  ORACLE_HOME=/u01/app/oracle/product/fmw ; FORMS_INSTANCE=/u01/app/oracle/config/forms_builder
+- Oracle Forms **Standalone Forms Builder** (sin WebLogic ni Reports): 12.2.1.4 hasta 2026-12-11
+  (JDK 8u202, `fmw`, `forms_builder`); desde entonces 12.2.1.19 (JDK 8u513,
+  ORACLE_HOME=/u01/app/oracle/product/fmw19 ; FORMS_INSTANCE=/u01/app/oracle/config/forms_builder_19).
 - frmf2xml probado con éxito sobre los 6 .fmb de muestra.
 - Carpetas: `/u01/entrada_conversion` (copias de .fmb) y `/u01/salida_conversion` (XML).
 - **No hay rwconverter** (Reports no instalado). La conversión .rdf → XML queda pendiente
@@ -834,8 +834,11 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
     0 errores, 4 artefactos válidos. `clasificar` (sin `--cliente`): triggers 55,2 % reconocidos (13,3 % de las líneas),
     unidades 6,1 % (5,3 %). `/u01/lx/piramide` borrado en la VM.
   - frmcmp_batch 12.2.1.19 vía `convertir.py`: `libacsel.pll` de La Regional → `.pld` idéntico byte a byte al de 12.2.1.4.
-  - Decisión (Mario): si 12.2.1.19 funciona, conviene dejar una sola versión en la VM. Pendiente: retirar el home
-    12.2.1.4 (`fmw` + `forms_builder`) y apuntar `.bashrc` a 12.2.1.19; el runtime (`fmw_runtime`, 12.2.1.4) es aparte.
+  - Decisión (Mario): una sola versión del Builder. 12.2.1.4 desinstalado (`deinstall.sh -silent`, rc 0; restos de
+    `fmw` y la instancia `forms_builder` borrados); `.bashrc`/`.bash_profile` de `oracle` apuntan a `fmw19`, JDK 8u513 y
+    `_JAVA_OPTIONS` (respaldos `*.antes_12219`). Verificado en sesión normal: `convertir.sh` con los 6 `.fmb` de
+    formstoreact → 6 ok, XML iguales a `../muestras-xml` salvo `version`. El runtime (`fmw_runtime`, 12.2.1.4, JDK
+    `jdk8` = 8u202) no cambia: su `env.sh` es independiente y el servlet siguió respondiendo 200. 16 GB libres.
 
 - **Paso 12b (2026-12-09): motor de firmas, catálogo y `clasificar`** (pendiente de aprobación).
   - `src/legacy_extractor/patrones/` (firma, catalogo, clasificar), subcomando `clasificar`, catálogo en

@@ -37,7 +37,7 @@ Las pruebas que usan muestras XML reales de Oracle leen `LX_MUESTRAS_XML` (por d
 
 Dos fases:
 
-- **convertir** (`convert/`, se ejecuta en una máquina con Oracle Forms/Reports, solo biblioteca estándar): `.fmb/.mmb/.olb` → XML con frmf2xml, `.pll` → `.pld`, `.rdf` → XML con rwconverter. Implementada en `convert/convertir.py` (paso 2): compatible con Python 3.6 (el de la VM), sin dependencias; probada en Mac con herramientas falsas (`tests/test_convertir.py`) y en la VM con frmf2xml/frmcmp_batch reales. La VM de pruebas del usuario es `ssh forms-vm` (Forms 12.2.1.4, sin Reports ni BD).
+- **convertir** (`convert/`, se ejecuta en una máquina con Oracle Forms/Reports, solo biblioteca estándar): `.fmb/.mmb/.olb` → XML con frmf2xml, `.pll` → `.pld`, `.rdf` → XML con rwconverter. Implementada en `convert/convertir.py` (paso 2): compatible con Python 3.6 (el de la VM), sin dependencias; probada en Mac con herramientas falsas (`tests/test_convertir.py`) y en la VM con frmf2xml/frmcmp_batch reales. La VM de pruebas del usuario es `ssh forms-vm` (Forms 12.2.1.19 Standalone Builder, sin Reports ni BD; el runtime de Forms 12.2.1.4 aparte).
 - **analizar** (`src/legacy_extractor/`, en la Mac): entradas → modelo canónico JSON → documentación y manifiestos.
 
 Piezas implementadas hasta ahora:
