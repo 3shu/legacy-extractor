@@ -25,6 +25,7 @@ from ..analysis.riesgos import codigos
 from ..cobertura import _triggers, elementos as ids_cobertura
 from ..model import ADAPTADOR_DOCUMENTO, Bloque, Formulario, Item, ObjetoBD
 from ..plsql.lexer import tokenizar
+from .paquetes import cargar_bd, extraer
 
 FORMATO = "1"
 _SECUNDARIOS = ("GLOBAL", "SYSTEM", "PARAMETER")
@@ -88,11 +89,14 @@ def visible(i: Item) -> bool:
 def _config(cliente: Path | None) -> dict:
     ruta = cliente / "generacion.yaml" if cliente else None
     if not ruta or not ruta.is_file():
-        return {"bloques_estandar": {}, "bloques_humano": {}}
+        return {"bloques_estandar": {}, "bloques_humano": {}, "extraer_paquetes": False}
     d = yaml.safe_load(ruta.read_text(encoding="utf-8")) or {}
-    if not isinstance(d, dict) or set(d) - {"bloques_estandar", "bloques_humano"}:
-        raise ValueError(f"{ruta}: se esperaba {{bloques_estandar: {{BLOQUE: razón}}, bloques_humano: {{...}}}}")
-    return {k: {n.upper(): str(v) for n, v in (d.get(k) or {}).items()} for k in ("bloques_estandar", "bloques_humano")}
+    if (not isinstance(d, dict) or set(d) - {"bloques_estandar", "bloques_humano", "extraer_paquetes"}
+            or not isinstance(d.get("extraer_paquetes", False), bool)):
+        raise ValueError(f"{ruta}: se esperaba {{bloques_estandar: {{BLOQUE: razón}}, bloques_humano: {{...}}, "
+                         "extraer_paquetes: true|false}}")
+    cfg = {k: {n.upper(): str(v) for n, v in (d.get(k) or {}).items()} for k in ("bloques_estandar", "bloques_humano")}
+    return cfg | {"extraer_paquetes": d.get("extraer_paquetes", False)}
 
 
 class _Form:
@@ -341,6 +345,20 @@ def planificar_formulario(f: Formulario, clasif: dict, cfg: dict) -> dict:
         tipo, _, resto = id_.partition(":")
         estado[id_] = _via(tipo, resto, id_, f, ctx, cfg, elementos_cl, triggers, rutas, alto, lookups_ok,
                            lovs_ok, salidas_lookup, params_items)
+    paquete = None
+    if cfg.get("extraer_paquetes"):
+        x = extraer(f, {"elementos": estado, "pantallas": pantallas}, cfg.get("_codigo_bd", {}))
+        for id_, extra in x.elementos.items():
+            estado[id_] = estado[id_] | extra
+            if "paquete" in extra:
+                pq = extra["paquete"]
+                destino = f"{pq['nombre']}.{pq['procedimiento']}"
+                estado[id_]["razon"] = (f"extraído a {destino} (unidad privada del paquete: sin llamada desde el destino)"
+                                        if pq.get("privada") else f"extraído a {destino}: conectar la llamada")
+        if x.pks is not None:
+            paquete = x.paquete
+            cfg.setdefault("_paquetes", {})[x.paquete] = (x.pks, x.pkb)
+        cfg.setdefault("_avisos", []).extend(x.avisos)
     titulo = next((_texto(v.titulo) for v in f.ventanas if v.titulo and not v.nombre.upper().startswith("WEBUTIL")), None)
     return {
         "formato_plan": FORMATO,
@@ -354,6 +372,7 @@ def planificar_formulario(f: Formulario, clasif: dict, cfg: dict) -> dict:
         "elementos": estado,
         "pendientes_ia": [k for k, v in estado.items() if v["via"] == "pendiente_ia"],
         "pendientes_humano": [k for k, v in estado.items() if v["via"] == "pendiente_humano"],
+        "paquete": paquete,
     }
 
 
@@ -436,6 +455,8 @@ def planificar(salida: Path, cliente: Path | None = None) -> list[str]:
         o = ADAPTADOR_DOCUMENTO.validate_json(ruta.read_text(encoding="utf-8")).artefacto
         if isinstance(o, ObjetoBD) and o.tipo_objeto in ("tabla", "vista"):
             cfg["_bd"].setdefault(o.nombre.upper(), {c.nombre.upper(): c for c in o.columnas})
+    if cfg["extraer_paquetes"]:
+        cfg["_codigo_bd"] = cargar_bd(salida)
     destino = salida / "plan"
     if destino.exists():
         shutil.rmtree(destino)
@@ -449,4 +470,10 @@ def planificar(salida: Path, cliente: Path | None = None) -> list[str]:
         plan = planificar_formulario(f, json.loads(cl.read_text(encoding="utf-8")), cfg)
         (destino / ruta.name).write_text(json.dumps(plan, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         hechos.append(plan["formulario"])
+    for nombre, (pks, pkb) in sorted(cfg.get("_paquetes", {}).items()):
+        (destino / "paquetes").mkdir(exist_ok=True)
+        (destino / "paquetes" / f"{nombre}.pks").write_text(pks, encoding="utf-8")
+        (destino / "paquetes" / f"{nombre}.pkb").write_text(pkb, encoding="utf-8")
+    for aviso in cfg.get("_avisos", []):
+        print(f"aviso: {aviso}")
     return hechos

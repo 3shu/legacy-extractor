@@ -107,3 +107,73 @@ def test_lov_con_binds_y_de_parametros(tmp_path):
                               {"param": "b01_numpol", "item": "B01.NUMPOL", "fuente": "pantalla"}]
     assert plan["pendientes_ia"] == [] and plan["elementos"]["LOV:LV_POL"]["via"] == "generado"
 
+
+
+# --------------------------------------------------------------------------- paso 12e: extracción a paquetes
+
+FIXTURE_PAQ = RAIZ / "tests" / "fixtures" / "paquetes"
+
+
+def _cfg_paquetes(tmp_path: Path) -> Path:
+    cliente = tmp_path / "cfg"
+    cliente.mkdir(exist_ok=True)
+    (cliente / "generacion.yaml").write_text("extraer_paquetes: true\n", encoding="utf-8")
+    return cliente
+
+
+def test_paquetes_desactivados_por_defecto(tmp_path):
+    salida = preparar(tmp_path, fixture=FIXTURE_PAQ)
+    assert not (salida / "plan/paquetes").exists()
+    plan = json.loads((salida / "plan/SINT_PKG.json").read_text())
+    assert "paquete" not in plan["elementos"]["TRIGGER:B01.PRE-INSERT"] and plan["paquete"] is None
+
+
+def test_paquetes_activados(tmp_path):
+    salida = preparar(tmp_path, _cfg_paquetes(tmp_path), FIXTURE_PAQ)
+    plan = json.loads((salida / "plan/SINT_PKG.json").read_text())
+    e = plan["elementos"]["TRIGGER:B01.PRE-INSERT"]
+    assert e["via"] == "pendiente_ia" and e["razon"] == "extraído a LX_SINT_PKG.B01_PRE_INSERT: conectar la llamada"
+    assert e["paquete"]["procedimiento"] == "B01_PRE_INSERT"
+    assert plan["elementos"]["TRIGGER:B01.KEY-COMMIT"]["paquete_descartado"] == "categoria:transaccion"
+    assert "privada" in plan["elementos"]["UNIDAD:CALCULAR_DESCUENTO"]["razon"]
+    assert (salida / "plan/paquetes/LX_SINT_PKG.pkb").is_file() and (salida / "plan/paquetes/LX_SINT_PKG.pks").is_file()
+    assert plan["paquete"] == "LX_SINT_PKG"
+
+
+def test_generacion_yaml_clave_desconocida(tmp_path):
+    cliente = tmp_path / "cfg"
+    cliente.mkdir()
+    (cliente / "generacion.yaml").write_text("extraer_paquete: true\n", encoding="utf-8")
+    from legacy_extractor.generacion.plan import _config
+    import pytest
+    with pytest.raises(ValueError):
+        _config(cliente)
+
+
+def test_paquete_existente_igual_no_bloquea(tmp_path, capsys):
+    cliente = _cfg_paquetes(tmp_path)
+    salida = preparar(tmp_path, cliente, FIXTURE_PAQ)
+    pks = (salida / "plan/paquetes/LX_SINT_PKG.pks").read_text()
+
+    def con_paquete(texto: str) -> None:
+        ruta = tmp_path / "entrada/bd/LX_SINT_PKG.lxbd.json"
+        s = json.loads(ruta.read_text())
+        s["objetos"] = [o for o in s["objetos"] if o["object_name"] != "LX_SINT_PKG"] + \
+            [{"object_name": "LX_SINT_PKG", "object_type": "PACKAGE", "status": "VALID"}]
+        s["fuente"] = [x for x in s["fuente"] if x["name"] != "LX_SINT_PKG"] + \
+            [{"name": "LX_SINT_PKG", "texto": texto, "type": "PACKAGE"}]
+        ruta.write_text(json.dumps(s))
+        assert main(["analizar", "--entrada", str(tmp_path / "entrada"), "--salida", str(salida)]) == 0
+        capsys.readouterr()
+        assert main(["planificar", str(salida), "--cliente", str(cliente)]) == 0
+
+    # instalado y reextraído con db-extraer: el diccionario guarda el texto sin CREATE OR REPLACE ni la barra
+    con_paquete(pks.replace("CREATE OR REPLACE ", "").rstrip("/\n "))
+    assert (salida / "plan/paquetes/LX_SINT_PKG.pks").read_text() == pks
+    assert "ya existe" not in capsys.readouterr().out
+
+    con_paquete("PACKAGE lx_sint_pkg AS\n  PROCEDURE otra;\nEND lx_sint_pkg;")
+    assert not (salida / "plan/paquetes/LX_SINT_PKG.pks").exists()
+    assert "LX_SINT_PKG ya existe en la BD con otro contenido: no se genera" in capsys.readouterr().out
+    plan = json.loads((salida / "plan/SINT_PKG.json").read_text())
+    assert plan["paquete"] is None and "paquete" not in plan["elementos"]["TRIGGER:B01.PRE-INSERT"]
