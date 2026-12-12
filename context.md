@@ -370,6 +370,9 @@ del usuario (2026-11-25).
   `parametros` (clave = `param` del criterio): valor con el que se consulta al aplicar el criterio (p. ej. LPAD del
   KEY-NEXT-ITEM); `sinFilas` (bloque): MESSAGE cuando la consulta no trae filas. `validarItem` sin `mensaje` solo
   pone valores (cálculos de WHEN-VALIDATE-ITEM).
+  Alertas frente a MESSAGE (2026-12-11): `validar`, `validarItem.mensaje` y `sinFilas` aceptan un texto (MESSAGE →
+  aviso/toast) o `alerta('texto')` de `@/generado/logica` (SHOW_ALERT, ALERTA, FR_SHOW_ALERTA → ventana modal con
+  Aceptar, en cola). `aviso_` y el 409 de `manual/` son siempre alerta modal. SUPUESTO: título = el de la pantalla.
 - LOV con binds (12d): `planificar` reescribe sus binds como los filtros (`pantalla`, `bloque` = fila elegida,
   `registro` = campo del registro abierto, sin colapsar espacios); `lov` en los criterios de pantalla y
   `lovs_parametros`. La API recibe los binds por query string. La Regional: LOV pendientes 1.157 → 611 (423 en
@@ -666,6 +669,16 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
 
 ## 9. Estado actual
 
+- **Siguiente sesión (2026-12-12):**
+  1. Probar en el navegador las alertas modales de FIRMFIAN (F3 «Faltan los siguientes datos…», F4 «No existe el
+     Codigo…»): hace falta una fila desechable en FIRMANTES_FIANZAS (B02 «Nuevo» exige fila elegida en B01); el
+     usuario aún no aprobó crearla.
+  2. Confirmar en el Forms el alta en B02 de FIRMFIAN con la tabla vacía.
+  3. Revisar y unir la rama `docs-flujo-migracion` (plantilla React: menú por módulo, listado), pendiente de aprobación.
+  4. Cerrar la migración FIANZAS (React): `verificar --build` y resumen de `PRUEBAS.md` para el usuario.
+  Servidores React de La Regional: `scripts/react.sh subir La_Regional` (quedaron levantados el 2026-12-11).
+  Ya hecho: Pirámide convertida y clasificada (la línea «Siguiente propuesto: Pirámide» del cierre del paso 12 está superada).
+
 - **Migración FIANZAS de La Regional a React (2026-12-11, skill `migrar-react`, en curso):** app nueva en
   `clientes/La_Regional/react/aplicacion/` (API 3120, web 5293; `node_modules` copiados de formstoreact, mismos
   lockfiles). Usuario de prueba `LX_REGIONAL` en `lx-oracle` (sinónimos y grants a CNFACSEL,
@@ -675,8 +688,19 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
   HOJAFIAN 29 comparaciones, 0 diferencias; el resto «no cubre» (built-ins de Forms) → `FIANZAS/PRUEBAS.md`.
   SUPUESTO: se agregó `CNFACSEL.FIRMANTES_FIANZAS.STSFIA VARCHAR2(3)` solo en `lx-oracle` (falta en el volcado).
   Plantilla: LOV con buscador (`Popover` + `Command`) y listas con `Select` en lugar de `datalist`/`select`
-  nativos (golden regenerado; 276 pruebas Python). Falta: recorrer `PRUEBAS.md` en el navegador (las de
-  FIRMFIAN escriben en la BD y esperan aprobación) y confirmar las LOV dentro del modal.
+  nativos (golden regenerado; 276 pruebas Python); tras guardar se recarga toda la pantalla (dos bloques sobre
+  la misma tabla se pisaban) y la LOV admite un valor escrito. FIRMFIAN probado en el navegador (F1–F5 sí,
+  fila desechable borrada). CONTFIAN, HOJAFIAN y PLANFIAN probados en el navegador (2026-12-11, aprobado escribir):
+  filas desechables en CNFACSEL (las de la sombra con POLIZA CodPol/CodProd = FIAN, más CERTIFICADO, CERT_RAMO,
+  COBERT_CERT, T_CTTO_FIANZA y T_FIANZA), borradas al terminar (cifras como antes). `PRUEBAS.md`: todo «sí» salvo
+  H3 (diferencia aceptada, MANTCLB), P3 y el aviso «No hay Certificado en CERT_RAMO» (inalcanzables: FK activas)
+  (C1: la alerta ya es modal, ver abajo). Plantilla corregida: una consulta nueva del maestro (parámetros)
+  deja sin fila elegida y vacía los detalles (CONTFIAN B03 seguía con el certificado de la póliza anterior); los
+  botones Nuevo/Guardar ya no llevan `aria-label` CREATE_RECORD/COMMIT_FORM (nombre accesible = texto visible).
+  Golden regenerado; 276 pruebas Python, web tsc/eslint/33 vitest. Falta: confirmar en el Forms el alta en B02 de
+  FIRMFIAN con la tabla vacía. Después (aprobado): las alertas del Forms son ventanas modales (§6, «Alertas frente a
+  MESSAGE»); CONTFIAN `sinFilas` y FIRMFIAN `validar`/`validarItem` pasan a `alerta()`; HOJAFIAN sigue con MESSAGE.
+  Servidores: `scripts/react.sh subir La_Regional` o api `npm run start` / web `npm run dev` (puertos 3120/5293).
 - **Plantilla React: menú y listado (2026-12-11, rama `docs-flujo-migracion`, pendiente de aprobación):** menú con un
   grupo por módulo de `modulos.yaml` y submódulos como opción desplegable (`generado.ts` ahora es `NavGroup[]`;
   `generar` migra el enganche antiguo de `sidebar-data.ts`; el manifiesto del módulo lleva `submodulo` si lo hay).

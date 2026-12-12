@@ -1,5 +1,5 @@
 // Generado por legacy-extractor (generar --destino react). NO EDITAR: se reescribe en cada ejecución.
-import type { Bloque, Campo, Fila, Filtro } from './tipos'
+import type { Alerta, Bloque, Campo, Fila, Filtro } from './tipos'
 
 // SUPUESTO: textos de Forms 12.2.1.4 en inglés; se confirman en el Forms de la VM (PRUEBAS.md).
 export const FALTA_OBLIGATORIO = 'FRM-40202: Field must be entered.'
@@ -82,6 +82,9 @@ export function faltaObligatorio(campos: Campo[], registro: Fila): string | null
     ? FALTA_OBLIGATORIO
     : null
 }
+
+/** Alerta del Forms (modal) en una regla de manual/: `alerta('texto')`; un texto suelto es un MESSAGE. */
+export const alerta = (texto: string): Alerta => ({ alerta: texto })
 
 /** Avisos de la consulta: `aviso_` (texto o lista) que pone manual/ en una fila (alertas de un POST-QUERY), en orden. */
 export function avisosDe(filas: Fila[] | undefined): string[] {

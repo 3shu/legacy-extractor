@@ -2,13 +2,22 @@
 // Pantalla de un formulario: un listado paginado por bloque de datos (filtro, facetas, orden; «…» por fila para
 // editar o borrar) + modal para alta y cambio (convenciones: Listado + modal). Maestro-detalle: clic en una fila
 // del maestro la elige y el detalle se consulta con ella.
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { type ColumnDef } from '@tanstack/react-table'
 import { Check, ChevronsUpDown, Plus, Save } from 'lucide-react'
 import { toast } from 'sonner'
 import { ApiError, describeError, json, pedir } from '@/lib/api'
 import { cn } from '@/lib/utils'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
 import { Button } from '@/components/ui/button'
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -22,13 +31,52 @@ import { ThemeSwitch } from '@/components/theme-switch'
 import { ConfirmDialog } from '@/components/confirm-dialog'
 import { ListadoRegistros } from '@/components/listado-registros'
 import { aEdicion, aRegistro, avisosDe, bindsDe, faltaObligatorio, filtrosDe, GUARDADO, valoresIniciales } from './logica'
-import type { Bloque, Campo, Definicion, Fila, Lov, Parametro, ReglasWeb } from './tipos'
+import type { Bloque, Campo, Definicion, Fila, Lov, Mensaje, Parametro, ReglasWeb } from './tipos'
 
 /** 409 sin código ORA: regla de manual/ (la alerta del Forms); su mensaje va tal cual. */
 const deNegocio = (err: unknown) => err instanceof ApiError && err.status === 409 && !err.code
 
+// Alertas del Forms (SHOW_ALERT): modales, una tras otra en el orden en que llegan. MESSAGE sigue como aviso (toast).
+let cola: string[] = []
+const oyentes = new Set<() => void>()
+const avisarOyentes = () => oyentes.forEach((f) => f())
+function alertar(texto: string) {
+  cola = [...cola, texto]
+  avisarOyentes()
+}
+/** MESSAGE (texto) → aviso; `{ alerta }` → ventana modal. */
+function avisar(m: Mensaje, tipo: 'error' | 'info' = 'error') {
+  if (typeof m === 'string') toast[tipo](m)
+  else alertar(m.alerta)
+}
+
+// SUPUESTO: título = el de la pantalla y botón «Aceptar» (la alerta ALERTA del cliente viene de un objeto heredado ausente).
+function AlertasForms({ titulo }: { titulo: string }) {
+  const actual = useSyncExternalStore(
+    (f) => (oyentes.add(f), () => oyentes.delete(f)),
+    () => cola[0],
+  )
+  function aceptar() {
+    cola = cola.slice(1)
+    avisarOyentes()
+  }
+  return (
+    <AlertDialog open={actual !== undefined}>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle dir='auto'>{titulo}</AlertDialogTitle>
+          <AlertDialogDescription dir='auto' className='whitespace-pre-line'>{actual}</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogAction onClick={aceptar}>Aceptar</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  )
+}
+
 function mostrarError(err: unknown) {
-  if (deNegocio(err)) return toast.error((err as ApiError).original)
+  if (deNegocio(err)) return alertar((err as ApiError).original)
   const { title, original } = describeError(err)
   toast.error(title, { description: original })
 }
@@ -54,14 +102,16 @@ export function PantallaGenerada({ definicion, reglas }: { definicion: Definicio
   // Parámetros de la pantalla: se aplican al pulsar Enter o al salir del campo (como KEY-NEXT-ITEM).
   const [borrador, setBorrador] = useState<Record<string, string>>({})
   const [params, setParams] = useState<Record<string, string>>({})
+  const [seleccion, setSeleccion] = useState<Record<string, Fila | undefined>>({})
   /** Al aplicar, cada criterio con valor pasa por su regla de manual/ (p. ej. LPAD del KEY-NEXT-ITEM). */
   function aplicar(b: Record<string, string> = borrador) {
     const n = { ...b }
     for (const [p, fn] of Object.entries(reglas.parametros ?? {})) if (fn && n[p]) n[p] = fn(n[p])
     setBorrador(n)
     setParams(n)
+    // Consulta nueva del maestro: ninguna fila queda elegida y los detalles se vacían (como Forms).
+    setSeleccion({})
   }
-  const [seleccion, setSeleccion] = useState<Record<string, Fila | undefined>>({})
   const [abierto, setAbierto] = useState<Abierto | null>(null)
 
   function elegir(b: Bloque, fila: Fila) {
@@ -97,6 +147,7 @@ export function PantallaGenerada({ definicion, reglas }: { definicion: Definicio
         {definicion.bloques.map((b) => (
           <SeccionBloque key={b.bloque} b={b} params={params} seleccion={seleccion} reglas={reglas} onElegir={elegir} onAbrir={abrir} />
         ))}
+        <AlertasForms titulo={definicion.titulo} />
       </Main>
       {abierto && (
         <ModalRegistro
@@ -259,11 +310,11 @@ function SeccionBloque({
     enabled: filtros !== null,
   })
   // Alertas de un POST-QUERY resuelto en manual/ (la API pone `aviso_` en la fila): una por fila, como Forms.
-  useEffect(() => avisosDe(consulta.data).forEach((m) => toast.error(m)), [consulta.data])
+  useEffect(() => avisosDe(consulta.data).forEach(alertar), [consulta.data])
   // MESSAGE de manual/ cuando la consulta del bloque no trae filas.
   useEffect(() => {
     const m = reglas.sinFilas?.[b.bloque]
-    if (m && consulta.data?.length === 0) toast.info(m)
+    if (m && consulta.data?.length === 0) avisar(m, 'info')
   }, [consulta.data, reglas, b.bloque])
   const visibles = b.campos.filter((c) => c.visible)
   const columnas: ColumnDef<Fila>[] = visibles.map((c) => ({
@@ -311,7 +362,7 @@ function SeccionBloque({
         acciones={
           b.operaciones.insertar && (
             // Origen: CREATE_RECORD (barra estándar): registro en blanco en el modal.
-            <Button size='sm' className='h-8' aria-label='CREATE_RECORD' title='CREATE_RECORD'
+            <Button size='sm' className='h-8' title='CREATE_RECORD'
               disabled={filtros === null} onClick={() => onAbrir(b, null)}>
               <Plus /> Nuevo
             </Button>
@@ -395,7 +446,7 @@ function ModalRegistro({
   async function guardar() {
     const registro = aRegistro(b.campos, ed)
     const falta = faltaObligatorio(b.campos, registro) ?? reglas.validar?.[b.bloque]?.(registro) ?? null
-    if (falta) return toast.error(falta)
+    if (falta) return avisar(falta)
     setOcupado(true)
     try {
       await enviar(registro)
@@ -428,7 +479,7 @@ function ModalRegistro({
     try {
       const r = await fn(ed)
       if (r) {
-        if (r.mensaje) toast.error(r.mensaje)
+        if (r.mensaje) avisar(r.mensaje)
         if (r.valores) setEd((x) => ({ ...x, ...r.valores }))
       }
     } catch (e) {
@@ -482,7 +533,7 @@ function ModalRegistro({
             </Button>
           ))}
           {editable && (
-            <Button aria-label='COMMIT_FORM' title='COMMIT_FORM' disabled={ocupado} onClick={guardar}>
+            <Button title='COMMIT_FORM' disabled={ocupado} onClick={guardar}>
               <Save /> Guardar
             </Button>
           )}
