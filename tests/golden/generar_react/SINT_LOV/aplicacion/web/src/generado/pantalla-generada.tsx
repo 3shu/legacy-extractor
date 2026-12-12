@@ -38,6 +38,13 @@ const tipoInput = (c: Campo) =>
 
 type Abierto = { bloque: Bloque; fila: Fila | null }
 
+/** Tras guardar o borrar se recargan todos los bloques de la pantalla: dos bloques sobre la misma tabla no
+ *  deben quedar con valores viejos (en Forms el bloqueo del registro avisaba con FRM-40654). */
+function recargarPantalla(qc: ReturnType<typeof useQueryClient>, ruta: string) {
+  const base = ruta.slice(0, ruta.lastIndexOf('/') + 1)
+  return qc.invalidateQueries({ predicate: (q) => String(q.queryKey[0] ?? '').startsWith(base) })
+}
+
 /** Valor de un elemento de lista sin valor (Radix Select no admite '' en un elemento). */
 const NULO = '__nulo__'
 
@@ -138,6 +145,10 @@ function SelectorLov({
   onBlur?: () => void
 }) {
   const [abierto, setAbierto] = useState(false)
+  // Como en Forms sin «Validar desde lista»: también se puede escribir un valor que no está en la lista.
+  const [busca, setBusca] = useState('')
+  const elegir = (v: string) => { onElegir(v); setAbierto(false); setBusca('') }
+  const libre = busca.trim() && !filas.some((x) => String(x[col] ?? '') === busca.trim()) ? busca.trim() : ''
   return (
     <Popover open={abierto} onOpenChange={setAbierto} modal>
       <PopoverTrigger asChild>
@@ -149,15 +160,20 @@ function SelectorLov({
       </PopoverTrigger>
       <PopoverContent className='w-(--radix-popover-trigger-width) min-w-64 p-0' align='start'>
         <Command>
-          <CommandInput placeholder='Buscar…' />
+          <CommandInput placeholder='Buscar o escribir…' value={busca} onValueChange={setBusca} />
           <CommandList>
-            <CommandEmpty>Sin resultados.</CommandEmpty>
+            {!libre && <CommandEmpty>Sin resultados.</CommandEmpty>}
             <CommandGroup>
+              {libre && (
+                <CommandItem forceMount value={`__libre__ ${libre}`} onSelect={() => elegir(libre)}>
+                  Usar «{libre}»
+                </CommandItem>
+              )}
               {filas.map((x, n) => {
                 const v = String(x[col] ?? '')
                 const resto = Object.entries(x).filter(([k]) => k !== col).map(([, w]) => String(w ?? '')).join(' · ')
                 return (
-                  <CommandItem key={n} value={`${v} ${resto}`} onSelect={() => { onElegir(v); setAbierto(false) }}>
+                  <CommandItem key={n} value={`${v} ${resto}`} onSelect={() => elegir(v)}>
                     <div className='flex min-w-0 flex-col'>
                       <span className='font-medium'>{v}</span>
                       {resto && <span className='truncate text-xs text-muted-foreground'>{resto}</span>}
@@ -265,7 +281,7 @@ function SeccionBloque({
     setBorrando(true)
     try {
       await pedir(`${b.ruta}/${encodeURIComponent(String(aBorrar?.rowid_))}`, { method: 'DELETE' })
-      await qc.invalidateQueries({ queryKey: [b.ruta] })
+      await recargarPantalla(qc, b.ruta)
       const m = reglas.mensajeGuardado && b.bloque in reglas.mensajeGuardado ? reglas.mensajeGuardado[b.bloque] : GUARDADO
       if (m) toast.success(m)
       setABorrar(null)
@@ -364,7 +380,7 @@ function ModalRegistro({
 
   /** mensaje: undefined = el del bloque en manual/ o FRM-40400; null = ninguno. */
   async function terminar(mensaje?: string | null) {
-    await qc.invalidateQueries({ queryKey: [b.ruta] })
+    await recargarPantalla(qc, b.ruta)
     const m = mensaje !== undefined ? mensaje
       : reglas.mensajeGuardado && b.bloque in reglas.mensajeGuardado ? reglas.mensajeGuardado[b.bloque] : GUARDADO
     if (m) toast.success(m)
@@ -459,7 +475,7 @@ function ModalRegistro({
               )
             })}
         </div>
-        <DialogFooter>
+        <DialogFooter className='flex-wrap gap-2'>
           {!nuevo && b.botones.filter((x) => reglas.botones?.[x.item]).map((x) => (
             <Button key={x.item} variant='outline' disabled={ocupado} onClick={() => pulsar(x.item)}>
               {x.etiqueta}
