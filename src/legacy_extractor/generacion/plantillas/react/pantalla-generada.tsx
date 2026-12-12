@@ -5,13 +5,17 @@
 import { useEffect, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { type ColumnDef } from '@tanstack/react-table'
-import { Plus, Save } from 'lucide-react'
+import { Check, ChevronsUpDown, Plus, Save } from 'lucide-react'
 import { toast } from 'sonner'
 import { ApiError, describeError, json, pedir } from '@/lib/api'
+import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
 import { ThemeSwitch } from '@/components/theme-switch'
@@ -34,6 +38,9 @@ const tipoInput = (c: Campo) =>
 
 type Abierto = { bloque: Bloque; fila: Fila | null }
 
+/** Valor de un elemento de lista sin valor (Radix Select no admite '' en un elemento). */
+const NULO = '__nulo__'
+
 const etiqueta = (reglas: ReglasWeb, c: Campo) => reglas.etiquetas?.[c.item] ?? c.etiqueta
 
 export function PantallaGenerada({ definicion, reglas }: { definicion: Definicion; reglas: ReglasWeb }) {
@@ -41,8 +48,8 @@ export function PantallaGenerada({ definicion, reglas }: { definicion: Definicio
   const [borrador, setBorrador] = useState<Record<string, string>>({})
   const [params, setParams] = useState<Record<string, string>>({})
   /** Al aplicar, cada criterio con valor pasa por su regla de manual/ (p. ej. LPAD del KEY-NEXT-ITEM). */
-  function aplicar() {
-    const n = { ...borrador }
+  function aplicar(b: Record<string, string> = borrador) {
+    const n = { ...b }
     for (const [p, fn] of Object.entries(reglas.parametros ?? {})) if (fn && n[p]) n[p] = fn(n[p])
     setBorrador(n)
     setParams(n)
@@ -110,15 +117,60 @@ function conRetorno(valores: Record<string, string>, lov: Lov | undefined, filas
   return valores
 }
 
-function OpcionesLov({ id, filas, col }: { id: string; filas: Fila[]; col: string }) {
+/** Lista de valores (LOV): buscador con la columna de retorno en negrita y las demás columnas debajo. */
+function SelectorLov({
+  id,
+  valor,
+  filas,
+  col,
+  disabled,
+  className,
+  onElegir,
+  onBlur,
+}: {
+  id: string
+  valor: string
+  filas: Fila[]
+  col: string
+  disabled?: boolean
+  className?: string
+  onElegir: (v: string) => void
+  onBlur?: () => void
+}) {
+  const [abierto, setAbierto] = useState(false)
   return (
-    <datalist id={id}>
-      {filas.map((x, n) => (
-        <option key={n} value={String(x[col] ?? '')}>
-          {Object.entries(x).filter(([k]) => k !== col).map(([, v]) => String(v ?? '')).join(' · ')}
-        </option>
-      ))}
-    </datalist>
+    <Popover open={abierto} onOpenChange={setAbierto} modal>
+      <PopoverTrigger asChild>
+        <Button id={id} type='button' variant='outline' role='combobox' aria-expanded={abierto} disabled={disabled}
+          className={cn('w-full justify-between font-normal', className)} onBlur={onBlur}>
+          <span className={cn('truncate', !valor && 'text-muted-foreground')}>{valor || 'Seleccionar…'}</span>
+          <ChevronsUpDown className='opacity-50' />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className='w-(--radix-popover-trigger-width) min-w-64 p-0' align='start'>
+        <Command>
+          <CommandInput placeholder='Buscar…' />
+          <CommandList>
+            <CommandEmpty>Sin resultados.</CommandEmpty>
+            <CommandGroup>
+              {filas.map((x, n) => {
+                const v = String(x[col] ?? '')
+                const resto = Object.entries(x).filter(([k]) => k !== col).map(([, w]) => String(w ?? '')).join(' · ')
+                return (
+                  <CommandItem key={n} value={`${v} ${resto}`} onSelect={() => { onElegir(v); setAbierto(false) }}>
+                    <div className='flex min-w-0 flex-col'>
+                      <span className='font-medium'>{v}</span>
+                      {resto && <span className='truncate text-xs text-muted-foreground'>{resto}</span>}
+                    </div>
+                    <Check className={cn('ms-auto', v === valor ? 'opacity-100' : 'opacity-0')} />
+                  </CommandItem>
+                )
+              })}
+            </CommandGroup>
+          </CommandList>
+        </Command>
+      </PopoverContent>
+    </Popover>
   )
 }
 
@@ -132,7 +184,7 @@ function CampoParametro({
   p: Parametro
   borrador: Record<string, string>
   onCambiar: (b: Record<string, string>) => void
-  onAplicar: () => void
+  onAplicar: (b?: Record<string, string>) => void
 }) {
   const binds = p.lov ? bindsDe(p.lov.binds, borrador, {}) : null
   const lov = useQuery({
@@ -145,16 +197,23 @@ function CampoParametro({
   return (
     <div className='grid gap-2'>
       <Label htmlFor={id}>{p.etiqueta}</Label>
-      <Input
-        id={id}
-        maxLength={p.longitud ?? undefined}
-        list={lov.data && col ? `${id}-lov` : undefined}
-        value={borrador[p.param] ?? ''}
-        onChange={(e) => onCambiar(conRetorno({ ...borrador, [p.param]: e.target.value }, p.lov ?? undefined, lov.data, p.param))}
-        onBlur={onAplicar}
-        onKeyDown={(e) => e.key === 'Enter' && onAplicar()}
-      />
-      {lov.data && col && <OpcionesLov id={`${id}-lov`} filas={lov.data} col={col} />}
+      {p.lov && col ? (
+        <SelectorLov id={id} className='min-w-48' valor={borrador[p.param] ?? ''} filas={lov.data ?? []} col={col}
+          onElegir={(v) => {
+            const n = conRetorno({ ...borrador, [p.param]: v }, p.lov ?? undefined, lov.data, p.param)
+            onCambiar(n)
+            onAplicar(n)
+          }} />
+      ) : (
+        <Input
+          id={id}
+          maxLength={p.longitud ?? undefined}
+          value={borrador[p.param] ?? ''}
+          onChange={(e) => onCambiar({ ...borrador, [p.param]: e.target.value })}
+          onBlur={() => onAplicar()}
+          onKeyDown={(e) => e.key === 'Enter' && onAplicar()}
+        />
+      )}
     </div>
   )
 }
@@ -379,20 +438,23 @@ function ModalRegistro({
                 <div key={c.clave} className='grid grid-cols-6 items-center gap-x-4 gap-y-1'>
                   <Label htmlFor={id} className='col-span-2'>{etiqueta(reglas, c)}</Label>
                   {c.lista.length ? (
-                    <select id={id} disabled={deshabilitado} value={ed[c.clave]}
-                      className='col-span-4 h-9 rounded-md border bg-transparent px-3 text-sm'
-                      onChange={(e) => cambiar(c, e.target.value)} onBlur={() => validarItem(c)}>
-                      <option value='' />
-                      {c.lista.map((x) => (
-                        <option key={`${x.valor}`} value={x.valor ?? ''}>{x.etiqueta}</option>
-                      ))}
-                    </select>
+                    <Select value={ed[c.clave] ?? ''} disabled={deshabilitado} onValueChange={(v) => cambiar(c, v === NULO ? '' : v)}>
+                      <SelectTrigger id={id} className='col-span-4 w-full' onBlur={() => validarItem(c)}>
+                        <SelectValue placeholder='Seleccionar…' />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {c.lista.map((x) => (
+                          <SelectItem key={`${x.valor}`} value={x.valor ?? NULO}>{x.etiqueta}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  ) : c.lov && colLov ? (
+                    <SelectorLov id={id} className='col-span-4' valor={ed[c.clave] ?? ''} filas={lov ?? []} col={colLov}
+                      disabled={deshabilitado} onElegir={(v) => cambiar(c, v)} onBlur={() => validarItem(c)} />
                   ) : (
                     <Input id={id} className='col-span-4' type={tipoInput(c)} disabled={deshabilitado} maxLength={c.longitud ?? undefined}
-                      list={lov ? `${id}-lov` : undefined} value={ed[c.clave]}
-                      onChange={(e) => cambiar(c, e.target.value)} onBlur={() => validarItem(c)} />
+                      value={ed[c.clave]} onChange={(e) => cambiar(c, e.target.value)} onBlur={() => validarItem(c)} />
                   )}
-                  {lov && colLov && <OpcionesLov id={`${id}-lov`} filas={lov} col={colLov} />}
                 </div>
               )
             })}

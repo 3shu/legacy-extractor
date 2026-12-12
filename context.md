@@ -666,6 +666,17 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
 
 ## 9. Estado actual
 
+- **Migración FIANZAS de La Regional a React (2026-12-11, skill `migrar-react`, en curso):** app nueva en
+  `clientes/La_Regional/react/aplicacion/` (API 3120, web 5293; `node_modules` copiados de formstoreact, mismos
+  lockfiles). Usuario de prueba `LX_REGIONAL` en `lx-oracle` (sinónimos y grants a CNFACSEL,
+  `clientes/La_Regional/react/scripts/usuario_prueba.py`, contraseña `LX_PRUEBA_REGIONAL_PASSWORD`). 123 tareas
+  resueltas en `manual/` (0 tareas), `cobertura` 0/0 en los 4, api 69 Jest y web 33 vitest, `verificar --build`
+  solo con 60 `pendiente-humano` (contrato Word de CONTFIAN, reporte HOJAFIAN1, herencia de FRMACSEL). Sombra
+  HOJAFIAN 29 comparaciones, 0 diferencias; el resto «no cubre» (built-ins de Forms) → `FIANZAS/PRUEBAS.md`.
+  SUPUESTO: se agregó `CNFACSEL.FIRMANTES_FIANZAS.STSFIA VARCHAR2(3)` solo en `lx-oracle` (falta en el volcado).
+  Plantilla: LOV con buscador (`Popover` + `Command`) y listas con `Select` en lugar de `datalist`/`select`
+  nativos (golden regenerado; 276 pruebas Python). Falta: recorrer `PRUEBAS.md` en el navegador (las de
+  FIRMFIAN escriben en la BD y esperan aprobación) y confirmar las LOV dentro del modal.
 - **Plantilla React: menú y listado (2026-12-11, rama `docs-flujo-migracion`, pendiente de aprobación):** menú con un
   grupo por módulo de `modulos.yaml` y submódulos como opción desplegable (`generado.ts` ahora es `NavGroup[]`;
   `generar` migra el enganche antiguo de `sidebar-data.ts`; el manifiesto del módulo lleva `submodulo` si lo hay).
