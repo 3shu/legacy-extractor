@@ -1,6 +1,6 @@
 """Estimación de esfuerzo por artefacto y por módulo (paso 10).
 
-Tabla de horas en data/estimacion.yaml (SUPUESTO: valores iniciales sin calibrar). Determinista:
+Tabla de horas en data/estimacion.yaml (factor asistida calibrado con un módulo; ver el archivo). Determinista:
 mismo modelo y misma tabla -> mismas cifras. Neutral respecto de la tecnología destino.
 """
 
@@ -32,11 +32,12 @@ def _dict(t: list[float]) -> dict:
     return {**{k: round(float(v), 1) for k, v in zip(TERNA, t)}, "esperado": round(_pert(t), 1)}
 
 
-def artefacto(tipo: str, nivel: str, niveles_riesgo: list[str]) -> dict:
-    """Horas de construcción de un artefacto. `tipo` = tipo de artefacto o tipo_objeto de BD."""
+def artefacto(tipo: str, nivel: str, niveles_riesgo: list[str], modo: str = "asistida") -> dict:
+    """Horas de construcción de un artefacto (`modo` asistida o tradicional). `tipo` = clave de `construccion`."""
     cfg = config()
-    base = _terna(cfg["construccion"].get(tipo, cfg["construccion"]["otro"]), nivel)
-    extra = [sum(cfg["por_riesgo"][n][k] for n in niveles_riesgo) for k in range(3)]
+    f = cfg["factor_asistida"] if modo == "asistida" else 1
+    base = [f * h for h in _terna(cfg["construccion"].get(tipo, cfg["construccion"]["otro"]), nivel)]
+    extra = [f * sum(cfg["por_riesgo"][n][k] for n in niveles_riesgo) for k in range(3)]
     return {"base": _dict(base), "riesgos": _dict(extra), **_dict([b + e for b, e in zip(base, extra)])}
 
 

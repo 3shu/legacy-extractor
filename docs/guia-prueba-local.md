@@ -48,7 +48,7 @@ Debe decir que no hay diferencias. Luego puedes borrar salida2/.
 - grafo/grafo.dot: para verlo como imagen, dot -Tsvg grafo.dot > grafo.svg (si tienes graphviz).
 
 10. Informe por módulo (paso 10)
-- informes/RESUMEN_CLIENTE.md: módulos con su estimación (horas SUPUESTO, sin calibrar).
+- informes/RESUMEN_CLIENTE.md: módulos con su estimación (horas SUPUESTO, calibradas con un solo módulo).
 - informes/<MÓDULO>/BORRADOR.md y datos_informe.json: alcance, submódulos, riesgos y estimación, sin código fuente.
 - Para el informe redactado, en Claude Code: /informe-migracion clientes/formstoreact/salida <MÓDULO>
   (escribe clientes/formstoreact/informes/INFORME_<MÓDULO>.md y solo lee informes/).
