@@ -670,12 +670,12 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
 ## 9. Estado actual
 
 - **Siguiente sesión (2026-12-12):**
-  1. Probar en el navegador las alertas modales de FIRMFIAN (F3 «Faltan los siguientes datos…», F4 «No existe el
-     Codigo…»): hace falta una fila desechable en FIRMANTES_FIANZAS (B02 «Nuevo» exige fila elegida en B01); el
-     usuario aún no aprobó crearla.
+  1. ~~Alertas modales de FIRMFIAN~~: probadas en el navegador el 2026-12-14 (aprobado): F3 y F4 salen en ventana
+     modal con Aceptar, F4 vacía el campo. Fila desechable V-990000102-0 creada y borrada (FIRMANTES_FIANZAS vuelve a 0).
   2. Confirmar en el Forms el alta en B02 de FIRMFIAN con la tabla vacía.
-  3. Revisar y unir la rama `docs-flujo-migracion` (plantilla React: menú por módulo, listado), pendiente de aprobación.
-  4. Cerrar la migración FIANZAS (React): `verificar --build` y resumen de `PRUEBAS.md` para el usuario.
+  3. ~~Unir `docs-flujo-migracion`~~: unida (PR #1, 2026-12-11).
+  4. `verificar --build` (2026-12-14, rama `fianzas-navegador-alertas`): api y web compilan; rc=1 solo por los 60
+     `pendiente-humano` conocidos. PR de la rama abierto.
   Servidores React de La Regional: `scripts/react.sh subir La_Regional` (quedaron levantados el 2026-12-11).
   Ya hecho: Pirámide convertida y clasificada (la línea «Siguiente propuesto: Pirámide» del cierre del paso 12 está superada).
 
