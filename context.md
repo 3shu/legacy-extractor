@@ -672,7 +672,9 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
 - **Siguiente sesión (2026-12-12):**
   1. ~~Alertas modales de FIRMFIAN~~: probadas en el navegador el 2026-12-14 (aprobado): F3 y F4 salen en ventana
      modal con Aceptar, F4 vacía el campo. Fila desechable V-990000102-0 creada y borrada (FIRMANTES_FIANZAS vuelve a 0).
-  2. Confirmar en el Forms el alta en B02 de FIRMFIAN con la tabla vacía.
+  2. ~~Confirmar en el Forms el alta en B02 de FIRMFIAN con la tabla vacía~~: confirmado por el usuario el 2026-12-14.
+     **FIANZAS cerrado (2026-12-14, aprobado).** Siguiente: calibrar `complejidad.yaml` y `estimacion.yaml` con FIANZAS;
+     el siguiente módulo de La Regional queda para después.
   3. ~~Unir `docs-flujo-migracion`~~: unida (PR #1, 2026-12-11).
   4. `verificar --build` (2026-12-14, rama `fianzas-navegador-alertas`): api y web compilan; rc=1 solo por los 60
      `pendiente-humano` conocidos. PR de la rama abierto.
@@ -697,8 +699,7 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
   (C1: la alerta ya es modal, ver abajo). Plantilla corregida: una consulta nueva del maestro (parámetros)
   deja sin fila elegida y vacía los detalles (CONTFIAN B03 seguía con el certificado de la póliza anterior); los
   botones Nuevo/Guardar ya no llevan `aria-label` CREATE_RECORD/COMMIT_FORM (nombre accesible = texto visible).
-  Golden regenerado; 276 pruebas Python, web tsc/eslint/33 vitest. Falta: confirmar en el Forms el alta en B02 de
-  FIRMFIAN con la tabla vacía. Después (aprobado): las alertas del Forms son ventanas modales (§6, «Alertas frente a
+  Golden regenerado; 276 pruebas Python, web tsc/eslint/33 vitest. Alta en B02 de FIRMFIAN con la tabla vacía confirmada en el Forms (2026-12-14). Después (aprobado): las alertas del Forms son ventanas modales (§6, «Alertas frente a
   MESSAGE»); CONTFIAN `sinFilas` y FIRMFIAN `validar`/`validarItem` pasan a `alerta()`; HOJAFIAN sigue con MESSAGE.
   Servidores: `scripts/react.sh subir La_Regional` o api `npm run start` / web `npm run dev` (puertos 3120/5293).
 - **Plantilla React: menú y listado (2026-12-11, rama `docs-flujo-migracion`, pendiente de aprobación):** menú con un
