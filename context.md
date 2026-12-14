@@ -684,8 +684,8 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
   1. ~~Alertas modales de FIRMFIAN~~: probadas en el navegador el 2026-12-14 (aprobado): F3 y F4 salen en ventana
      modal con Aceptar, F4 vacía el campo. Fila desechable V-990000102-0 creada y borrada (FIRMANTES_FIANZAS vuelve a 0).
   2. ~~Confirmar en el Forms el alta en B02 de FIRMFIAN con la tabla vacía~~: confirmado por el usuario el 2026-12-14.
-     **FIANZAS cerrado (2026-12-14, aprobado).** Estimación calibrada con FIANZAS (§6, 2026-12-14,
-     pendiente de aprobación). El siguiente módulo de La Regional queda para después.
+     **FIANZAS cerrado (2026-12-14, aprobado).** Estimación calibrada con FIANZAS (§6, 2026-12-14, aprobada).
+     El siguiente módulo de La Regional queda para después.
   3. ~~Unir `docs-flujo-migracion`~~: unida (PR #1, 2026-12-11).
   4. `verificar --build` (2026-12-14, rama `fianzas-navegador-alertas`): api y web compilan; rc=1 solo por los 60
      `pendiente-humano` conocidos. PR de la rama abierto.
