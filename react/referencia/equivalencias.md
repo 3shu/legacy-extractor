@@ -21,7 +21,8 @@ promueve aquí después de verificarlo.
 | `COMMIT_FORM`, cambios pendientes | Estado "sucio" en React; guardado explícito; navegación entre registros bloqueada con cambios | `order-detail.tsx` (`dirty`) |
 | Errores de restricción (FRM-40508/40509/40510 + ORA-00001/01400/02291/02292/12899) | 409 `{code, message}` por el filtro de la plantilla; la web muestra `ORA-0000n` y el mensaje de Oracle | `react/plantillas/aplicacion/api/src/oracle-error.filter.ts`; piloto CATEGORIES_FORM |
 | Formulario de un registro con botones first/PRE/Next/last | Listado + modal: la paginación del listado reemplaza los botones; FRM-40352/40100 no aparecen | `react/plantillas/aplicacion/web/src/components/listado-registros.tsx`; piloto CATEGORIES_FORM |
-| Alertas / `MESSAGE` / ORA-20xxx | Toast; errores localizados por código mostrando el mensaje original | `web/src/lib/api.ts` (`describeError`), `api/src/orders/oracle-error.filter.ts` |
+| `MESSAGE` / ORA-20xxx | Toast; errores localizados por código mostrando el mensaje original | `web/src/lib/api.ts` (`describeError`), `api/src/orders/oracle-error.filter.ts` |
+| Alertas (SHOW_ALERT, ALERTA, FR_SHOW_ALERTA) | Ventana modal con Aceptar: `alerta('texto')` en `validar`/`validarItem`/`sinFilas`; `aviso_` y 409 de `manual/` | `web/src/generado/pantalla-generada.tsx` (`AlertasForms`) |
 | `CALL_FORM` / `OPEN_FORM` / `NEW_FORM` | Navegación de TanStack Router (ruta o modal) con parámetros de búsqueda | SUPUESTO (se verifica en el piloto MAIN_MENU) |
 | `:GLOBAL.*`, `:PARAMETER.*` | Contexto de React / parámetros de ruta; en la API, la sesión | SUPUESTO |
 | Unidades de programa / `.pll` | Si son de BD: se invocan. Si son de cliente: `rules.ts` o paquete nuevo `<MOD>_<FORM>_PKG` | `rules.ts` (`lineTotal`, `payMethodOrDefault`) |

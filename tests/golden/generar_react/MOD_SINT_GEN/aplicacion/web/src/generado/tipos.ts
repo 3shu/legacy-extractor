@@ -51,17 +51,21 @@ export type Definicion = { formulario: string; titulo: string; parametros: Param
 export type ResultadoBoton = { guardar: Fila; mensaje?: string | null } | null
 
 /** Ganchos de la web (manual/<form>/reglas.ts). Claves: bloque (validar, mensajeGuardado) o BLOQUE.ITEM. */
+/** SHOW_ALERT del Forms (ALERTA, FR_SHOW_ALERTA): ventana modal con Aceptar. Un texto suelto es un MESSAGE (aviso). */
+export type Alerta = { alerta: string }
+export type Mensaje = string | Alerta
+
 export type ReglasWeb = {
   /** Antes de guardar (KEY-COMMIT, WHEN-VALIDATE-RECORD): mensaje de error o null. */
-  validar?: Partial<Record<string, (registro: Fila) => string | null>>
+  validar?: Partial<Record<string, (registro: Fila) => Mensaje | null>>
   /** WHEN-VALIDATE-ITEM, al salir del campo: mensaje de error (sin mensaje = solo valores a poner) o null. */
   validarItem?: Partial<
-    Record<string, (ed: Record<string, string>) => Promise<{ mensaje?: string; valores?: Record<string, string> } | null>>
+    Record<string, (ed: Record<string, string>) => Promise<{ mensaje?: Mensaje; valores?: Record<string, string> } | null>>
   >
   /** Criterio de la pantalla (clave = `param` del criterio, p. ej. b0_ccodcli): valor con el que se consulta. */
   parametros?: Partial<Record<string, (valor: string) => string>>
-  /** MESSAGE cuando la consulta del bloque (clave = bloque) no trae filas. */
-  sinFilas?: Partial<Record<string, string>>
+  /** MESSAGE (o alerta) cuando la consulta del bloque (clave = bloque) no trae filas. */
+  sinFilas?: Partial<Record<string, Mensaje>>
   /** WHEN-BUTTON-PRESSED: qué guardar con el registro abierto. */
   botones?: Partial<Record<string, (registro: Fila) => ResultadoBoton | Promise<ResultadoBoton>>>
   /** Etiqueta que el Forms pinta fuera del ítem (cabecera de columna, otro ítem). */

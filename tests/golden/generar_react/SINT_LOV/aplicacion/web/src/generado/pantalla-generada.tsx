@@ -2,29 +2,81 @@
 // Pantalla de un formulario: un listado paginado por bloque de datos (filtro, facetas, orden; «…» por fila para
 // editar o borrar) + modal para alta y cambio (convenciones: Listado + modal). Maestro-detalle: clic en una fila
 // del maestro la elige y el detalle se consulta con ella.
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { type ColumnDef } from '@tanstack/react-table'
-import { Plus, Save } from 'lucide-react'
+import { Check, ChevronsUpDown, Plus, Save } from 'lucide-react'
 import { toast } from 'sonner'
 import { ApiError, describeError, json, pedir } from '@/lib/api'
+import { cn } from '@/lib/utils'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
 import { Button } from '@/components/ui/button'
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
 import { ThemeSwitch } from '@/components/theme-switch'
 import { ConfirmDialog } from '@/components/confirm-dialog'
 import { ListadoRegistros } from '@/components/listado-registros'
 import { aEdicion, aRegistro, avisosDe, bindsDe, faltaObligatorio, filtrosDe, GUARDADO, valoresIniciales } from './logica'
-import type { Bloque, Campo, Definicion, Fila, Lov, Parametro, ReglasWeb } from './tipos'
+import type { Bloque, Campo, Definicion, Fila, Lov, Mensaje, Parametro, ReglasWeb } from './tipos'
 
 /** 409 sin código ORA: regla de manual/ (la alerta del Forms); su mensaje va tal cual. */
 const deNegocio = (err: unknown) => err instanceof ApiError && err.status === 409 && !err.code
 
+// Alertas del Forms (SHOW_ALERT): modales, una tras otra en el orden en que llegan. MESSAGE sigue como aviso (toast).
+let cola: string[] = []
+const oyentes = new Set<() => void>()
+const avisarOyentes = () => oyentes.forEach((f) => f())
+function alertar(texto: string) {
+  cola = [...cola, texto]
+  avisarOyentes()
+}
+/** MESSAGE (texto) → aviso; `{ alerta }` → ventana modal. */
+function avisar(m: Mensaje, tipo: 'error' | 'info' = 'error') {
+  if (typeof m === 'string') toast[tipo](m)
+  else alertar(m.alerta)
+}
+
+// SUPUESTO: título = el de la pantalla y botón «Aceptar» (la alerta ALERTA del cliente viene de un objeto heredado ausente).
+function AlertasForms({ titulo }: { titulo: string }) {
+  const actual = useSyncExternalStore(
+    (f) => (oyentes.add(f), () => oyentes.delete(f)),
+    () => cola[0],
+  )
+  function aceptar() {
+    cola = cola.slice(1)
+    avisarOyentes()
+  }
+  return (
+    <AlertDialog open={actual !== undefined}>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle dir='auto'>{titulo}</AlertDialogTitle>
+          <AlertDialogDescription dir='auto' className='whitespace-pre-line'>{actual}</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogAction onClick={aceptar}>Aceptar</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  )
+}
+
 function mostrarError(err: unknown) {
-  if (deNegocio(err)) return toast.error((err as ApiError).original)
+  if (deNegocio(err)) return alertar((err as ApiError).original)
   const { title, original } = describeError(err)
   toast.error(title, { description: original })
 }
@@ -34,20 +86,32 @@ const tipoInput = (c: Campo) =>
 
 type Abierto = { bloque: Bloque; fila: Fila | null }
 
+/** Tras guardar o borrar se recargan todos los bloques de la pantalla: dos bloques sobre la misma tabla no
+ *  deben quedar con valores viejos (en Forms el bloqueo del registro avisaba con FRM-40654). */
+function recargarPantalla(qc: ReturnType<typeof useQueryClient>, ruta: string) {
+  const base = ruta.slice(0, ruta.lastIndexOf('/') + 1)
+  return qc.invalidateQueries({ predicate: (q) => String(q.queryKey[0] ?? '').startsWith(base) })
+}
+
+/** Valor de un elemento de lista sin valor (Radix Select no admite '' en un elemento). */
+const NULO = '__nulo__'
+
 const etiqueta = (reglas: ReglasWeb, c: Campo) => reglas.etiquetas?.[c.item] ?? c.etiqueta
 
 export function PantallaGenerada({ definicion, reglas }: { definicion: Definicion; reglas: ReglasWeb }) {
   // Parámetros de la pantalla: se aplican al pulsar Enter o al salir del campo (como KEY-NEXT-ITEM).
   const [borrador, setBorrador] = useState<Record<string, string>>({})
   const [params, setParams] = useState<Record<string, string>>({})
+  const [seleccion, setSeleccion] = useState<Record<string, Fila | undefined>>({})
   /** Al aplicar, cada criterio con valor pasa por su regla de manual/ (p. ej. LPAD del KEY-NEXT-ITEM). */
-  function aplicar() {
-    const n = { ...borrador }
+  function aplicar(b: Record<string, string> = borrador) {
+    const n = { ...b }
     for (const [p, fn] of Object.entries(reglas.parametros ?? {})) if (fn && n[p]) n[p] = fn(n[p])
     setBorrador(n)
     setParams(n)
+    // Consulta nueva del maestro: ninguna fila queda elegida y los detalles se vacían (como Forms).
+    setSeleccion({})
   }
-  const [seleccion, setSeleccion] = useState<Record<string, Fila | undefined>>({})
   const [abierto, setAbierto] = useState<Abierto | null>(null)
 
   function elegir(b: Bloque, fila: Fila) {
@@ -83,6 +147,7 @@ export function PantallaGenerada({ definicion, reglas }: { definicion: Definicio
         {definicion.bloques.map((b) => (
           <SeccionBloque key={b.bloque} b={b} params={params} seleccion={seleccion} reglas={reglas} onElegir={elegir} onAbrir={abrir} />
         ))}
+        <AlertasForms titulo={definicion.titulo} />
       </Main>
       {abierto && (
         <ModalRegistro
@@ -110,15 +175,69 @@ function conRetorno(valores: Record<string, string>, lov: Lov | undefined, filas
   return valores
 }
 
-function OpcionesLov({ id, filas, col }: { id: string; filas: Fila[]; col: string }) {
+/** Lista de valores (LOV): buscador con la columna de retorno en negrita y las demás columnas debajo. */
+function SelectorLov({
+  id,
+  valor,
+  filas,
+  col,
+  disabled,
+  className,
+  onElegir,
+  onBlur,
+}: {
+  id: string
+  valor: string
+  filas: Fila[]
+  col: string
+  disabled?: boolean
+  className?: string
+  onElegir: (v: string) => void
+  onBlur?: () => void
+}) {
+  const [abierto, setAbierto] = useState(false)
+  // Como en Forms sin «Validar desde lista»: también se puede escribir un valor que no está en la lista.
+  const [busca, setBusca] = useState('')
+  const elegir = (v: string) => { onElegir(v); setAbierto(false); setBusca('') }
+  const libre = busca.trim() && !filas.some((x) => String(x[col] ?? '') === busca.trim()) ? busca.trim() : ''
   return (
-    <datalist id={id}>
-      {filas.map((x, n) => (
-        <option key={n} value={String(x[col] ?? '')}>
-          {Object.entries(x).filter(([k]) => k !== col).map(([, v]) => String(v ?? '')).join(' · ')}
-        </option>
-      ))}
-    </datalist>
+    <Popover open={abierto} onOpenChange={setAbierto} modal>
+      <PopoverTrigger asChild>
+        <Button id={id} type='button' variant='outline' role='combobox' aria-expanded={abierto} disabled={disabled}
+          className={cn('w-full justify-between font-normal', className)} onBlur={onBlur}>
+          <span className={cn('truncate', !valor && 'text-muted-foreground')}>{valor || 'Seleccionar…'}</span>
+          <ChevronsUpDown className='opacity-50' />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className='w-(--radix-popover-trigger-width) min-w-64 p-0' align='start'>
+        <Command>
+          <CommandInput placeholder='Buscar o escribir…' value={busca} onValueChange={setBusca} />
+          <CommandList>
+            {!libre && <CommandEmpty>Sin resultados.</CommandEmpty>}
+            <CommandGroup>
+              {libre && (
+                <CommandItem forceMount value={`__libre__ ${libre}`} onSelect={() => elegir(libre)}>
+                  Usar «{libre}»
+                </CommandItem>
+              )}
+              {filas.map((x, n) => {
+                const v = String(x[col] ?? '')
+                const resto = Object.entries(x).filter(([k]) => k !== col).map(([, w]) => String(w ?? '')).join(' · ')
+                return (
+                  <CommandItem key={n} value={`${v} ${resto}`} onSelect={() => elegir(v)}>
+                    <div className='flex min-w-0 flex-col'>
+                      <span className='font-medium'>{v}</span>
+                      {resto && <span className='truncate text-xs text-muted-foreground'>{resto}</span>}
+                    </div>
+                    <Check className={cn('ms-auto', v === valor ? 'opacity-100' : 'opacity-0')} />
+                  </CommandItem>
+                )
+              })}
+            </CommandGroup>
+          </CommandList>
+        </Command>
+      </PopoverContent>
+    </Popover>
   )
 }
 
@@ -132,7 +251,7 @@ function CampoParametro({
   p: Parametro
   borrador: Record<string, string>
   onCambiar: (b: Record<string, string>) => void
-  onAplicar: () => void
+  onAplicar: (b?: Record<string, string>) => void
 }) {
   const binds = p.lov ? bindsDe(p.lov.binds, borrador, {}) : null
   const lov = useQuery({
@@ -145,16 +264,23 @@ function CampoParametro({
   return (
     <div className='grid gap-2'>
       <Label htmlFor={id}>{p.etiqueta}</Label>
-      <Input
-        id={id}
-        maxLength={p.longitud ?? undefined}
-        list={lov.data && col ? `${id}-lov` : undefined}
-        value={borrador[p.param] ?? ''}
-        onChange={(e) => onCambiar(conRetorno({ ...borrador, [p.param]: e.target.value }, p.lov ?? undefined, lov.data, p.param))}
-        onBlur={onAplicar}
-        onKeyDown={(e) => e.key === 'Enter' && onAplicar()}
-      />
-      {lov.data && col && <OpcionesLov id={`${id}-lov`} filas={lov.data} col={col} />}
+      {p.lov && col ? (
+        <SelectorLov id={id} className='min-w-48' valor={borrador[p.param] ?? ''} filas={lov.data ?? []} col={col}
+          onElegir={(v) => {
+            const n = conRetorno({ ...borrador, [p.param]: v }, p.lov ?? undefined, lov.data, p.param)
+            onCambiar(n)
+            onAplicar(n)
+          }} />
+      ) : (
+        <Input
+          id={id}
+          maxLength={p.longitud ?? undefined}
+          value={borrador[p.param] ?? ''}
+          onChange={(e) => onCambiar({ ...borrador, [p.param]: e.target.value })}
+          onBlur={() => onAplicar()}
+          onKeyDown={(e) => e.key === 'Enter' && onAplicar()}
+        />
+      )}
     </div>
   )
 }
@@ -184,11 +310,11 @@ function SeccionBloque({
     enabled: filtros !== null,
   })
   // Alertas de un POST-QUERY resuelto en manual/ (la API pone `aviso_` en la fila): una por fila, como Forms.
-  useEffect(() => avisosDe(consulta.data).forEach((m) => toast.error(m)), [consulta.data])
+  useEffect(() => avisosDe(consulta.data).forEach(alertar), [consulta.data])
   // MESSAGE de manual/ cuando la consulta del bloque no trae filas.
   useEffect(() => {
     const m = reglas.sinFilas?.[b.bloque]
-    if (m && consulta.data?.length === 0) toast.info(m)
+    if (m && consulta.data?.length === 0) avisar(m, 'info')
   }, [consulta.data, reglas, b.bloque])
   const visibles = b.campos.filter((c) => c.visible)
   const columnas: ColumnDef<Fila>[] = visibles.map((c) => ({
@@ -206,7 +332,7 @@ function SeccionBloque({
     setBorrando(true)
     try {
       await pedir(`${b.ruta}/${encodeURIComponent(String(aBorrar?.rowid_))}`, { method: 'DELETE' })
-      await qc.invalidateQueries({ queryKey: [b.ruta] })
+      await recargarPantalla(qc, b.ruta)
       const m = reglas.mensajeGuardado && b.bloque in reglas.mensajeGuardado ? reglas.mensajeGuardado[b.bloque] : GUARDADO
       if (m) toast.success(m)
       setABorrar(null)
@@ -236,7 +362,7 @@ function SeccionBloque({
         acciones={
           b.operaciones.insertar && (
             // Origen: CREATE_RECORD (barra estándar): registro en blanco en el modal.
-            <Button size='sm' className='h-8' aria-label='CREATE_RECORD' title='CREATE_RECORD'
+            <Button size='sm' className='h-8' title='CREATE_RECORD'
               disabled={filtros === null} onClick={() => onAbrir(b, null)}>
               <Plus /> Nuevo
             </Button>
@@ -305,7 +431,7 @@ function ModalRegistro({
 
   /** mensaje: undefined = el del bloque en manual/ o FRM-40400; null = ninguno. */
   async function terminar(mensaje?: string | null) {
-    await qc.invalidateQueries({ queryKey: [b.ruta] })
+    await recargarPantalla(qc, b.ruta)
     const m = mensaje !== undefined ? mensaje
       : reglas.mensajeGuardado && b.bloque in reglas.mensajeGuardado ? reglas.mensajeGuardado[b.bloque] : GUARDADO
     if (m) toast.success(m)
@@ -320,7 +446,7 @@ function ModalRegistro({
   async function guardar() {
     const registro = aRegistro(b.campos, ed)
     const falta = faltaObligatorio(b.campos, registro) ?? reglas.validar?.[b.bloque]?.(registro) ?? null
-    if (falta) return toast.error(falta)
+    if (falta) return avisar(falta)
     setOcupado(true)
     try {
       await enviar(registro)
@@ -353,7 +479,7 @@ function ModalRegistro({
     try {
       const r = await fn(ed)
       if (r) {
-        if (r.mensaje) toast.error(r.mensaje)
+        if (r.mensaje) avisar(r.mensaje)
         if (r.valores) setEd((x) => ({ ...x, ...r.valores }))
       }
     } catch (e) {
@@ -379,32 +505,35 @@ function ModalRegistro({
                 <div key={c.clave} className='grid grid-cols-6 items-center gap-x-4 gap-y-1'>
                   <Label htmlFor={id} className='col-span-2'>{etiqueta(reglas, c)}</Label>
                   {c.lista.length ? (
-                    <select id={id} disabled={deshabilitado} value={ed[c.clave]}
-                      className='col-span-4 h-9 rounded-md border bg-transparent px-3 text-sm'
-                      onChange={(e) => cambiar(c, e.target.value)} onBlur={() => validarItem(c)}>
-                      <option value='' />
-                      {c.lista.map((x) => (
-                        <option key={`${x.valor}`} value={x.valor ?? ''}>{x.etiqueta}</option>
-                      ))}
-                    </select>
+                    <Select value={ed[c.clave] ?? ''} disabled={deshabilitado} onValueChange={(v) => cambiar(c, v === NULO ? '' : v)}>
+                      <SelectTrigger id={id} className='col-span-4 w-full' onBlur={() => validarItem(c)}>
+                        <SelectValue placeholder='Seleccionar…' />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {c.lista.map((x) => (
+                          <SelectItem key={`${x.valor}`} value={x.valor ?? NULO}>{x.etiqueta}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  ) : c.lov && colLov ? (
+                    <SelectorLov id={id} className='col-span-4' valor={ed[c.clave] ?? ''} filas={lov ?? []} col={colLov}
+                      disabled={deshabilitado} onElegir={(v) => cambiar(c, v)} onBlur={() => validarItem(c)} />
                   ) : (
                     <Input id={id} className='col-span-4' type={tipoInput(c)} disabled={deshabilitado} maxLength={c.longitud ?? undefined}
-                      list={lov ? `${id}-lov` : undefined} value={ed[c.clave]}
-                      onChange={(e) => cambiar(c, e.target.value)} onBlur={() => validarItem(c)} />
+                      value={ed[c.clave]} onChange={(e) => cambiar(c, e.target.value)} onBlur={() => validarItem(c)} />
                   )}
-                  {lov && colLov && <OpcionesLov id={`${id}-lov`} filas={lov} col={colLov} />}
                 </div>
               )
             })}
         </div>
-        <DialogFooter>
+        <DialogFooter className='flex-wrap gap-2'>
           {!nuevo && b.botones.filter((x) => reglas.botones?.[x.item]).map((x) => (
             <Button key={x.item} variant='outline' disabled={ocupado} onClick={() => pulsar(x.item)}>
               {x.etiqueta}
             </Button>
           ))}
           {editable && (
-            <Button aria-label='COMMIT_FORM' title='COMMIT_FORM' disabled={ocupado} onClick={guardar}>
+            <Button title='COMMIT_FORM' disabled={ocupado} onClick={guardar}>
               <Save /> Guardar
             </Button>
           )}
