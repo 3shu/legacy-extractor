@@ -91,7 +91,8 @@ roles) pueden cambiar el alcance y la estimación.
 ```
 
 La skill solo lee `$S/informes/` y escribe fuera de `$S`, porque cada ejecución de `todo` borra y
-reescribe esa carpeta. Las horas salen de `data/estimacion.yaml` (SUPUESTO: sin calibrar).
+reescribe esa carpeta. Las horas salen de `data/estimacion.yaml` (modo asistida, calibrado con un módulo;
+la comparación con desarrollo tradicional va a `$S/migracion/estimacion_interna.json`, solo interna).
 
 ## 4. Clasificar (Mac)
 

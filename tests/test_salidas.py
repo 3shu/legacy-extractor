@@ -33,7 +33,7 @@ def _salidas(s: Path) -> dict[str, bytes]:
 
 def _manifiestos(s: Path) -> dict[str, dict]:
     return {p.stem.removeprefix("manifiesto_"): json.loads(p.read_text(encoding="utf-8"))
-            for p in (s / "migracion").glob("*.json")}
+            for p in (s / "migracion").glob("manifiesto_*.json")}
 
 
 def test_salidas_completas_e_idempotentes(entrada, tmp_path):
@@ -161,11 +161,13 @@ def test_concentrador_con_muestras(muestras_xml, tmp_path):
 def test_estimacion():
     cfg = estimacion.config()
     base, alto = cfg["construccion"]["formulario"]["media"], cfg["por_riesgo"]["alto"]
-    h = estimacion.artefacto("formulario", "media", ["alto"])
+    h = estimacion.artefacto("formulario", "media", ["alto"], "tradicional")
     assert [h[k] for k in estimacion.TERNA] == [b + a for b, a in zip(base, alto)]
+    asis = estimacion.artefacto("formulario", "media", ["alto"])
+    assert asis["probable"] == round(h["probable"] * cfg["factor_asistida"], 1)
     assert h["esperado"] == round((h["minimo"] + 4 * h["probable"] + h["maximo"]) / 6, 1)
-    assert estimacion.artefacto("tabla", "muy_alta", [])["probable"] == cfg["construccion"]["tabla"][1]  # terna única
-    assert estimacion.artefacto("no_existe", "baja", [])["probable"] == cfg["construccion"]["otro"][1]
+    assert estimacion.artefacto("objeto_bd", "muy_alta", [], "tradicional")["probable"] == 0  # terna única, misma BD
+    assert estimacion.artefacto("no_existe", "baja", [], "tradicional")["probable"] == cfg["construccion"]["otro"][1]
     t = estimacion.total([h, h])
     factor = (1 + sum(cfg["transversales"].values()) / 100) * (1 + cfg["contingencia"] / 100)
     assert t["total_horas"]["probable"] == round(2 * h["probable"] * factor, 1)
@@ -188,6 +190,9 @@ def test_informes_por_modulo_y_submodulo(entrada, tmp_path):
     esperado = sum(a["horas"]["esperado"] for a in inf["artefactos"])
     assert abs(inf["resumen"]["estimacion"]["construccion"]["esperado"] - esperado) < 0.1 * len(inf["artefactos"])
     assert inf["aviso_estimacion"].startswith("SUPUESTO")
+    assert all(a["horas"]["esperado"] == 0 for a in inf["artefactos"] if a["id"].startswith("objeto_bd:"))
+    interna = json.loads((s / "migracion" / "estimacion_interna.json").read_text(encoding="utf-8"))["SINIESTROS"]
+    assert interna["asistida"]["esperado"] < interna["tradicional"]["esperado"]
     cli = json.loads((s / "informes" / "resumen_cliente.json").read_text(encoding="utf-8"))
     total = sum(m["estimacion"]["total_horas"]["esperado"] for m in cli["modulos"])
     assert abs(cli["total"]["total_horas"]["esperado"] - total) < 0.1 * len(cli["modulos"])

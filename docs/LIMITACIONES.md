@@ -51,6 +51,8 @@ XML oficial como referencia, las muestras dan 0 diferencias en 12.2.1.4, pero:
 
 - **Complejidad**: índice relativo para ordenar, no horas. Pesos en `data/complejidad.yaml` sin
   calibrar con un sistema real.
+- **Estimación**: `factor_asistida` calibrado con un solo módulo (4 formularios, desvío ±13 %); menús,
+  librerías propias, reportes y la tabla tradicional siguen SUPUESTO.
 - **Módulos automáticos**: heurística por componentes conexos de navegación; un objeto usado por
   un módulo y por algo que solo se resuelve después puede quedar en ese módulo. Fijar con
   `--modulos`.

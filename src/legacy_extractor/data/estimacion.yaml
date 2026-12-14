@@ -1,12 +1,15 @@
 # Estimación de esfuerzo de migración (analysis/estimacion.py). Se ajusta sin tocar código.
 #
-# SUPUESTO: todos los valores de este archivo son iniciales y NO están calibrados con un
-# proyecto real. Ajustarlos con los datos del primer cliente (horas reales por artefacto)
-# y anotar la calibración en context.md §6.
+# Dos modos:
+#   asistida    (la de informes/): migración asistida por IA con desarrollo y pruebas humanas.
+#               = tradicional × factor_asistida.
+#   tradicional desarrollo a mano. Solo para el seguimiento interno (migracion/estimacion_interna.json).
 #
-# Neutral respecto de la tecnología destino: las horas cubren reconstruir el artefacto con
-# su lógica y pruebas unitarias, en cualquier plataforma. La comparación de tecnologías es
-# una discusión posterior y no cambia este archivo.
+# Calibración (context.md §6): factor_asistida sale de FIANZAS de La Regional (2026-12-14, 4 formularios,
+# 190 h reales frente a 435 h esperadas en tradicional → 0,44; desvío por formulario ±13 %). Es un solo
+# módulo: SUPUESTO para menús, librerías, reportes y para la tabla tradicional (sin horas reales a mano).
+#
+# Neutral respecto de la tecnología destino.
 #
 # Cálculo por artefacto: [mínimo, probable, máximo] en horas según su tipo y el nivel de
 # complejidad de data/complejidad.yaml (baja, media, alta, muy_alta), más `por_riesgo` por
@@ -15,6 +18,8 @@
 #
 # Módulo: suma de sus artefactos (construcción) + actividades transversales como porcentaje
 # de la construcción + contingencia como porcentaje del subtotal.
+
+factor_asistida: 0.44
 
 horas_por_dia: 8
 
@@ -40,35 +45,15 @@ construccion:
     alta: [32, 56, 88]
     muy_alta: [72, 112, 176]
   biblioteca_objetos: [2, 4, 8]
-  # Objetos de base de datos (por tipo_objeto): revisar, adaptar y probar.
-  tabla: [0.5, 1, 2]
-  vista: [1, 2, 4]
-  secuencia: [0.25, 0.5, 1]
-  sinonimo: [0.25, 0.5, 1]
-  paquete: [0.5, 1, 2]          # especificación; la lógica se estima en el cuerpo
-  cuerpo_paquete:
-    baja: [2, 4, 8]
-    media: [8, 16, 24]
-    alta: [24, 40, 64]
-    muy_alta: [56, 88, 136]
-  procedimiento:
-    baja: [1, 2, 4]
-    media: [4, 8, 12]
-    alta: [12, 20, 32]
-    muy_alta: [28, 44, 68]
-  funcion:
-    baja: [1, 2, 4]
-    media: [4, 8, 12]
-    alta: [12, 20, 32]
-    muy_alta: [28, 44, 68]
-  trigger:
-    baja: [1, 2, 4]
-    media: [4, 8, 12]
-    alta: [8, 16, 24]
-    muy_alta: [16, 32, 48]
-  tipo: [1, 2, 4]
-  cuerpo_tipo: [2, 4, 8]
+  # Librerías estándar de Oracle (lista abajo): se reemplazan, no se migran.
+  libreria_estandar: [1, 2, 4]
+  # Objetos de la BD: el destino usa la misma BD y no se tocan (sin riesgos). Lo que pasa de Forms
+  # a paquetes de BD ya está en las horas del formulario.
+  objeto_bd: [0, 0, 0]
   otro: [1, 2, 4]
+
+# Librerías que entrega Oracle (por nombre, sin extensión).
+librerias_estandar: [WEBUTIL, RP2RRO, D2KWUTIL]
 
 # Horas adicionales por cada riesgo detectado en el artefacto (analysis/riesgos.py).
 por_riesgo:

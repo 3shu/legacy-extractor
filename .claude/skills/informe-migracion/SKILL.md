@@ -59,7 +59,7 @@ no lo busques en otro archivo.
    - Tabla por concepto: construcción, cada actividad transversal con su porcentaje,
      contingencia y total.
    - Tabla por submódulo, si los hay.
-   - Supuestos: la tabla sin calibrar y una jornada de `horas_por_dia` horas.
+   - Supuestos: el texto de `aviso_estimacion` y una jornada de `horas_por_dia` horas.
 6. **Preguntas abiertas para el cliente**: `preguntas_abiertas`, agrupadas y redactadas como
    preguntas.
 7. **Próximos pasos**: validar el alcance, responder las preguntas, calibrar la estimación y

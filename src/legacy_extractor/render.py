@@ -278,10 +278,13 @@ class _Datos:
         }
 
 
-    def horas(self, i: str) -> dict:
+    def horas(self, i: str, modo: str = "asistida") -> dict:
         a = self.arts[i]
-        tipo = a.tipo_objeto if isinstance(a, ObjetoBD) else a.tipo
-        return estimacion.artefacto(tipo, self.compl[i]["nivel"], [r.nivel for r in a.riesgos])
+        if isinstance(a, ObjetoBD):
+            return estimacion.artefacto("objeto_bd", self.compl[i]["nivel"], [], modo)
+        if a.tipo == "libreria" and a.nombre.upper() in estimacion.config()["librerias_estandar"]:
+            return estimacion.artefacto("libreria_estandar", self.compl[i]["nivel"], [], modo)  # se reemplaza: sin riesgos
+        return estimacion.artefacto(a.tipo, self.compl[i]["nivel"], [r.nivel for r in a.riesgos], modo)
 
     def informe(self, m: str, man: dict) -> dict:
         """Datos del informe del módulo `m`, sin código fuente (ver docstring del módulo)."""
@@ -321,7 +324,8 @@ class _Datos:
             "modulo": m,
             "descripcion": man["descripcion"],
             "origen_modulo": man["origen_modulo"],
-            "aviso_estimacion": "SUPUESTO: tabla de horas inicial sin calibrar con un proyecto real (data/estimacion.yaml)",
+            "aviso_estimacion": "SUPUESTO: horas calibradas con un solo módulo real (desvío ±15 %); "
+                                "pueden variar según la complejidad del proyecto (data/estimacion.yaml)",
             "resumen": resumen(arts),
             "submodulos": submods,
             "artefactos": arts,
@@ -376,7 +380,7 @@ def generar(artefactos: list[Artefacto], g: Grafo, indice: Indice, salida: Path,
     for i, a in d.arts.items():
         _escribir(docs / d.doc(i), render("artefacto.md.j2", a=a, r=d.resumen(i), rel=d.relaciones(i), reglas=d.reglas[i],
                                          preguntas=d.preguntas[i], codigos=list(codigos(a))))
-    informes = []
+    informes, interna = [], {}
     for m in sorted(d.modulos):
         man = d.manifiesto(m)
         reglas = [dict(r, doc=d.doc(r["artefacto"])) for i in d.modulos[m] for r in d.reglas[i]]
@@ -385,6 +389,12 @@ def generar(artefactos: list[Artefacto], g: Grafo, indice: Indice, salida: Path,
         _escribir(salida / "migracion" / f"manifiesto_{m}.md", render("manifiesto.md.j2", m=man))
         inf = d.informe(m, man)
         informes.append(inf)
+        # Seguimiento interno (no va a informes/): asistida frente a tradicional.
+        trad = {i: d.horas(i, "tradicional") for i in d.modulos[m]}
+        interna[m] = {"asistida": inf["resumen"]["estimacion"]["total_horas"],
+                      "tradicional": estimacion.total(list(trad.values()))["total_horas"],
+                      "artefactos": [{"id": a["id"], "asistida": a["horas"]["esperado"], "tradicional": trad[a["id"]]["esperado"]}
+                                     for a in inf["artefactos"] if trad[a["id"]]["esperado"]]}
         _escribir(salida / "informes" / m / "datos_informe.json", _json(inf))
         _escribir(salida / "informes" / m / "BORRADOR.md", render("informe.md.j2", i=inf))
     cliente = {"formato_informe": FORMATO_INFORME, "schema_version": SCHEMA_VERSION,
@@ -392,6 +402,7 @@ def generar(artefactos: list[Artefacto], g: Grafo, indice: Indice, salida: Path,
                "modulos": [{"modulo": i["modulo"], "descripcion": i["descripcion"], **{k: i["resumen"][k] for k in
                             ("artefactos", "puntos", "lineas_codigo", "riesgos", "preguntas_abiertas", "estimacion")}} for i in informes],
                "total": estimacion.total([i["resumen"]["estimacion"]["construccion"] for i in informes])}
+    _escribir(salida / "migracion" / "estimacion_interna.json", _json(interna))
     _escribir(salida / "informes" / "resumen_cliente.json", _json(cliente))
     _escribir(salida / "informes" / "RESUMEN_CLIENTE.md", render("resumen_cliente.md.j2", c=cliente))
     return d.asignacion

@@ -602,6 +602,17 @@ estimación) neutral respecto de la tecnología destino (la comparación de tecn
 - `data/estimacion.yaml` + `analysis/estimacion.py`: horas [mín, probable, máx] por tipo y nivel de complejidad,
   más horas por riesgo, transversales (% de construcción) y contingencia; esperado PERT. **Valores SUPUESTO sin
   calibrar.**
+- **Calibración con FIANZAS (2026-12-14, aprobado por el usuario):** dos modos. `asistida` (IA + desarrollo y
+  pruebas humanas) = tradicional × `factor_asistida` 0,44; es la de `informes/`. `tradicional` (a mano) solo va a
+  `migracion/estimacion_interna.json` (seguimiento interno: asistida, tradicional y por artefacto). Horas reales
+  de los 4 formularios (las dio el usuario): CONTFIAN 80, FIRMFIAN 22, HOJAFIAN 44, PLANFIAN 44 = 190 h frente a
+  435 h esperadas en tradicional; asistida 90,7 / 19,1 / 40,8 / 40,8 (desvío +13 %, −13 %, −7 %, −7 %). Objetos de BD
+  en 0 h (el destino usa la misma BD; lo que pasa de Forms a paquetes `LX_*` va en las horas del formulario).
+  Librerías estándar de Oracle (`librerias_estandar`: WEBUTIL, RP2RRO, D2KWUTIL) = reemplazo [1, 2, 4] h, sin
+  riesgos. FIANZAS queda en 454 h asistida / 1 032 h tradicional (antes 1 669 h). SUPUESTO: un solo módulo;
+  menús, librerías propias (LIBACSEL 62,5 h), reportes y la tabla tradicional siguen sin horas reales. Los
+  pesos de `complejidad.yaml` no cambian (el nivel ordena bien los 4 formularios; con 4 puntos un ajuste
+  fino sería sobreajustar).
 - `analizar` escribe `informes/<MÓDULO>/datos_informe.json` + `BORRADOR.md` y `informes/resumen_cliente.json` +
   `RESUMEN_CLIENTE.md`. Confidencialidad: sin código fuente ni valores de discrepancias
   (`test_informes_sin_codigo_fuente`); sin nombres de tecnologías (`test_informes_neutrales_en_tecnologia`).
@@ -672,7 +683,9 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
 - **Siguiente sesión (2026-12-12):**
   1. ~~Alertas modales de FIRMFIAN~~: probadas en el navegador el 2026-12-14 (aprobado): F3 y F4 salen en ventana
      modal con Aceptar, F4 vacía el campo. Fila desechable V-990000102-0 creada y borrada (FIRMANTES_FIANZAS vuelve a 0).
-  2. Confirmar en el Forms el alta en B02 de FIRMFIAN con la tabla vacía.
+  2. ~~Confirmar en el Forms el alta en B02 de FIRMFIAN con la tabla vacía~~: confirmado por el usuario el 2026-12-14.
+     **FIANZAS cerrado (2026-12-14, aprobado).** Estimación calibrada con FIANZAS (§6, 2026-12-14, aprobada).
+     El siguiente módulo de La Regional queda para después.
   3. ~~Unir `docs-flujo-migracion`~~: unida (PR #1, 2026-12-11).
   4. `verificar --build` (2026-12-14, rama `fianzas-navegador-alertas`): api y web compilan; rc=1 solo por los 60
      `pendiente-humano` conocidos. PR de la rama abierto.
@@ -697,8 +710,7 @@ Diseño `docs/superpowers/specs/2026-12-09-pipeline-hibrido-design.md` (§11 pas
   (C1: la alerta ya es modal, ver abajo). Plantilla corregida: una consulta nueva del maestro (parámetros)
   deja sin fila elegida y vacía los detalles (CONTFIAN B03 seguía con el certificado de la póliza anterior); los
   botones Nuevo/Guardar ya no llevan `aria-label` CREATE_RECORD/COMMIT_FORM (nombre accesible = texto visible).
-  Golden regenerado; 276 pruebas Python, web tsc/eslint/33 vitest. Falta: confirmar en el Forms el alta en B02 de
-  FIRMFIAN con la tabla vacía. Después (aprobado): las alertas del Forms son ventanas modales (§6, «Alertas frente a
+  Golden regenerado; 276 pruebas Python, web tsc/eslint/33 vitest. Alta en B02 de FIRMFIAN con la tabla vacía confirmada en el Forms (2026-12-14). Después (aprobado): las alertas del Forms son ventanas modales (§6, «Alertas frente a
   MESSAGE»); CONTFIAN `sinFilas` y FIRMFIAN `validar`/`validarItem` pasan a `alerta()`; HOJAFIAN sigue con MESSAGE.
   Servidores: `scripts/react.sh subir La_Regional` o api `npm run start` / web `npm run dev` (puertos 3120/5293).
 - **Plantilla React: menú y listado (2026-12-11, rama `docs-flujo-migracion`, pendiente de aprobación):** menú con un
